@@ -61,13 +61,17 @@ export default function Drawers({
   };
 
   const subtotal = cart.reduce((sum, item) => sum + getItemLineTotal(item), 0);
+  const posterDeliveryTotal = cart.reduce(
+    (sum, item) => sum + (item.marketingPosterConfig?.deliveryCharge ?? 0),
+    0
+  );
   const taxableSubtotal = cart.reduce(
     (sum, item) => (item.isTaxInclusive ? sum : sum + getItemLineTotal(item)),
     0
   );
   const hasOnlyTaxInclusive = cart.length > 0 && taxableSubtotal === 0;
   const gstTax = Math.round(taxableSubtotal * 0.18); // 18% CGST/SGST on non-MRP-inclusive B2B items
-  const grandTotal = subtotal + gstTax;
+  const grandTotal = subtotal + gstTax + posterDeliveryTotal;
 
   if (!cartOpen && !wishlistOpen) return null;
 
@@ -115,7 +119,7 @@ export default function Drawers({
               cart.map((item, idx) => {
                 // Find matching rate
                 let activeRate = item.unitPrice || item.product.price;
-                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig) {
+                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig && !item.marketingPosterConfig) {
                   for (const tier of [...(item.product.bulkPricing || [])].sort((a,b) => b.minQty - a.minQty)) {
                     if (item.quantity >= tier.minQty) {
                       activeRate = tier.pricePerUnit;
@@ -153,7 +157,8 @@ export default function Drawers({
                           src={thumbSrc}
                           alt={item.product.name}
                           className={`w-full h-full ${
-                            item.product.id === 'mkt-signage-standees-03'
+                            item.product.id === 'mkt-signage-standees-03' ||
+                            item.marketingPosterConfig
                               ? 'object-contain'
                               : 'object-cover'
                           }`}
@@ -167,7 +172,32 @@ export default function Drawers({
                     <div className="text-xs space-y-1 flex-1 min-w-0">
                       <span className="text-[10px] font-bold text-orange-600 uppercase tracking-wider">{item.product.category}</span>
                       <h4 className="font-extrabold text-slate-900 line-clamp-1 pr-6">{item.product.name}</h4>
-                      {item.mousePadConfig ? (
+                      {item.marketingPosterConfig ? (
+                        <div className="space-y-0.5 text-[11px] text-slate-500">
+                          <p className="font-semibold text-slate-700">
+                            {item.marketingPosterConfig.sizeName} ({item.marketingPosterConfig.sizeDimensions}) · {item.marketingPosterConfig.paperFinish}
+                          </p>
+                          <p className="text-[10px]">
+                            {item.marketingPosterConfig.deliveryLabel}
+                            {item.marketingPosterConfig.pinCode ? ` (PIN ${item.marketingPosterConfig.pinCode})` : ''}
+                            {' · '}
+                            {item.marketingPosterConfig.codEligible ? 'COD Eligible' : 'Prepaid'}
+                            {' · '}
+                            Est. {item.marketingPosterConfig.estimatedDeliveryDate}
+                          </p>
+                          <p className="text-[10px]">
+                            Poster delivery: {item.marketingPosterConfig.deliveryCharge === 0
+                              ? 'FREE'
+                              : `₹${item.marketingPosterConfig.deliveryCharge.toLocaleString('en-IN')}`}
+                          </p>
+                          {item.marketingPosterConfig.designFileName && (
+                            <p className="text-emerald-700 font-semibold truncate flex items-center gap-1">
+                              <FileText className="w-3 h-3 shrink-0" />
+                              <span className="truncate">{item.marketingPosterConfig.designFileName}</span>
+                            </p>
+                          )}
+                        </div>
+                      ) : item.mousePadConfig ? (
                         <div className="space-y-0.5 text-[11px] text-slate-500">
                           <p className="font-semibold text-slate-700">
                             {item.mousePadConfig.thicknessName} ({item.mousePadConfig.thicknessSpec}) · {item.mousePadConfig.sizeLabel}
@@ -295,14 +325,14 @@ export default function Drawers({
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span className="text-slate-500">
                           Qty: <strong className="tabular-nums">{item.quantity.toLocaleString('en-IN')} {item.billBookConfig ? (item.quantity === 1 ? 'Pad' : 'Pads') : 'Units'}</strong>
-                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig) && (
+                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig) && (
                             <span className="ml-1.5 text-[10px] text-slate-400 font-mono">
                               (₹{activeRate.toFixed(2)}/{item.billBookConfig ? 'pad' : 'unit'})
                             </span>
                           )}
                         </span>
                         <span className="text-slate-900 font-extrabold tabular-nums font-mono">
-                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig ? 2 : 0, maximumFractionDigits: 2 })}
+                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig ? 2 : 0, maximumFractionDigits: 2 })}
                         </span>
                       </div>
                     </div>
@@ -320,6 +350,12 @@ export default function Drawers({
                   <span>Inquiry Subtotal</span>
                   <span className="font-mono font-bold text-slate-900">₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
+                {posterDeliveryTotal > 0 && (
+                  <div className="flex justify-between text-slate-500">
+                    <span>Poster delivery charges</span>
+                    <span className="font-mono font-bold text-slate-900">₹{posterDeliveryTotal.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-slate-500">
                   <span>{hasOnlyTaxInclusive ? 'Taxes (MRP Inclusive)' : 'CGST / SGST Tax (18% ITC reclaimable)'}</span>
                   <span className="font-mono font-bold text-slate-900">

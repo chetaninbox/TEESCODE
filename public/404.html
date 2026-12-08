@@ -9,7 +9,11 @@
       const requestedPath = window.location.pathname.startsWith(projectBase)
         ? window.location.pathname.slice(projectBase.length) || '/'
         : '/';
-      const route = requestedPath + window.location.search + window.location.hash;
+      const route =
+        projectBase +
+        requestedPath +
+        window.location.search +
+        window.location.hash;
       window.location.replace(
         `${projectBase}/?__route=${encodeURIComponent(route)}`
       );

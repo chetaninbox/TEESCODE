@@ -23,6 +23,7 @@ export default function ProductCard({
 }: ProductCardProps) {
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || '');
   const [hoverImage, setHoverImage] = useState(product.images[0]);
+  const isMarketingPoster = product.subCategory === 'posters';
 
   // Find HEX code for selected color
   const activeColorHex = product.colors.find(c => c.name === selectedColor)?.hex || '#ccc';
@@ -66,7 +67,9 @@ export default function ProductCard({
           src={hoverImage}
           alt={product.name}
           className={`w-full h-full ${
-            product.id === 'mkt-signage-standees-03' ? 'object-contain' : 'object-cover'
+            product.id === 'mkt-signage-standees-03' || isMarketingPoster
+              ? 'object-contain'
+              : 'object-cover'
           } group-hover:scale-105 transition-transform duration-500`}
           referrerPolicy="no-referrer"
         />
@@ -143,34 +146,44 @@ export default function ProductCard({
             <span className="text-base font-extrabold text-slate-950">
               ₹{product.price}
             </span>
-            <span className="text-xs text-slate-400 line-through font-light">
-              ₹{product.mrp}
-            </span>
-            <span className="text-[10px] font-bold text-green-600 bg-green-50 px-1.5 py-0.2 rounded">
-              {Math.round(((product.mrp - product.price) / product.mrp) * 100)}% OFF
-            </span>
+            {product.mrp > product.price && (
+              <>
+                <span className="text-xs text-slate-400 line-through font-light">
+                  ₹{product.mrp}
+                </span>
+                <span className="text-[10px] font-bold text-green-600 bg-green-50 px-1.5 py-0.2 rounded">
+                  {Math.round(((product.mrp - product.price) / product.mrp) * 100)}% OFF
+                </span>
+              </>
+            )}
           </div>
 
           {/* Bulk Offer pricing table header */}
-          <div className="bg-slate-50 rounded-lg p-2 mb-4 border border-slate-100">
-            <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 mb-1">
-              <span>Bulk Qty</span>
-              <span>Rate Per Unit</span>
+          {product.bulkPricing.length > 0 && (
+            <div className="bg-slate-50 rounded-lg p-2 mb-4 border border-slate-100">
+              <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 mb-1">
+                <span>Bulk Qty</span>
+                <span>Rate Per Unit</span>
+              </div>
+              <div className="flex justify-between items-center text-[11px] font-bold text-slate-800">
+                <span>{product.bulkPricing[0].minQty}+ Units</span>
+                <span className="text-orange-600">₹{product.bulkPricing[0].pricePerUnit}</span>
+              </div>
             </div>
-            <div className="flex justify-between items-center text-[11px] font-bold text-slate-800">
-              <span>{product.bulkPricing[0].minQty}+ Units</span>
-              <span className="text-orange-600">₹{product.bulkPricing[0].pricePerUnit}</span>
-            </div>
-          </div>
+          )}
 
           {/* Action Row */}
           <div className="grid grid-cols-2 gap-2">
             <button
-              onClick={() => onAddToCart(product, 50, selectedColor)}
+              onClick={() =>
+                isMarketingPoster
+                  ? (onOpenProductDetail ? onOpenProductDetail(product) : onOpenQuickView(product))
+                  : onAddToCart(product, 50, selectedColor)
+              }
               className="py-2 px-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
             >
-              <ShoppingCart className="w-3.5 h-3.5" />
-              <span>Add to Cart</span>
+              {isMarketingPoster ? <Eye className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+              <span>{isMarketingPoster ? 'Customize' : 'Add to Cart'}</span>
             </button>
             <button
               onClick={() => onOpenBulkQuote(product)}

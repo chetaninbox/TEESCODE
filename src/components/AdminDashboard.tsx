@@ -19,6 +19,7 @@ import {
   BillBookConfig,
   EnvelopeConfig,
   MousePadConfig,
+  MarketingPosterConfig,
 } from '../types';
 import SEOManagementSection from './SEOManagementSection';
 import AdminVisitingCardsManager from './AdminVisitingCardsManager';
@@ -26,11 +27,13 @@ import AdminLetterheadManager from './AdminLetterheadManager';
 import AdminBillBookManager from './AdminBillBookManager';
 import AdminEnvelopeManager from './AdminEnvelopeManager';
 import AdminMousePadManager from './AdminMousePadManager';
+import AdminMarketingPosterManager from './AdminMarketingPosterManager';
 import { INITIAL_GLOBAL_SEO, BRANDORA_LOGO_URL } from '../data';
 import { INITIAL_LETTERHEAD_CONFIG } from '../letterheadData';
 import { INITIAL_BILL_BOOK_CONFIG } from '../billBookData';
 import { INITIAL_ENVELOPE_CONFIG } from '../envelopeData';
 import { INITIAL_MOUSE_PAD_CONFIG } from '../mousePadData';
+import { INITIAL_MARKETING_POSTER_CONFIG } from '../posterData';
 
 interface AdminDashboardProps {
   inquiries: Inquiry[];
@@ -71,6 +74,9 @@ interface AdminDashboardProps {
   mousePadConfig?: MousePadConfig;
   onUpdateMousePadConfig?: (config: MousePadConfig) => void;
   onPreviewMousePad?: () => void;
+  marketingPosterConfig?: MarketingPosterConfig;
+  onUpdateMarketingPosterConfig?: (config: MarketingPosterConfig) => void;
+  onPreviewMarketingPoster?: () => void;
 }
 
 export default function AdminDashboard({
@@ -112,8 +118,11 @@ export default function AdminDashboard({
   mousePadConfig = INITIAL_MOUSE_PAD_CONFIG,
   onUpdateMousePadConfig,
   onPreviewMousePad,
+  marketingPosterConfig = INITIAL_MARKETING_POSTER_CONFIG,
+  onUpdateMarketingPosterConfig,
+  onPreviewMarketingPoster,
 }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
+  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'marketing-posters' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
@@ -362,6 +371,16 @@ export default function AdminDashboard({
           >
             <MousePointer className="w-3.5 h-3.5" />
             <span>Mouse Pad Manager</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('marketing-posters')}
+            className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-2 ${
+              activeTab === 'marketing-posters' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Package className="w-3.5 h-3.5" />
+            <span>Marketing Posters</span>
           </button>
 
           <button
@@ -757,6 +776,14 @@ export default function AdminDashboard({
             orders={orders}
             onUpdateOrderStatus={onUpdateOrderStatus}
             onPreviewLive={onPreviewMousePad}
+          />
+        )}
+
+        {activeTab === 'marketing-posters' && (
+          <AdminMarketingPosterManager
+            config={marketingPosterConfig}
+            onUpdateConfig={onUpdateMarketingPosterConfig || (() => {})}
+            onPreviewLive={onPreviewMarketingPoster}
           />
         )}
 

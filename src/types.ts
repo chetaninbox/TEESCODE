@@ -401,6 +401,75 @@ export interface MousePadConfig {
   seo?: SEOConfig;
 }
 
+export interface MarketingPosterSizeOption {
+  id: string;
+  name: string;
+  dimensions: string;
+  priceAdjustment: number;
+  isDefault?: boolean;
+}
+
+export interface MarketingPosterPaperOption {
+  id: string;
+  name: string;
+  available: boolean;
+  priceAdjustment: number;
+  isNew?: boolean;
+}
+
+export interface MarketingPosterQuantityTier {
+  minQuantity: number;
+  pricePerUnit: number;
+}
+
+export interface MarketingPosterDeliveryConfig {
+  sameDayEnabled: boolean;
+  sameDayCities: { name: string; pinCodes: string[] }[];
+  cutoffHour: number;
+  cutoffMinute: number;
+  fastestEligiblePinCodes: string[];
+  fastestCharge: number;
+  fastestDeliveryDays: number;
+  standardCharge: number;
+  standardDeliveryDays: number;
+  codEnabled: boolean;
+}
+
+export interface MarketingPosterConfig {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: string;
+  enabled: boolean;
+  images: string[];
+  basePrice: number;
+  sizes: MarketingPosterSizeOption[];
+  paperOptions: MarketingPosterPaperOption[];
+  quantityTiers: MarketingPosterQuantityTier[];
+  delivery: MarketingPosterDeliveryConfig;
+}
+
+export interface MarketingPosterCartConfig {
+  sizeName: string;
+  sizeDimensions: string;
+  sizePriceAdjustment: number;
+  paperFinish: string;
+  paperPriceAdjustment: number;
+  deliveryType: 'fastest' | 'standard';
+  deliveryLabel: string;
+  deliveryCharge: number;
+  estimatedDeliveryDate: string;
+  pinCode?: string;
+  codEligible: boolean;
+  productSubtotal: number;
+  designFileName?: string;
+  designFileType?: string;
+  designFileSize?: string;
+  designFileDataUrl?: string;
+}
+
 export interface CartItem {
   id?: string;
   product: Product;
@@ -506,6 +575,7 @@ export interface CartItem {
     requestCustomDesign?: boolean;
     designBrief?: string;
   };
+  marketingPosterConfig?: MarketingPosterCartConfig;
 }
 
 export interface Order {

@@ -38,7 +38,9 @@ export default function CheckoutModal({
     address: 'Express Towers, 14th Floor, Nariman Point',
     city: 'Mumbai',
     state: 'Maharashtra',
-    pinCode: '400021',
+    pinCode:
+      cart.find((item) => item.marketingPosterConfig?.pinCode)?.marketingPosterConfig?.pinCode ||
+      '400021',
   });
 
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'NetBanking' | 'CorporatePO' | 'COD'>('UPI');
@@ -71,14 +73,20 @@ export default function CheckoutModal({
     taxableSubtotal - Math.round(taxableSubtotal * (discountPercent / 100))
   );
   const gstTax = hasOnlyTaxInclusive ? 0 : Math.round(discountedTaxable * 0.18);
-  const shippingFee = hasOnlyTaxInclusive || discountedSubtotal >= 2500 ? 0 : 250;
+  const posterDeliveryFee = cart.reduce(
+    (sum, item) => sum + (item.marketingPosterConfig?.deliveryCharge ?? 0),
+    0
+  );
+  const nationwideShippingFee = hasOnlyTaxInclusive || discountedSubtotal >= 2500 ? 0 : 250;
+  const shippingFee = posterDeliveryFee + nationwideShippingFee;
   const orderTotal = discountedSubtotal + gstTax + shippingFee;
 
-  // Cash on Delivery is available ONLY when enabled by Admin AND all Letter Head / Mouse Pad items use Standard Delivery
+  // Cash on Delivery is available only when enabled and every configured item allows it.
   const hasNonStandardLetterhead = cart.some(
     (item) =>
       (item.letterheadConfig && item.letterheadConfig.deliverySpeed !== 'Standard Delivery') ||
-      (item.mousePadConfig && item.mousePadConfig.deliverySpeed !== 'Standard Delivery')
+      (item.mousePadConfig && item.mousePadConfig.deliverySpeed !== 'Standard Delivery') ||
+      (item.marketingPosterConfig && !item.marketingPosterConfig.codEligible)
   );
   const isCodAvailableForCart = Boolean(codEnabled && !hasNonStandardLetterhead);
 
@@ -106,6 +114,18 @@ export default function CheckoutModal({
     setFormError(null);
     if (!formData.name || !formData.email || !formData.phone || !formData.address || !formData.pinCode) {
       setFormError('Please fill out all mandatory customer and delivery address fields.');
+      setStep('details');
+      return;
+    }
+    const posterPinMismatch = cart.find(
+      (item) =>
+        item.marketingPosterConfig?.pinCode &&
+        item.marketingPosterConfig.pinCode !== formData.pinCode
+    );
+    if (posterPinMismatch) {
+      setFormError(
+        `The delivery PIN for ${posterPinMismatch.product.name} must match the checked PIN code (${posterPinMismatch.marketingPosterConfig?.pinCode}).`
+      );
       setStep('details');
       return;
     }
@@ -317,7 +337,9 @@ export default function CheckoutModal({
                               src={thumb} 
                               alt={item.product.name}
                               referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover" 
+                              className={`w-full h-full ${
+                                item.marketingPosterConfig ? 'object-contain' : 'object-cover'
+                              }`}
                             />
                           ) : (
                             <FileText className="w-4 h-4 text-orange-500" />
@@ -325,7 +347,22 @@ export default function CheckoutModal({
                         </div>
                         <div className="min-w-0 flex-1 text-xs">
                           <span className="font-bold text-slate-800 truncate block">{item.product.name}</span>
-                          {item.mousePadConfig ? (
+                          {item.marketingPosterConfig ? (
+                            <>
+                              <span className="text-[10px] text-slate-600 font-semibold block">
+                                Qty: {item.quantity.toLocaleString('en-IN')} • {item.marketingPosterConfig.sizeName} ({item.marketingPosterConfig.sizeDimensions}) • {item.marketingPosterConfig.paperFinish}
+                              </span>
+                              <span className="text-[10px] text-slate-500 block">
+                                {item.marketingPosterConfig.deliveryLabel}
+                                {item.marketingPosterConfig.pinCode ? ` (PIN ${item.marketingPosterConfig.pinCode})` : ''} • Est. {item.marketingPosterConfig.estimatedDeliveryDate} • Delivery {item.marketingPosterConfig.deliveryCharge === 0 ? 'FREE' : `₹${item.marketingPosterConfig.deliveryCharge.toLocaleString('en-IN')}`} • MRP Incl. Taxes
+                              </span>
+                              {item.marketingPosterConfig.designFileName && (
+                                <span className="text-[10px] font-semibold text-emerald-700 truncate block">
+                                  Artwork: {item.marketingPosterConfig.designFileName}
+                                </span>
+                              )}
+                            </>
+                          ) : item.mousePadConfig ? (
                             <>
                               <span className="text-[10px] text-slate-600 font-semibold block">
                                 Qty: {item.quantity} • {item.mousePadConfig.thicknessName} ({item.mousePadConfig.thicknessSpec}) • {item.mousePadConfig.sizeLabel}
@@ -485,9 +522,15 @@ export default function CheckoutModal({
                     </span>
                   </div>
                   <div className="flex justify-between">
+                    <span>Poster delivery charges:</span>
+                    <span className="font-medium text-slate-800">
+                      {posterDeliveryFee === 0 ? 'FREE' : `₹${posterDeliveryFee.toLocaleString('en-IN')}`}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
                     <span>Nationwide Insured Delivery:</span>
                     <span className="font-medium text-emerald-700">
-                      {shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}
+                      {nationwideShippingFee === 0 ? 'FREE' : `₹${nationwideShippingFee}`}
                     </span>
                   </div>
                   <div className="flex justify-between text-slate-900 font-bold border-t border-slate-200 pt-2">

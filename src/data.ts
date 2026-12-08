@@ -1,4 +1,5 @@
 import { Product, Category, Testimonial, BlogPost, FAQItem, AnnouncementConfig, StoreGlobalSEO } from './types';
+import { INITIAL_MARKETING_POSTER_CONFIG, marketingPosterConfigToProduct } from './posterData';
 
 export const BRANDORA_LOGO_URL = 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796404195/1_z4tvcd.png';
 
@@ -352,6 +353,7 @@ export const PRODUCTS: Product[] = [
     availabilityStatus: 'in_stock',
     isFeatured: true,
   },
+  marketingPosterConfigToProduct(INITIAL_MARKETING_POSTER_CONFIG),
   {
     id: 'mkt-flyer-01',
     name: 'Gloss Art Flyers & Marketing Leaflets (A5)',
