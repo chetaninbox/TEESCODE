@@ -38,6 +38,7 @@ import LetterheadDetailPage from './components/LetterheadDetailPage';
 import BillBookDetailPage from './components/BillBookDetailPage';
 import EnvelopeDetailPage from './components/EnvelopeDetailPage';
 import MousePadDetailPage from './components/MousePadDetailPage';
+import SignageProductPage from './components/SignageProductPage';
 
 import { PRODUCTS as INITIAL_PRODUCTS, CATEGORIES as INITIAL_CATEGORIES, INITIAL_ANNOUNCEMENT, INITIAL_GLOBAL_SEO } from './data';
 import {
@@ -82,6 +83,8 @@ import {
 import { applySEOToDocument } from './utils/seoUtils';
 import { Sparkles, ArrowRight, Grid, LayoutGrid, SlidersHorizontal, Check, CreditCard, ShieldCheck, Upload } from 'lucide-react';
 
+const APP_BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export default function App() {
   // Navigation & Page State
   const [activePage, setActivePageState] = useState<string>('home');
@@ -94,7 +97,7 @@ export default function App() {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
 
-  const setActivePage = (page: string) => {
+  const setActivePage = (page: string, routeOverride?: string) => {
     setActivePageState(page);
 
     const paths: Record<string, string> = {
@@ -111,21 +114,23 @@ export default function App() {
       'billbook-detail': '/stationery/bill-book',
       'envelope-detail': '/stationery/envelopes',
       'mousepad-detail': '/stationery/custom-mouse-pad',
+      'signage-product': '/signage-marketing-standees',
     };
 
-    let path = paths[page];
-    if (page === 'visiting-card-detail') {
+    let path = routeOverride || paths[page];
+    if (!routeOverride && page === 'visiting-card-detail') {
       const card = visitingCards.find((item) => item.id === selectedVisitingCardId);
       path = card ? `/visiting-cards/${card.slug}` : '/visiting-cards';
-    } else if (page === 'product-detail') {
+    } else if (!routeOverride && page === 'product-detail') {
       path = detailedProduct
         ? `/products/${slugify(detailedProduct.name)}`
         : '/products';
     }
 
-    if (path && `${window.location.pathname}${window.location.search}` !== path) {
+    const appPath = path ? `${APP_BASE_PATH}${path}` : undefined;
+    if (appPath && `${window.location.pathname}${window.location.search}` !== appPath) {
       try {
-        window.history.pushState(null, '', path);
+        window.history.pushState(null, '', appPath);
       } catch {
         // Ignore history restrictions in embedded preview frames.
       }
@@ -151,8 +156,33 @@ export default function App() {
   // Read browser routes and support legacy hash URLs.
   useEffect(() => {
     const syncFromUrl = () => {
-      const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-      const hash = window.location.hash.replace(/^#\/?/, '');
+      const requestedRoute = new URLSearchParams(window.location.search).get('__route');
+      const restoredUrlCandidate = requestedRoute?.startsWith('/') && !requestedRoute.startsWith('//')
+        ? new URL(requestedRoute, window.location.origin)
+        : null;
+      const restoredUrl =
+        restoredUrlCandidate?.origin === window.location.origin &&
+        (!APP_BASE_PATH ||
+          restoredUrlCandidate.pathname === APP_BASE_PATH ||
+          restoredUrlCandidate.pathname.startsWith(`${APP_BASE_PATH}/`))
+          ? restoredUrlCandidate
+          : null;
+      if (restoredUrl) {
+        window.history.replaceState(
+          null,
+          '',
+          `${restoredUrl.pathname}${restoredUrl.search}${restoredUrl.hash}`
+        );
+      }
+
+      let rawPathname = restoredUrl?.pathname || window.location.pathname;
+      if (APP_BASE_PATH && rawPathname.startsWith(`${APP_BASE_PATH}/`)) {
+        rawPathname = rawPathname.slice(APP_BASE_PATH.length);
+      } else if (APP_BASE_PATH && rawPathname === APP_BASE_PATH) {
+        rawPathname = '/';
+      }
+      const pathname = rawPathname.replace(/\/+$/, '') || '/';
+      const hash = (restoredUrl?.hash || window.location.hash).replace(/^#\/?/, '');
       const route = hash || pathname;
 
       if (route === '/' || route === '') {
@@ -178,6 +208,8 @@ export default function App() {
         setSelectedCategory('visiting-cards');
         setSelectedVisitingCardId(null);
         setActivePageState('visiting-cards');
+      } else if (route === '/signage-marketing-standees') {
+        setActivePageState('signage-product');
       } else if (route.startsWith('/visiting-cards/') || route.startsWith('visiting-cards/')) {
         const slug = route.split('/').filter(Boolean).pop() || '';
         const match = INITIAL_VISITING_CARDS.find((c) => c.slug === slug);
@@ -305,21 +337,11 @@ export default function App() {
     setSelectedCategory('visiting-cards');
     setSelectedVisitingCardId(null);
     setActivePage('visiting-cards');
-    try {
-      window.history.replaceState(null, '', '#/visiting-cards');
-    } catch {
-      // ignore iframe history restrictions
-    }
   };
 
   const handleOpenVisitingCardDetail = (card: VisitingCardProduct) => {
     setSelectedVisitingCardId(card.id);
-    setActivePage('visiting-card-detail');
-    try {
-      window.history.replaceState(null, '', `/visiting-cards/${card.slug}`);
-    } catch {
-      // ignore iframe history restrictions
-    }
+    setActivePage('visiting-card-detail', `/visiting-cards/${card.slug}`);
   };
 
   const handleSelectVisitingCardByName = (itemName: string) => {
@@ -517,11 +539,6 @@ export default function App() {
   const handleOpenLetterhead = () => {
     setSelectedCategory('stationery-notebooks');
     setActivePage('letterhead-detail');
-    try {
-      window.history.replaceState(null, '', '/stationery/letter-head');
-    } catch {
-      // ignore iframe history restrictions
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -607,11 +624,6 @@ export default function App() {
   const handleOpenBillBook = () => {
     setSelectedCategory('stationery-notebooks');
     setActivePage('billbook-detail');
-    try {
-      window.history.replaceState(null, '', '/stationery/bill-book');
-    } catch {
-      // ignore iframe history restrictions
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -710,11 +722,6 @@ export default function App() {
   const handleOpenEnvelope = () => {
     setSelectedCategory('stationery-notebooks');
     setActivePage('envelope-detail');
-    try {
-      window.history.replaceState(null, '', '/stationery/envelopes');
-    } catch {
-      // ignore iframe history restrictions
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -811,11 +818,6 @@ export default function App() {
   const handleOpenMousePad = () => {
     setSelectedCategory('stationery-notebooks');
     setActivePage('mousepad-detail');
-    try {
-      window.history.replaceState(null, '', '/stationery/custom-mouse-pad');
-    } catch {
-      // ignore iframe history restrictions
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1216,6 +1218,10 @@ export default function App() {
 
   // Detail view opener
   const handleOpenProductDetail = (product: Product) => {
+    if (product.id === 'mkt-signage-standees-03') {
+      setActivePage('signage-product');
+      return;
+    }
     if (
       product.id === letterheadConfig.id ||
       product.name.toLowerCase() === 'letter head' ||
@@ -1249,16 +1255,7 @@ export default function App() {
       return;
     }
     setDetailedProduct(product);
-    setActivePage('product-detail');
-    try {
-      window.history.replaceState(
-        null,
-        '',
-        `/products/${slugify(product.name)}`
-      );
-    } catch {
-      // Ignore history restrictions in embedded preview frames.
-    }
+    setActivePage('product-detail', `/products/${slugify(product.name)}`);
   };
 
   // Filtering products list
@@ -1315,6 +1312,9 @@ export default function App() {
     if (sortOrder === 'rating') return b.rating - a.rating;
     return 0;
   });
+  const signageProduct =
+    products.find((item) => item.id === 'mkt-signage-standees-03') ||
+    INITIAL_PRODUCTS.find((item) => item.id === 'mkt-signage-standees-03');
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 flex flex-col justify-between antialiased selection:bg-orange-500 selection:text-white">
@@ -1491,6 +1491,26 @@ export default function App() {
               bgColor="bg-white"
             />
 
+            <CategoryShowcaseSection
+              title="Signage, Marketing &amp; Standees"
+              subtitle="High-impact signage and standee displays with exact quantity-based pricing."
+              categoryFilter="Marketing"
+              categoryId="signs-marketing"
+              badgeText="Event &amp; Brand Displays"
+              onAddToCart={handleAddToCart}
+              onOpenQuickView={setQuickViewProduct}
+              onOpenProductDetail={handleOpenProductDetail}
+              onOpenBulkQuote={(p) => {
+                setQuoteProduct(p);
+                setActivePage('bulk-order');
+              }}
+              onViewCategory={(catId) => {
+                setSelectedCategory(catId);
+                setActivePage('all-products');
+              }}
+              bgColor="bg-slate-50"
+            />
+
             {/* 8. Bags and Accessories */}
             <CategoryShowcaseSection
               title="Custom Canvas Bags &amp; Accessories"
@@ -1591,6 +1611,17 @@ export default function App() {
             }}
             onToggleWishlist={handleToggleWishlist}
             isInWishlist={wishlist.some(item => item.id === detailedProduct.id)}
+          />
+        )}
+
+        {activePage === 'signage-product' && signageProduct && (
+          <SignageProductPage
+            product={signageProduct}
+            onBack={() => {
+              setSelectedCategory('signs-marketing');
+              setActivePage('all-products');
+            }}
+            onOrderNow={handleAddCustomItemToCart}
           />
         )}
 

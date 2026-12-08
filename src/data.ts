@@ -55,6 +55,18 @@ import { ALL_CATEGORIES } from './categoriesData';
 
 export const CATEGORIES: Category[] = ALL_CATEGORIES;
 
+export const SIGNAGE_PRICING_TIERS = [
+  { quantity: 1, totalPrice: 2215, pricePerUnit: 2215 },
+  { quantity: 2, totalPrice: 4020, pricePerUnit: 2010 },
+  { quantity: 3, totalPrice: 6030, pricePerUnit: 2010 },
+  { quantity: 4, totalPrice: 8040, pricePerUnit: 2010 },
+  { quantity: 5, totalPrice: 9500, pricePerUnit: 1900 },
+  { quantity: 10, totalPrice: 18000, pricePerUnit: 1800 },
+  { quantity: 25, totalPrice: 45000, pricePerUnit: 1800 },
+  { quantity: 50, totalPrice: 90000, pricePerUnit: 1800 },
+  { quantity: 100, totalPrice: 180000, pricePerUnit: 1800 },
+] as const;
+
 export const PRODUCTS: Product[] = [
   // 1. VISITING CARDS & BUSINESS PRINTING
   {
@@ -307,6 +319,39 @@ export const PRODUCTS: Product[] = [
   },
 
   // 2. MARKETING & ADVERTISING MATERIALS
+  {
+    id: 'mkt-signage-standees-03',
+    name: 'Signage, Marketing & Standees',
+    category: 'Marketing and Advertising Materials',
+    subCategory: 'standees-banners',
+    description: 'Premium signage and event display materials for retail promotions, exhibitions, launches, and corporate events. Choose a quantity tier for transparent pricing or contact us for a custom quotation.',
+    images: [
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
+    ],
+    mrp: 2215,
+    price: 2215,
+    rating: 5,
+    reviewsCount: 0,
+    colors: [
+      { name: 'Standard', hex: '#FFFFFF' },
+    ],
+    inStock: true,
+    bulkPricing: SIGNAGE_PRICING_TIERS.map(({ quantity, pricePerUnit }) => ({
+      minQty: quantity,
+      pricePerUnit,
+    })),
+    features: [
+      'Premium signage and standee display presentation',
+      'High-impact visual branding for events and retail spaces',
+      'Quantity-based pricing with exact listed totals',
+      'Custom quotations available for other order quantities',
+    ],
+    printingMethod: 'Professional Large-Format Printing',
+    productionTime: 'Contact us for production timing',
+    minOrder: 1,
+    availabilityStatus: 'in_stock',
+    isFeatured: true,
+  },
   {
     id: 'mkt-flyer-01',
     name: 'Gloss Art Flyers & Marketing Leaflets (A5)',

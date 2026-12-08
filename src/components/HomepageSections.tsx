@@ -150,6 +150,7 @@ interface CategoryShowcaseSectionProps {
   onAddToCart: (product: Product, quantity: number, selectedColor: string, customLogo?: string) => void;
   onOpenQuickView: (product: Product) => void;
   onOpenBulkQuote: (product: Product) => void;
+  onOpenProductDetail?: (product: Product) => void;
   onViewCategory: (categoryId: string) => void;
   categoryId: string;
   badgeText?: string;
@@ -163,6 +164,7 @@ export function CategoryShowcaseSection({
   onAddToCart,
   onOpenQuickView,
   onOpenBulkQuote,
+  onOpenProductDetail,
   onViewCategory,
   categoryId,
   badgeText,
@@ -209,6 +211,7 @@ export function CategoryShowcaseSection({
               product={prod}
               onAddToCart={onAddToCart}
               onOpenQuickView={onOpenQuickView}
+              onOpenProductDetail={onOpenProductDetail}
               onOpenBulkQuote={onOpenBulkQuote}
               onToggleWishlist={() => {}}
               isInWishlist={false}

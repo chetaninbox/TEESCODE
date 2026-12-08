@@ -25,6 +25,7 @@ export default function Footer({ setActivePage, setSelectedCategory }: FooterPro
     { label: 'Customer Account & Invoices', id: 'account' },
     { label: 'Our Story & Heritage', id: 'about' },
     { label: 'Contact Help Desk', id: 'contact' },
+    { label: 'Signage, Marketing & Standees', id: 'signage-product' },
     { label: 'Admin Control Hub', id: 'admin' },
   ];
 

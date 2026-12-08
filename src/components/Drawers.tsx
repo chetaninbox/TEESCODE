@@ -149,7 +149,16 @@ export default function Drawers({
 
                     <div className="w-16 h-16 rounded-xl bg-white overflow-hidden border shrink-0 flex items-center justify-center">
                       {thumbSrc ? (
-                        <img src={thumbSrc} alt={item.product.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        <img
+                          src={thumbSrc}
+                          alt={item.product.name}
+                          className={`w-full h-full ${
+                            item.product.id === 'mkt-signage-standees-03'
+                              ? 'object-contain'
+                              : 'object-cover'
+                          }`}
+                          referrerPolicy="no-referrer"
+                        />
                       ) : (
                         <FileText className="w-6 h-6 text-orange-500" />
                       )}

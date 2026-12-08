@@ -173,6 +173,7 @@ export const ALL_CATEGORIES: Category[] = [
           { name: 'Foam Boards' },
           { name: 'Tabletop Signs' },
           { name: 'Tent Cards' },
+          { name: 'Signage, Marketing & Standees', isNew: true },
           { name: 'Acrylic Sign Holder', isNew: true },
           { name: 'Shop all Signs & Posters' },
         ],
