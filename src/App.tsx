@@ -41,6 +41,7 @@ import MousePadDetailPage from './components/MousePadDetailPage';
 import SignageProductPage from './components/SignageProductPage';
 import MarketingPosterPage from './components/MarketingPosterPage';
 import MarketingBannerPage from './components/MarketingBannerPage';
+import TentCardProductPage from './components/TentCardProductPage';
 
 import { PRODUCTS as INITIAL_PRODUCTS, CATEGORIES as INITIAL_CATEGORIES, INITIAL_ANNOUNCEMENT, INITIAL_GLOBAL_SEO } from './data';
 import {
@@ -83,6 +84,7 @@ import {
   MousePadConfig,
   MarketingBannerConfig,
   MarketingPosterConfig,
+  TentCardConfig,
 } from './types';
 import {
   INITIAL_MARKETING_BANNER_CONFIG,
@@ -91,6 +93,7 @@ import {
   INITIAL_MARKETING_POSTER_CONFIG,
   marketingPosterConfigToProduct,
 } from './posterData';
+import { INITIAL_TENT_CARD_CONFIG, tentCardConfigToProduct } from './tentCardData';
 import { applySEOToDocument } from './utils/seoUtils';
 import { Sparkles, ArrowRight, Grid, LayoutGrid, SlidersHorizontal, Check, CreditCard, ShieldCheck, Upload } from 'lucide-react';
 
@@ -126,6 +129,7 @@ export default function App() {
       'envelope-detail': '/stationery/envelopes',
       'mousepad-detail': '/stationery/custom-mouse-pad',
       'signage-product': '/signage-marketing-standees',
+      'tent-card': '/signage-marketing-tent-cards',
       'marketing-poster': '/signage-marketing-posters',
       'marketing-banner': '/signage-marketing-banners',
     };
@@ -169,6 +173,8 @@ export default function App() {
     useState<MarketingPosterConfig>(INITIAL_MARKETING_POSTER_CONFIG);
   const [marketingBannerConfig, setMarketingBannerConfig] =
     useState<MarketingBannerConfig>(INITIAL_MARKETING_BANNER_CONFIG);
+  const [tentCardConfig, setTentCardConfig] =
+    useState<TentCardConfig>(INITIAL_TENT_CARD_CONFIG);
 
   // Read browser routes and support legacy hash URLs.
   useEffect(() => {
@@ -236,6 +242,11 @@ export default function App() {
         setActivePageState('marketing-poster');
       } else if (route === '/signage-marketing-banners') {
         setActivePageState('marketing-banner');
+      } else if (
+        route === '/signage-marketing-tent-cards' ||
+        route === '/products/custom-printed-tent-cards'
+      ) {
+        setActivePageState('tent-card');
       } else if (route.startsWith('/visiting-cards/') || route.startsWith('visiting-cards/')) {
         const slug = route.split('/').filter(Boolean).pop() || '';
         const match = INITIAL_VISITING_CARDS.find((c) => c.slug === slug);
@@ -856,6 +867,17 @@ export default function App() {
     setMarketingBannerConfig(updated);
   };
 
+  const handleUpdateTentCardConfig = (updated: TentCardConfig) => {
+    setTentCardConfig(updated);
+    const syncedProduct = tentCardConfigToProduct(updated);
+    setProducts((prev) => {
+      const exists = prev.some((product) => product.id === updated.id);
+      return exists
+        ? prev.map((product) => (product.id === updated.id ? syncedProduct : product))
+        : [syncedProduct, ...prev];
+    });
+  };
+
   const handleOpenMousePad = () => {
     setSelectedCategory('stationery-notebooks');
     setActivePage('mousepad-detail');
@@ -1033,6 +1055,11 @@ export default function App() {
 
   // Cart Management
   const handleAddToCart = (product: Product, quantity: number, selectedColor: string, customLogo?: string) => {
+    if (product.id === tentCardConfig.id) {
+      setActivePage('tent-card');
+      return;
+    }
+
     // Determine tiered unit price
     let unitPrice = product.price;
     if (product.bulkPricing && product.bulkPricing.length > 0) {
@@ -1265,6 +1292,10 @@ export default function App() {
 
   // Detail view opener
   const handleOpenProductDetail = (product: Product) => {
+    if (product.id === tentCardConfig.id) {
+      setActivePage('tent-card');
+      return;
+    }
     if (product.id === 'mkt-signage-standees-03') {
       setActivePage('signage-product');
       return;
@@ -1367,6 +1398,9 @@ export default function App() {
   const signageProduct =
     products.find((item) => item.id === 'mkt-signage-standees-03') ||
     INITIAL_PRODUCTS.find((item) => item.id === 'mkt-signage-standees-03');
+  const tentCardProduct =
+    products.find((item) => item.id === tentCardConfig.id) ||
+    tentCardConfigToProduct(tentCardConfig);
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 flex flex-col justify-between antialiased selection:bg-orange-500 selection:text-white">
@@ -1674,6 +1708,19 @@ export default function App() {
               setActivePage('all-products');
             }}
             onOrderNow={handleAddCustomItemToCart}
+          />
+        )}
+
+        {activePage === 'tent-card' && (
+          <TentCardProductPage
+            config={tentCardConfig}
+            product={tentCardProduct}
+            onBack={() => {
+              setSelectedCategory('signs-marketing');
+              setActivePage('all-products');
+            }}
+            onAddToCart={handleAddCustomItemToCart}
+            onBuyNow={handleBuyNowCustomItem}
           />
         )}
 
@@ -2009,6 +2056,9 @@ export default function App() {
             marketingBannerConfig={marketingBannerConfig}
             onUpdateMarketingBannerConfig={handleUpdateMarketingBannerConfig}
             onPreviewMarketingBanner={() => setActivePage('marketing-banner')}
+            tentCardConfig={tentCardConfig}
+            onUpdateTentCardConfig={handleUpdateTentCardConfig}
+            onPreviewTentCard={() => setActivePage('tent-card')}
           />
         )}
 

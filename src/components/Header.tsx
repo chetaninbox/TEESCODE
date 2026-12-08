@@ -136,6 +136,12 @@ export default function Header({
       setMegaMenuOpen(false);
       return;
     }
+    if (itemLower === 'tent cards' && catName.toLowerCase().includes('sign')) {
+      setSelectedCategory('signs-marketing');
+      setActivePage('tent-card');
+      setMegaMenuOpen(false);
+      return;
+    }
     if (itemLower === 'banners' && catName.toLowerCase().includes('sign')) {
       setSelectedCategory('signs-marketing');
       setActivePage('marketing-banner');

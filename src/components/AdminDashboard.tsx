@@ -21,6 +21,7 @@ import {
   MousePadConfig,
   MarketingBannerConfig,
   MarketingPosterConfig,
+  TentCardConfig,
 } from '../types';
 import SEOManagementSection from './SEOManagementSection';
 import AdminVisitingCardsManager from './AdminVisitingCardsManager';
@@ -30,6 +31,7 @@ import AdminEnvelopeManager from './AdminEnvelopeManager';
 import AdminMousePadManager from './AdminMousePadManager';
 import AdminMarketingBannerManager from './AdminMarketingBannerManager';
 import AdminMarketingPosterManager from './AdminMarketingPosterManager';
+import AdminTentCardManager from './AdminTentCardManager';
 import { INITIAL_GLOBAL_SEO, BRANDORA_LOGO_URL } from '../data';
 import { INITIAL_LETTERHEAD_CONFIG } from '../letterheadData';
 import { INITIAL_BILL_BOOK_CONFIG } from '../billBookData';
@@ -37,6 +39,7 @@ import { INITIAL_ENVELOPE_CONFIG } from '../envelopeData';
 import { INITIAL_MOUSE_PAD_CONFIG } from '../mousePadData';
 import { INITIAL_MARKETING_BANNER_CONFIG } from '../bannerData';
 import { INITIAL_MARKETING_POSTER_CONFIG } from '../posterData';
+import { INITIAL_TENT_CARD_CONFIG } from '../tentCardData';
 
 interface AdminDashboardProps {
   inquiries: Inquiry[];
@@ -83,6 +86,9 @@ interface AdminDashboardProps {
   marketingPosterConfig?: MarketingPosterConfig;
   onUpdateMarketingPosterConfig?: (config: MarketingPosterConfig) => void;
   onPreviewMarketingPoster?: () => void;
+  tentCardConfig?: TentCardConfig;
+  onUpdateTentCardConfig?: (config: TentCardConfig) => void;
+  onPreviewTentCard?: () => void;
 }
 
 export default function AdminDashboard({
@@ -130,8 +136,11 @@ export default function AdminDashboard({
   marketingPosterConfig = INITIAL_MARKETING_POSTER_CONFIG,
   onUpdateMarketingPosterConfig,
   onPreviewMarketingPoster,
+  tentCardConfig = INITIAL_TENT_CARD_CONFIG,
+  onUpdateTentCardConfig,
+  onPreviewTentCard,
 }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'marketing-posters' | 'marketing-banners' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
+  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'marketing-posters' | 'marketing-banners' | 'tent-cards' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
@@ -400,6 +409,16 @@ export default function AdminDashboard({
           >
             <Megaphone className="w-3.5 h-3.5" />
             <span>Marketing Banners</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('tent-cards')}
+            className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-2 ${
+              activeTab === 'tent-cards' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Package className="w-3.5 h-3.5" />
+            <span>Tent Cards</span>
           </button>
 
           <button
@@ -832,6 +851,14 @@ export default function AdminDashboard({
             config={marketingBannerConfig}
             onUpdateConfig={onUpdateMarketingBannerConfig || (() => {})}
             onPreviewLive={onPreviewMarketingBanner}
+          />
+        )}
+
+        {activeTab === 'tent-cards' && (
+          <AdminTentCardManager
+            config={tentCardConfig}
+            onUpdateConfig={onUpdateTentCardConfig || (() => {})}
+            onPreviewLive={onPreviewTentCard}
           />
         )}
 

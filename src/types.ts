@@ -469,6 +469,26 @@ export interface MarketingBannerConfig {
   featureHighlights: string[];
 }
 
+export interface TentCardQuantityTier {
+  quantity: number;
+  totalPrice: number;
+  pricePerUnit: number;
+}
+
+export interface TentCardConfig {
+  id: string;
+  name: string;
+  category: string;
+  tagline: string;
+  description: string;
+  images: string[];
+  printedSidesSize: string;
+  printing: string;
+  cardStock: string;
+  finishes: string[];
+  quantityTiers: TentCardQuantityTier[];
+}
+
 export interface TabletopStandeeCartConfig {
   sizeLabel: string;
   sizeAdjustment: number;
@@ -496,6 +516,12 @@ export interface MarketingPosterCartConfig {
   designFileType?: string;
   designFileSize?: string;
   designFileDataUrl?: string;
+}
+
+export interface TentCardCartConfig {
+  finish: string;
+  exactTierTotal: number;
+  pricePerUnit: number;
 }
 
 export interface CartItem {
@@ -605,6 +631,7 @@ export interface CartItem {
   };
   tabletopStandeeConfig?: TabletopStandeeCartConfig;
   marketingPosterConfig?: MarketingPosterCartConfig;
+  tentCardConfig?: TentCardCartConfig;
 }
 
 export interface Order {

@@ -358,7 +358,9 @@ export default function CheckoutModal({
                               alt={item.product.name}
                               referrerPolicy="no-referrer"
                               className={`w-full h-full ${
-                                item.marketingPosterConfig ? 'object-contain' : 'object-cover'
+                                item.marketingPosterConfig || item.tentCardConfig
+                                  ? 'object-contain'
+                                  : 'object-cover'
                               }`}
                             />
                           ) : (
@@ -367,7 +369,16 @@ export default function CheckoutModal({
                         </div>
                         <div className="min-w-0 flex-1 text-xs">
                           <span className="font-bold text-slate-800 truncate block">{item.product.name}</span>
-                          {item.tabletopStandeeConfig ? (
+                          {item.tentCardConfig ? (
+                            <>
+                              <span className="text-[10px] text-slate-600 font-semibold block">
+                                Qty: {item.quantity.toLocaleString('en-IN')} • {item.tentCardConfig.finish} finish
+                              </span>
+                              <span className="text-[10px] text-slate-500 block">
+                                {`₹${item.tentCardConfig.pricePerUnit.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} per unit • MRP Incl. Taxes
+                              </span>
+                            </>
+                          ) : item.tabletopStandeeConfig ? (
                             <>
                               <span className="text-[10px] text-slate-600 font-semibold block">
                                 Qty: {item.quantity.toLocaleString('en-IN')} • {item.tabletopStandeeConfig.sizeLabel}

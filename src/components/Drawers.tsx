@@ -123,7 +123,7 @@ export default function Drawers({
               cart.map((item, idx) => {
                 // Find matching rate
                 let activeRate = item.unitPrice || item.product.price;
-                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig && !item.marketingPosterConfig && !item.tabletopStandeeConfig) {
+                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig && !item.marketingPosterConfig && !item.tabletopStandeeConfig && !item.tentCardConfig) {
                   for (const tier of [...(item.product.bulkPricing || [])].sort((a,b) => b.minQty - a.minQty)) {
                     if (item.quantity >= tier.minQty) {
                       activeRate = tier.pricePerUnit;
@@ -163,6 +163,7 @@ export default function Drawers({
                           className={`w-full h-full ${
                             item.product.id === 'mkt-signage-standees-03' ||
                             item.marketingPosterConfig
+                              || item.tentCardConfig
                               ? 'object-contain'
                               : 'object-cover'
                           }`}
@@ -176,7 +177,16 @@ export default function Drawers({
                     <div className="text-xs space-y-1 flex-1 min-w-0">
                       <span className="text-[10px] font-bold text-orange-600 uppercase tracking-wider">{item.product.category}</span>
                       <h4 className="font-extrabold text-slate-900 line-clamp-1 pr-6">{item.product.name}</h4>
-                      {item.tabletopStandeeConfig ? (
+                      {item.tentCardConfig ? (
+                        <div className="space-y-0.5 text-[11px] text-slate-500">
+                          <p className="font-semibold text-slate-700">
+                            {item.tentCardConfig.finish} finish · MRP Inclusive of Taxes
+                          </p>
+                          <p className="text-[10px]">
+                            {item.quantity.toLocaleString('en-IN')} units · {`₹${item.tentCardConfig.pricePerUnit.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} per unit
+                          </p>
+                        </div>
+                      ) : item.tabletopStandeeConfig ? (
                         <div className="space-y-0.5 text-[11px] text-slate-500">
                           <p className="font-semibold text-slate-700">
                             {item.tabletopStandeeConfig.sizeLabel} · MRP Inclusive of Taxes
@@ -347,14 +357,14 @@ export default function Drawers({
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span className="text-slate-500">
                           Qty: <strong className="tabular-nums">{item.quantity.toLocaleString('en-IN')} {item.billBookConfig ? (item.quantity === 1 ? 'Pad' : 'Pads') : 'Units'}</strong>
-                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig) && (
+                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig || item.tentCardConfig) && (
                             <span className="ml-1.5 text-[10px] text-slate-400 font-mono">
                               (₹{activeRate.toFixed(2)}/{item.billBookConfig ? 'pad' : 'unit'})
                             </span>
                           )}
                         </span>
                         <span className="text-slate-900 font-extrabold tabular-nums font-mono">
-                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig ? 2 : 0, maximumFractionDigits: 2 })}
+                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig || item.tentCardConfig ? 2 : 0, maximumFractionDigits: 2 })}
                         </span>
                       </div>
                     </div>

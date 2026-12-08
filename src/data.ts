@@ -1,5 +1,6 @@
 import { Product, Category, Testimonial, BlogPost, FAQItem, AnnouncementConfig, StoreGlobalSEO } from './types';
 import { INITIAL_MARKETING_POSTER_CONFIG, marketingPosterConfigToProduct } from './posterData';
+import { INITIAL_TENT_CARD_CONFIG, tentCardConfigToProduct } from './tentCardData';
 
 export const BRANDORA_LOGO_URL = 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796404195/1_z4tvcd.png';
 
@@ -352,6 +353,7 @@ export const PRODUCTS: Product[] = [
     availabilityStatus: 'in_stock',
     isFeatured: true,
   },
+  tentCardConfigToProduct(INITIAL_TENT_CARD_CONFIG),
   marketingPosterConfigToProduct(INITIAL_MARKETING_POSTER_CONFIG),
   {
     id: 'mkt-flyer-01',
