@@ -40,6 +40,7 @@ import EnvelopeDetailPage from './components/EnvelopeDetailPage';
 import MousePadDetailPage from './components/MousePadDetailPage';
 import SignageProductPage from './components/SignageProductPage';
 import MarketingPosterPage from './components/MarketingPosterPage';
+import MarketingBannerPage from './components/MarketingBannerPage';
 
 import { PRODUCTS as INITIAL_PRODUCTS, CATEGORIES as INITIAL_CATEGORIES, INITIAL_ANNOUNCEMENT, INITIAL_GLOBAL_SEO } from './data';
 import {
@@ -80,8 +81,12 @@ import {
   BillBookConfig,
   EnvelopeConfig,
   MousePadConfig,
+  MarketingBannerConfig,
   MarketingPosterConfig,
 } from './types';
+import {
+  INITIAL_MARKETING_BANNER_CONFIG,
+} from './bannerData';
 import {
   INITIAL_MARKETING_POSTER_CONFIG,
   marketingPosterConfigToProduct,
@@ -122,6 +127,7 @@ export default function App() {
       'mousepad-detail': '/stationery/custom-mouse-pad',
       'signage-product': '/signage-marketing-standees',
       'marketing-poster': '/signage-marketing-posters',
+      'marketing-banner': '/signage-marketing-banners',
     };
 
     let path = routeOverride || paths[page];
@@ -161,6 +167,8 @@ export default function App() {
   const [mousePadConfig, setMousePadConfig] = useState<MousePadConfig>(INITIAL_MOUSE_PAD_CONFIG);
   const [marketingPosterConfig, setMarketingPosterConfig] =
     useState<MarketingPosterConfig>(INITIAL_MARKETING_POSTER_CONFIG);
+  const [marketingBannerConfig, setMarketingBannerConfig] =
+    useState<MarketingBannerConfig>(INITIAL_MARKETING_BANNER_CONFIG);
 
   // Read browser routes and support legacy hash URLs.
   useEffect(() => {
@@ -226,6 +234,8 @@ export default function App() {
         route === '/products/custom-marketing-posters'
       ) {
         setActivePageState('marketing-poster');
+      } else if (route === '/signage-marketing-banners') {
+        setActivePageState('marketing-banner');
       } else if (route.startsWith('/visiting-cards/') || route.startsWith('visiting-cards/')) {
         const slug = route.split('/').filter(Boolean).pop() || '';
         const match = INITIAL_VISITING_CARDS.find((c) => c.slug === slug);
@@ -840,6 +850,10 @@ export default function App() {
         ? prev.map((product) => (product.id === updated.id ? syncedProduct : product))
         : [syncedProduct, ...prev];
     });
+  };
+
+  const handleUpdateMarketingBannerConfig = (updated: MarketingBannerConfig) => {
+    setMarketingBannerConfig(updated);
   };
 
   const handleOpenMousePad = () => {
@@ -1676,6 +1690,19 @@ export default function App() {
           />
         )}
 
+        {activePage === 'marketing-banner' && (
+          <MarketingBannerPage
+            config={marketingBannerConfig}
+            onBack={() => {
+              setSelectedCategory('signs-marketing');
+              setActivePage('all-products');
+            }}
+            onSubmitInquiry={handleSubmitInquiry}
+            onOpenPosters={() => setActivePage('marketing-poster')}
+            onOpenStandees={() => setActivePage('signage-product')}
+          />
+        )}
+
         {/* VIEW 2B: DEDICATED VISITING CARDS CATEGORY PAGE */}
         {activePage === 'visiting-cards' && (
           <VisitingCardsPage
@@ -1979,6 +2006,9 @@ export default function App() {
             marketingPosterConfig={marketingPosterConfig}
             onUpdateMarketingPosterConfig={handleUpdateMarketingPosterConfig}
             onPreviewMarketingPoster={() => setActivePage('marketing-poster')}
+            marketingBannerConfig={marketingBannerConfig}
+            onUpdateMarketingBannerConfig={handleUpdateMarketingBannerConfig}
+            onPreviewMarketingBanner={() => setActivePage('marketing-banner')}
           />
         )}
 
@@ -2057,7 +2087,10 @@ export default function App() {
             (!cart.some((i) => Boolean(i.envelopeConfig)) || envelopeConfig.codEnabled) &&
             (!cart.some((i) => Boolean(i.billBookConfig)) || billBookConfig.delivery.codEnabled) &&
             (!cart.some((i) => Boolean(i.letterheadConfig)) || letterheadConfig.delivery.codEnabled) &&
-            (!cart.some((i) => Boolean(i.marketingPosterConfig)) || marketingPosterConfig.delivery.codEnabled)
+            (!cart.some((i) => Boolean(i.marketingPosterConfig)) || marketingPosterConfig.delivery.codEnabled) &&
+            !cart.some(
+              (i) => i.tabletopStandeeConfig?.deliveryType === 'fastest'
+            )
           }
         />
       )}

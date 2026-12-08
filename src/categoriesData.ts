@@ -167,7 +167,6 @@ export const ALL_CATEGORIES: Category[] = [
         items: [
           { name: 'Standees' },
           { name: 'Posters' },
-          { name: 'Bulk Posters' },
           { name: 'Banners' },
           { name: 'Tabletop Standees' },
           { name: 'Foam Boards' },

@@ -56,17 +56,15 @@ import { ALL_CATEGORIES } from './categoriesData';
 
 export const CATEGORIES: Category[] = ALL_CATEGORIES;
 
-export const SIGNAGE_PRICING_TIERS = [
-  { quantity: 1, totalPrice: 2215, pricePerUnit: 2215 },
-  { quantity: 2, totalPrice: 4020, pricePerUnit: 2010 },
-  { quantity: 3, totalPrice: 6030, pricePerUnit: 2010 },
-  { quantity: 4, totalPrice: 8040, pricePerUnit: 2010 },
-  { quantity: 5, totalPrice: 9500, pricePerUnit: 1900 },
-  { quantity: 10, totalPrice: 18000, pricePerUnit: 1800 },
-  { quantity: 25, totalPrice: 45000, pricePerUnit: 1800 },
-  { quantity: 50, totalPrice: 90000, pricePerUnit: 1800 },
-  { quantity: 100, totalPrice: 180000, pricePerUnit: 1800 },
-] as const;
+export const SIGNAGE_BASE_PRICE = 788;
+export const SIGNAGE_A3_ADJUSTMENT = 157;
+export const SIGNAGE_PRICING_TIERS = [1, 2, 3, 4, 5, 10, 25, 50, 100].map(
+  (quantity) => ({
+    quantity,
+    totalPrice: quantity * SIGNAGE_BASE_PRICE,
+    pricePerUnit: SIGNAGE_BASE_PRICE,
+  })
+);
 
 export const PRODUCTS: Product[] = [
   // 1. VISITING CARDS & BUSINESS PRINTING
@@ -322,15 +320,15 @@ export const PRODUCTS: Product[] = [
   // 2. MARKETING & ADVERTISING MATERIALS
   {
     id: 'mkt-signage-standees-03',
-    name: 'Signage, Marketing & Standees',
-    category: 'Marketing and Advertising Materials',
+    name: 'Tabletop Standees',
+    category: 'Signs, Posters & Marketing Materials',
     subCategory: 'standees-banners',
-    description: 'Premium signage and event display materials for retail promotions, exhibitions, launches, and corporate events. Choose a quantity tier for transparent pricing or contact us for a custom quotation.',
+    description: 'Make a Big Impression in Seconds with Custom Tabletop Standees. Turn any counter, reception desk, or trade show booth into a high-impact promotional space. Lightweight, portable, and effortless to assemble, our Tabletop Standees are designed to grab attention right where customers make decisions. Pop them up in seconds with zero tools required—ideal for fast-paced events, pop-up shops, and daily retail displays. Choose compact A4 for tight counter spaces or upgrade to bold A3 for maximum visibility across the room. Order anywhere from a single standee to 100+ units for multi-location rollouts, events, and retail chains, with transparent flat per-unit pricing inclusive of all applicable taxes. Perfect for displaying QR code menus, limited-time offers, brand messaging, or directional signage.',
     images: [
       'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
     ],
-    mrp: 2215,
-    price: 2215,
+    mrp: SIGNAGE_BASE_PRICE,
+    price: SIGNAGE_BASE_PRICE,
     rating: 5,
     reviewsCount: 0,
     colors: [
@@ -342,10 +340,11 @@ export const PRODUCTS: Product[] = [
       pricePerUnit,
     })),
     features: [
-      'Premium signage and standee display presentation',
-      'High-impact visual branding for events and retail spaces',
-      'Quantity-based pricing with exact listed totals',
-      'Custom quotations available for other order quantities',
+      'Portable attention-grabbing signs you can set up in seconds',
+      'A4 size included in the base price',
+      'A3 upgrade available for an additional ₹157 per unit',
+      'Useful for QR code menus, offers, branding and directional signs',
+      'Flat per-unit pricing across all listed quantities',
     ],
     printingMethod: 'Professional Large-Format Printing',
     productionTime: 'Contact us for production timing',

@@ -19,6 +19,7 @@ import {
   BillBookConfig,
   EnvelopeConfig,
   MousePadConfig,
+  MarketingBannerConfig,
   MarketingPosterConfig,
 } from '../types';
 import SEOManagementSection from './SEOManagementSection';
@@ -27,12 +28,14 @@ import AdminLetterheadManager from './AdminLetterheadManager';
 import AdminBillBookManager from './AdminBillBookManager';
 import AdminEnvelopeManager from './AdminEnvelopeManager';
 import AdminMousePadManager from './AdminMousePadManager';
+import AdminMarketingBannerManager from './AdminMarketingBannerManager';
 import AdminMarketingPosterManager from './AdminMarketingPosterManager';
 import { INITIAL_GLOBAL_SEO, BRANDORA_LOGO_URL } from '../data';
 import { INITIAL_LETTERHEAD_CONFIG } from '../letterheadData';
 import { INITIAL_BILL_BOOK_CONFIG } from '../billBookData';
 import { INITIAL_ENVELOPE_CONFIG } from '../envelopeData';
 import { INITIAL_MOUSE_PAD_CONFIG } from '../mousePadData';
+import { INITIAL_MARKETING_BANNER_CONFIG } from '../bannerData';
 import { INITIAL_MARKETING_POSTER_CONFIG } from '../posterData';
 
 interface AdminDashboardProps {
@@ -74,6 +77,9 @@ interface AdminDashboardProps {
   mousePadConfig?: MousePadConfig;
   onUpdateMousePadConfig?: (config: MousePadConfig) => void;
   onPreviewMousePad?: () => void;
+  marketingBannerConfig?: MarketingBannerConfig;
+  onUpdateMarketingBannerConfig?: (config: MarketingBannerConfig) => void;
+  onPreviewMarketingBanner?: () => void;
   marketingPosterConfig?: MarketingPosterConfig;
   onUpdateMarketingPosterConfig?: (config: MarketingPosterConfig) => void;
   onPreviewMarketingPoster?: () => void;
@@ -118,11 +124,14 @@ export default function AdminDashboard({
   mousePadConfig = INITIAL_MOUSE_PAD_CONFIG,
   onUpdateMousePadConfig,
   onPreviewMousePad,
+  marketingBannerConfig = INITIAL_MARKETING_BANNER_CONFIG,
+  onUpdateMarketingBannerConfig,
+  onPreviewMarketingBanner,
   marketingPosterConfig = INITIAL_MARKETING_POSTER_CONFIG,
   onUpdateMarketingPosterConfig,
   onPreviewMarketingPoster,
 }: AdminDashboardProps) {
-  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'marketing-posters' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
+  const [activeTab, setActiveTab] = useState<'inquiries' | 'orders' | 'visiting-cards' | 'letterhead' | 'bill-book' | 'envelopes' | 'mouse-pad' | 'marketing-posters' | 'marketing-banners' | 'products' | 'seo' | 'announcement' | 'settings'>('inquiries');
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [selectedInquiry, setSelectedInquiry] = useState<Inquiry | null>(null);
@@ -384,6 +393,16 @@ export default function AdminDashboard({
           </button>
 
           <button
+            onClick={() => setActiveTab('marketing-banners')}
+            className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-2 ${
+              activeTab === 'marketing-banners' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Megaphone className="w-3.5 h-3.5" />
+            <span>Marketing Banners</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('products')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 flex items-center gap-2 ${
               activeTab === 'products' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
@@ -559,6 +578,27 @@ export default function AdminDashboard({
                     <div>
                       <span className="font-bold text-slate-800 block mb-1">Uploaded Brand Artwork:</span>
                       <img src={selectedInquiry.logoUrl} alt="Logo" className="w-20 h-20 object-contain rounded-xl border p-1 bg-slate-50" />
+                    </div>
+                  )}
+
+                  {selectedInquiry.uploadedFileDataUrl && selectedInquiry.uploadedFileName && (
+                    <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-3">
+                      <span className="font-bold text-slate-800 block mb-1">Uploaded design:</span>
+                      <a
+                        href={selectedInquiry.uploadedFileDataUrl}
+                        download={selectedInquiry.uploadedFileName}
+                        className="text-blue-700 underline underline-offset-2"
+                      >
+                        {selectedInquiry.uploadedFileName}
+                        {selectedInquiry.uploadedFileSize ? ` · ${selectedInquiry.uploadedFileSize}` : ''}
+                      </a>
+                      {selectedInquiry.uploadedFileType?.startsWith('image/') && (
+                        <img
+                          src={selectedInquiry.uploadedFileDataUrl}
+                          alt="Uploaded banner design preview"
+                          className="mt-2 max-h-32 max-w-full rounded-lg border border-blue-100 bg-white object-contain"
+                        />
+                      )}
                     </div>
                   )}
 
@@ -784,6 +824,14 @@ export default function AdminDashboard({
             config={marketingPosterConfig}
             onUpdateConfig={onUpdateMarketingPosterConfig || (() => {})}
             onPreviewLive={onPreviewMarketingPoster}
+          />
+        )}
+
+        {activeTab === 'marketing-banners' && (
+          <AdminMarketingBannerManager
+            config={marketingBannerConfig}
+            onUpdateConfig={onUpdateMarketingBannerConfig || (() => {})}
+            onPreviewLive={onPreviewMarketingBanner}
           />
         )}
 

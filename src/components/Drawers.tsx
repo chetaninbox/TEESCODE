@@ -65,13 +65,17 @@ export default function Drawers({
     (sum, item) => sum + (item.marketingPosterConfig?.deliveryCharge ?? 0),
     0
   );
+  const standeeDeliveryTotal = cart.reduce(
+    (sum, item) => sum + (item.tabletopStandeeConfig?.deliveryCharge ?? 0),
+    0
+  );
   const taxableSubtotal = cart.reduce(
     (sum, item) => (item.isTaxInclusive ? sum : sum + getItemLineTotal(item)),
     0
   );
   const hasOnlyTaxInclusive = cart.length > 0 && taxableSubtotal === 0;
   const gstTax = Math.round(taxableSubtotal * 0.18); // 18% CGST/SGST on non-MRP-inclusive B2B items
-  const grandTotal = subtotal + gstTax + posterDeliveryTotal;
+  const grandTotal = subtotal + gstTax + posterDeliveryTotal + standeeDeliveryTotal;
 
   if (!cartOpen && !wishlistOpen) return null;
 
@@ -119,7 +123,7 @@ export default function Drawers({
               cart.map((item, idx) => {
                 // Find matching rate
                 let activeRate = item.unitPrice || item.product.price;
-                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig && !item.marketingPosterConfig) {
+                if (!item.visitingCardConfig && !item.letterheadConfig && !item.billBookConfig && !item.envelopeConfig && !item.mousePadConfig && !item.marketingPosterConfig && !item.tabletopStandeeConfig) {
                   for (const tier of [...(item.product.bulkPricing || [])].sort((a,b) => b.minQty - a.minQty)) {
                     if (item.quantity >= tier.minQty) {
                       activeRate = tier.pricePerUnit;
@@ -172,7 +176,25 @@ export default function Drawers({
                     <div className="text-xs space-y-1 flex-1 min-w-0">
                       <span className="text-[10px] font-bold text-orange-600 uppercase tracking-wider">{item.product.category}</span>
                       <h4 className="font-extrabold text-slate-900 line-clamp-1 pr-6">{item.product.name}</h4>
-                      {item.marketingPosterConfig ? (
+                      {item.tabletopStandeeConfig ? (
+                        <div className="space-y-0.5 text-[11px] text-slate-500">
+                          <p className="font-semibold text-slate-700">
+                            {item.tabletopStandeeConfig.sizeLabel} · MRP Inclusive of Taxes
+                          </p>
+                          <p className="text-[10px]">
+                            {item.tabletopStandeeConfig.deliveryLabel}
+                            {item.tabletopStandeeConfig.pinCode
+                              ? ` (PIN ${item.tabletopStandeeConfig.pinCode})`
+                              : ''}
+                            {' · '}Est. {item.tabletopStandeeConfig.estimatedDeliveryDate}
+                          </p>
+                          <p className="text-[10px]">
+                            Delivery: {item.tabletopStandeeConfig.deliveryCharge === 0
+                              ? 'FREE'
+                              : `₹${item.tabletopStandeeConfig.deliveryCharge.toLocaleString('en-IN')}`}
+                          </p>
+                        </div>
+                      ) : item.marketingPosterConfig ? (
                         <div className="space-y-0.5 text-[11px] text-slate-500">
                           <p className="font-semibold text-slate-700">
                             {item.marketingPosterConfig.sizeName} ({item.marketingPosterConfig.sizeDimensions}) · {item.marketingPosterConfig.paperFinish}
@@ -325,14 +347,14 @@ export default function Drawers({
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <span className="text-slate-500">
                           Qty: <strong className="tabular-nums">{item.quantity.toLocaleString('en-IN')} {item.billBookConfig ? (item.quantity === 1 ? 'Pad' : 'Pads') : 'Units'}</strong>
-                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig) && (
+                          {(item.visitingCardConfig || item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig) && (
                             <span className="ml-1.5 text-[10px] text-slate-400 font-mono">
                               (₹{activeRate.toFixed(2)}/{item.billBookConfig ? 'pad' : 'unit'})
                             </span>
                           )}
                         </span>
                         <span className="text-slate-900 font-extrabold tabular-nums font-mono">
-                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig ? 2 : 0, maximumFractionDigits: 2 })}
+                          ₹{lineTotal.toLocaleString('en-IN', { minimumFractionDigits: item.letterheadConfig || item.billBookConfig || item.envelopeConfig || item.mousePadConfig || item.marketingPosterConfig || item.tabletopStandeeConfig ? 2 : 0, maximumFractionDigits: 2 })}
                         </span>
                       </div>
                     </div>
@@ -354,6 +376,12 @@ export default function Drawers({
                   <div className="flex justify-between text-slate-500">
                     <span>Poster delivery charges</span>
                     <span className="font-mono font-bold text-slate-900">₹{posterDeliveryTotal.toLocaleString('en-IN')}</span>
+                  </div>
+                )}
+                {standeeDeliveryTotal > 0 && (
+                  <div className="flex justify-between text-slate-500">
+                    <span>Tabletop Standee delivery</span>
+                    <span className="font-mono font-bold text-slate-900">₹{standeeDeliveryTotal.toLocaleString('en-IN')}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-slate-500">

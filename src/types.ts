@@ -115,6 +115,10 @@ export interface Inquiry {
   status: 'pending' | 'processing' | 'quoted' | 'approved' | 'completed';
   createdAt: string;
   notes?: string;
+  uploadedFileName?: string;
+  uploadedFileType?: string;
+  uploadedFileSize?: string;
+  uploadedFileDataUrl?: string;
   quotedAmount?: number;
 }
 
@@ -451,6 +455,30 @@ export interface MarketingPosterConfig {
   delivery: MarketingPosterDeliveryConfig;
 }
 
+export interface MarketingBannerConfig {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: string;
+  images: string[];
+  bannerTypes: string[];
+  sizeOptions: string[];
+  printingOptions: string[];
+  quantityOptions: string[];
+  featureHighlights: string[];
+}
+
+export interface TabletopStandeeCartConfig {
+  sizeLabel: string;
+  sizeAdjustment: number;
+  deliveryType: 'fastest' | 'standard';
+  deliveryLabel: string;
+  deliveryCharge: number;
+  estimatedDeliveryDate: string;
+  pinCode?: string;
+}
+
 export interface MarketingPosterCartConfig {
   sizeName: string;
   sizeDimensions: string;
@@ -575,6 +603,7 @@ export interface CartItem {
     requestCustomDesign?: boolean;
     designBrief?: string;
   };
+  tabletopStandeeConfig?: TabletopStandeeCartConfig;
   marketingPosterConfig?: MarketingPosterCartConfig;
 }
 

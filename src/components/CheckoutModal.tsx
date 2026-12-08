@@ -40,6 +40,7 @@ export default function CheckoutModal({
     state: 'Maharashtra',
     pinCode:
       cart.find((item) => item.marketingPosterConfig?.pinCode)?.marketingPosterConfig?.pinCode ||
+      cart.find((item) => item.tabletopStandeeConfig?.pinCode)?.tabletopStandeeConfig?.pinCode ||
       '400021',
   });
 
@@ -73,12 +74,15 @@ export default function CheckoutModal({
     taxableSubtotal - Math.round(taxableSubtotal * (discountPercent / 100))
   );
   const gstTax = hasOnlyTaxInclusive ? 0 : Math.round(discountedTaxable * 0.18);
-  const posterDeliveryFee = cart.reduce(
+  const configuredDeliveryFee = cart.reduce(
     (sum, item) => sum + (item.marketingPosterConfig?.deliveryCharge ?? 0),
+    0
+  ) + cart.reduce(
+    (sum, item) => sum + (item.tabletopStandeeConfig?.deliveryCharge ?? 0),
     0
   );
   const nationwideShippingFee = hasOnlyTaxInclusive || discountedSubtotal >= 2500 ? 0 : 250;
-  const shippingFee = posterDeliveryFee + nationwideShippingFee;
+  const shippingFee = configuredDeliveryFee + nationwideShippingFee;
   const orderTotal = discountedSubtotal + gstTax + shippingFee;
 
   // Cash on Delivery is available only when enabled and every configured item allows it.
@@ -86,7 +90,11 @@ export default function CheckoutModal({
     (item) =>
       (item.letterheadConfig && item.letterheadConfig.deliverySpeed !== 'Standard Delivery') ||
       (item.mousePadConfig && item.mousePadConfig.deliverySpeed !== 'Standard Delivery') ||
-      (item.marketingPosterConfig && !item.marketingPosterConfig.codEligible)
+      (item.marketingPosterConfig && !item.marketingPosterConfig.codEligible) ||
+      (item.tabletopStandeeConfig && item.tabletopStandeeConfig.deliveryType !== 'standard')
+  );
+  const hasFastestStandeeDelivery = cart.some(
+    (item) => item.tabletopStandeeConfig?.deliveryType === 'fastest'
   );
   const isCodAvailableForCart = Boolean(codEnabled && !hasNonStandardLetterhead);
 
@@ -125,6 +133,18 @@ export default function CheckoutModal({
     if (posterPinMismatch) {
       setFormError(
         `The delivery PIN for ${posterPinMismatch.product.name} must match the checked PIN code (${posterPinMismatch.marketingPosterConfig?.pinCode}).`
+      );
+      setStep('details');
+      return;
+    }
+    const standeePinMismatch = cart.find(
+      (item) =>
+        item.tabletopStandeeConfig?.pinCode &&
+        item.tabletopStandeeConfig.pinCode !== formData.pinCode
+    );
+    if (standeePinMismatch) {
+      setFormError(
+        `The delivery PIN for ${standeePinMismatch.product.name} must match the checked PIN code (${standeePinMismatch.tabletopStandeeConfig?.pinCode}).`
       );
       setStep('details');
       return;
@@ -347,7 +367,22 @@ export default function CheckoutModal({
                         </div>
                         <div className="min-w-0 flex-1 text-xs">
                           <span className="font-bold text-slate-800 truncate block">{item.product.name}</span>
-                          {item.marketingPosterConfig ? (
+                          {item.tabletopStandeeConfig ? (
+                            <>
+                              <span className="text-[10px] text-slate-600 font-semibold block">
+                                Qty: {item.quantity.toLocaleString('en-IN')} • {item.tabletopStandeeConfig.sizeLabel}
+                              </span>
+                              <span className="text-[10px] text-slate-500 block">
+                                {item.tabletopStandeeConfig.deliveryLabel}
+                                {item.tabletopStandeeConfig.pinCode
+                                  ? ` (PIN ${item.tabletopStandeeConfig.pinCode})`
+                                  : ''} • Est. {item.tabletopStandeeConfig.estimatedDeliveryDate} • Delivery{' '}
+                                {item.tabletopStandeeConfig.deliveryCharge === 0
+                                  ? 'FREE'
+                                  : `₹${item.tabletopStandeeConfig.deliveryCharge.toLocaleString('en-IN')}`} • MRP Incl. Taxes
+                              </span>
+                            </>
+                          ) : item.marketingPosterConfig ? (
                             <>
                               <span className="text-[10px] text-slate-600 font-semibold block">
                                 Qty: {item.quantity.toLocaleString('en-IN')} • {item.marketingPosterConfig.sizeName} ({item.marketingPosterConfig.sizeDimensions}) • {item.marketingPosterConfig.paperFinish}
@@ -522,9 +557,9 @@ export default function CheckoutModal({
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Poster delivery charges:</span>
+                    <span>Configured delivery charges:</span>
                     <span className="font-medium text-slate-800">
-                      {posterDeliveryFee === 0 ? 'FREE' : `₹${posterDeliveryFee.toLocaleString('en-IN')}`}
+                      {configuredDeliveryFee === 0 ? 'FREE' : `₹${configuredDeliveryFee.toLocaleString('en-IN')}`}
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -629,8 +664,10 @@ export default function CheckoutModal({
                       Cash on Delivery (Standard Delivery Only)
                     </span>
                     <span className="text-[11px] text-slate-500 font-light block">
-                      {!codEnabled
-                        ? 'Cash on Delivery is currently disabled by store admin.'
+                      {hasFastestStandeeDelivery
+                        ? 'Cash on Delivery is unavailable with Fastest Delivery.'
+                        : !codEnabled
+                          ? 'Cash on Delivery is currently disabled by store admin.'
                         : hasNonStandardLetterhead
                           ? 'Unavailable for Same Day / Next Working Day orders. Switch to Standard Delivery to use COD.'
                           : 'Pay in cash or UPI upon delivery of your Standard Delivery order.'}
