@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { X, Check, ShoppingCart, Star, HelpCircle, Truck, Calculator, Sparkles } from 'lucide-react';
 import { Product } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface QuickViewModalProps {
   product: Product;
@@ -71,8 +72,13 @@ export default function QuickViewModal({
               <img
                 src={product.images[0]}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${
+                  product.id === 'mkt-signage-standees-03' || product.id === 'mkt-tent-cards-01'
+                    ? 'object-contain'
+                    : 'object-cover'
+                }`}
                 referrerPolicy="no-referrer"
+                onError={handleProductImageError}
               />
             </div>
 

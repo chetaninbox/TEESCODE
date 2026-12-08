@@ -15,6 +15,7 @@ import {
   SIGNAGE_PRICING_TIERS,
 } from '../data';
 import { CartItem, Product } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface SignageProductPageProps {
   product: Product;
@@ -158,6 +159,7 @@ export default function SignageProductPage({
                 alt="Tabletop Standees"
                 className="h-full w-full object-contain"
                 referrerPolicy="no-referrer"
+                onError={handleProductImageError}
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-700 shadow-sm">
                 <Check className="h-3.5 w-3.5 text-emerald-600" />

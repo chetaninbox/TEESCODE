@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Heart, Eye, ShoppingCart, Sparkles, Star } from 'lucide-react';
 import { Product } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface ProductCardProps {
   product: Product;
@@ -67,11 +68,14 @@ export default function ProductCard({
           src={hoverImage}
           alt={product.name}
           className={`w-full h-full ${
-            product.id === 'mkt-signage-standees-03' || isMarketingPoster
+            product.id === 'mkt-signage-standees-03' ||
+            product.id === 'mkt-tent-cards-01' ||
+            isMarketingPoster
               ? 'object-contain'
               : 'object-cover'
           } group-hover:scale-105 transition-transform duration-500`}
           referrerPolicy="no-referrer"
+          onError={handleProductImageError}
         />
 
         {/* Quick Hover Layer (Quick View button) */}

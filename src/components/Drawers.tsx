@@ -1,5 +1,6 @@
 import { X, Trash2, ShoppingCart, Heart, Sparkles, Send, FileText } from 'lucide-react';
 import { CartItem, Product } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface DrawersProps {
   cartOpen: boolean;
@@ -168,6 +169,7 @@ export default function Drawers({
                               : 'object-cover'
                           }`}
                           referrerPolicy="no-referrer"
+                          onError={handleProductImageError}
                         />
                       ) : (
                         <FileText className="w-6 h-6 text-orange-500" />
@@ -482,7 +484,17 @@ export default function Drawers({
 
                   <div className="w-16 h-16 rounded-xl bg-white overflow-hidden border shrink-0 flex items-center justify-center">
                     {prod.images[0] ? (
-                      <img src={prod.images[0]} alt={prod.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                      <img
+                        src={prod.images[0]}
+                        alt={prod.name}
+                        className={`w-full h-full ${
+                          prod.id === 'mkt-signage-standees-03' || prod.id === 'mkt-tent-cards-01'
+                            ? 'object-contain'
+                            : 'object-cover'
+                        }`}
+                        referrerPolicy="no-referrer"
+                        onError={handleProductImageError}
+                      />
                     ) : (
                       <FileText className="w-6 h-6 text-orange-500" />
                     )}

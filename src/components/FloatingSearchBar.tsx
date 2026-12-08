@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Product, Category } from '../types';
 import { CATEGORIES, PRODUCTS } from '../data';
+import { handleProductImageError } from '../utils/productImage';
 
 interface FloatingSearchBarProps {
   isOpen: boolean;
@@ -359,7 +360,12 @@ export default function FloatingSearchBar({
                             <img 
                               src={prod.images[0]} 
                               alt={prod.name}
-                              className="w-12 h-12 rounded-lg object-cover bg-slate-100 border border-slate-200 shrink-0" 
+                              className={`w-12 h-12 rounded-lg ${
+                                prod.id === 'mkt-signage-standees-03' || prod.id === 'mkt-tent-cards-01'
+                                  ? 'object-contain'
+                                  : 'object-cover'
+                              } bg-slate-100 border border-slate-200 shrink-0`}
+                              onError={handleProductImageError}
                             />
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">

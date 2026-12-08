@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Check, Maximize2, MessageCircle, ShoppingBag, X } from 'lucide-react';
 import { Product, CartItem, TentCardConfig } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface TentCardProductPageProps {
   config: TentCardConfig;
@@ -97,6 +98,7 @@ export default function TentCardProductPage({
                   alt={`${config.name} product view ${selectedImage + 1}`}
                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                   referrerPolicy="no-referrer"
+                  onError={handleProductImageError}
                 />
               )}
               <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm">
@@ -125,6 +127,7 @@ export default function TentCardProductPage({
                       alt={`${config.name} thumbnail ${index + 1}`}
                       className="h-full w-full object-contain"
                       referrerPolicy="no-referrer"
+                      onError={handleProductImageError}
                     />
                   </button>
                 ))}
@@ -374,6 +377,7 @@ export default function TentCardProductPage({
             alt={`${config.name} enlarged view`}
             className="max-h-full max-w-full object-contain"
             referrerPolicy="no-referrer"
+            onError={handleProductImageError}
             onClick={(event) => event.stopPropagation()}
           />
         </div>

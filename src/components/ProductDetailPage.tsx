@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Product, CartItem } from '../types';
 import { applySEOToDocument } from '../utils/seoUtils';
+import { handleProductImageError } from '../utils/productImage';
 
 interface ProductDetailPageProps {
   product: Product;
@@ -126,6 +127,7 @@ export default function ProductDetailPage({
                 src={product.images[activeImageIdx] || product.images[0]} 
                 alt={product.name}
                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" 
+                onError={handleProductImageError}
               />
 
               {product.isBestSeller && (
@@ -150,7 +152,7 @@ export default function ProductDetailPage({
                       activeImageIdx === idx ? 'border-orange-600 shadow-sm' : 'border-slate-200 hover:border-slate-400'
                     }`}
                   >
-                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover p-1" />
+                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-contain p-1" onError={handleProductImageError} />
                   </button>
                 ))}
               </div>

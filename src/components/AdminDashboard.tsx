@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { handleProductImageError } from '../utils/productImage';
 import { 
   Briefcase, TrendingUp, DollarSign, Clock, CheckCircle, Search, 
   RefreshCw, FileDown, Check, X, ShieldAlert, BadgeInfo, FileText, 
@@ -897,7 +898,7 @@ export default function AdminDashboard({
                       return (
                         <tr key={prod.id} className="hover:bg-slate-50/70 transition-colors">
                           <td className="py-3 px-4 flex items-center gap-3">
-                            <img src={prod.images[0]} alt={prod.name} className="w-10 h-10 rounded-lg object-contain bg-slate-50 border p-1 shrink-0" />
+                            <img src={prod.images[0]} alt={prod.name} className="w-10 h-10 rounded-lg object-contain bg-slate-50 border p-1 shrink-0" onError={handleProductImageError} />
                             <div className="min-w-0 max-w-xs">
                               <span className="font-bold text-slate-900 truncate block">{prod.name}</span>
                               <span className="text-[10px] text-slate-400 font-mono">{prod.id}</span>

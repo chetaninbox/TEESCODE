@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { CartItem, Order } from '../types';
 import { BRANDORA_LOGO_URL } from '../data';
+import { handleProductImageError } from '../utils/productImage';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -358,10 +359,13 @@ export default function CheckoutModal({
                               alt={item.product.name}
                               referrerPolicy="no-referrer"
                               className={`w-full h-full ${
-                                item.marketingPosterConfig || item.tentCardConfig
+                                item.marketingPosterConfig ||
+                                item.tentCardConfig ||
+                                item.product.id === 'mkt-signage-standees-03'
                                   ? 'object-contain'
                                   : 'object-cover'
                               }`}
+                              onError={handleProductImageError}
                             />
                           ) : (
                             <FileText className="w-4 h-4 text-orange-500" />

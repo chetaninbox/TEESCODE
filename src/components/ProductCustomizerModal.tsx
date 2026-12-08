@@ -4,6 +4,7 @@ import {
   RotateCcw, Sliders, ArrowRight, Layers, Info, Download 
 } from 'lucide-react';
 import { Product, CartItem } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface ProductCustomizerModalProps {
   product: Product;
@@ -189,6 +190,7 @@ export default function ProductCustomizerModal({
                   src={product.images[0]} 
                   alt={product.name}
                   className="w-full h-full object-contain p-4 transition-transform duration-300"
+                  onError={handleProductImageError}
                 />
 
                 {/* Color Tint Overlay Filter for previewing colors */}

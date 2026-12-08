@@ -5,6 +5,7 @@ import {
   ShieldCheck, LogOut, Check 
 } from 'lucide-react';
 import { Order, Inquiry, Product, CustomerUser } from '../types';
+import { handleProductImageError } from '../utils/productImage';
 
 interface CustomerAccountPageProps {
   orders: Order[];
@@ -184,7 +185,13 @@ export default function CustomerAccountPage({
                         <img 
                           src={item.customLogo || item.product.images[0]} 
                           alt={item.product.name}
-                          className="w-12 h-12 rounded-xl object-cover bg-slate-50 border p-1 shrink-0" 
+                          className={`w-12 h-12 rounded-xl ${
+                            item.product.id === 'mkt-signage-standees-03' ||
+                            item.product.id === 'mkt-tent-cards-01'
+                              ? 'object-contain'
+                              : 'object-cover'
+                          } bg-slate-50 border p-1 shrink-0`}
+                          onError={handleProductImageError}
                         />
                         <div className="min-w-0 flex-1">
                           <h4 className="text-xs font-bold text-slate-900 truncate">{item.product.name}</h4>
@@ -278,7 +285,7 @@ export default function CustomerAccountPage({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {wishlist.map((prod) => (
                   <div key={prod.id} className="bg-white p-4 rounded-3xl border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-3">
-                    <img src={prod.images[0]} alt={prod.name} className="w-full h-44 object-contain rounded-2xl bg-slate-50 p-2" />
+                    <img src={prod.images[0]} alt={prod.name} className="w-full h-44 object-contain rounded-2xl bg-slate-50 p-2" onError={handleProductImageError} />
                     <div>
                       <span className="text-[10px] text-slate-400 font-bold uppercase">{prod.category}</span>
                       <h4 className="text-xs font-bold text-slate-900 truncate mt-0.5">{prod.name}</h4>
