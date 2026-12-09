@@ -168,10 +168,10 @@ export const BillBookDetailPage: React.FC<BillBookDetailPageProps> = ({
     applySEOToDocument({
       title:
         config.seo?.metaTitle ||
-        `${config.name} Printing Online (${formatInr(config.basePrice)}) | Brandora Stationery`,
+        `${config.name} Printing Online (${formatInr(config.basePrice)}) | teescode.store Stationery`,
       description: config.seo?.metaDescription || config.description,
-      canonicalUrl: config.seo?.canonicalUrl || 'https://brandora.in/#/stationery/bill-book',
-      ogTitle: config.seo?.ogTitle || `${config.name} — Brandora Stationery`,
+      canonicalUrl: config.seo?.canonicalUrl || 'https://teescode.store/#/stationery/bill-book',
+      ogTitle: config.seo?.ogTitle || `${config.name} — teescode.store Stationery`,
       ogDescription: config.seo?.ogDescription || config.description,
       ogImage: galleryImages[0],
     });
@@ -1000,7 +1000,7 @@ export const BillBookDetailPage: React.FC<BillBookDetailPageProps> = ({
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Brandora Enterprises"
+                        placeholder="e.g. TeesCode Enterprises"
                         value={businessName}
                         onChange={(e) => setBusinessName(e.target.value)}
                         className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500"

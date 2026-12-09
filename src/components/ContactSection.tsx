@@ -15,7 +15,7 @@ export default function ContactSection() {
   const [showChat, setShowChat] = useState(false);
   const [chatMessage, setChatMessage] = useState('');
   const [chatLog, setChatLog] = useState<{ sender: 'user' | 'agent'; text: string; time: string }[]>([
-    { sender: 'agent', text: 'Namaste! Welcome to Brandora. I am Raghav, your corporate accounts expert. How can I help you customize your merchandise today?', time: 'Just now' }
+    { sender: 'agent', text: 'Namaste! Welcome to teescode.store. I am Raghav, your corporate accounts expert. How can I help you customize your merchandise today?', time: 'Just now' }
   ]);
 
   const handleSendMessage = (e: FormEvent) => {
@@ -59,7 +59,7 @@ export default function ContactSection() {
             <span>24/7 Corporate Desk</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-none mb-3">
-            Connect With Brandora Experts
+            Connect With teescode.store Experts
           </h1>
           <p className="text-sm text-slate-500 font-light leading-relaxed">
             Have questions about fabric GSM, laser debossing setups, multi-city split shipments, or custom welcome box configurations? Reach out and get answered in minutes.
@@ -264,7 +264,7 @@ export default function ContactSection() {
             <div className="bg-emerald-600 text-white p-4 flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center font-bold text-sm">R</div>
               <div>
-                <span className="font-bold text-xs block">Raghav - Brandora Executive</span>
+                <span className="font-bold text-xs block">Raghav - teescode.store Executive</span>
                 <span className="text-[9px] text-emerald-100 block">Typical response: 1 sec</span>
               </div>
             </div>

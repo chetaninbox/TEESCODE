@@ -168,7 +168,6 @@ export const ALL_CATEGORIES: Category[] = [
           { name: 'Standees' },
           { name: 'Posters' },
           { name: 'Banners' },
-          { name: 'Tabletop Standees' },
           { name: 'Foam Boards' },
           { name: 'Tabletop Signs' },
           { name: 'Tent Cards' },

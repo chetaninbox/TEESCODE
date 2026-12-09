@@ -359,7 +359,7 @@ export default function TShirtDetailPage({ setActivePage, onAddToCart }: TShirtD
           {/* Headline Title */}
           <div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
-              Customized Polo T-Shirt With Your Company Logo | Order Logo Printed Tees | Brandora
+              Customized Polo T-Shirt With Your Company Logo | Order Logo Printed Tees | teescode.store
             </h1>
             
             {/* Reviews and Orders Curation */}

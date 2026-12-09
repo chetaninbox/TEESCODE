@@ -127,7 +127,7 @@ export default function ProductCustomizerModal({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">
-                  Brandora Design Studio
+                  teescode.store Design Studio
                 </h3>
                 <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-100 uppercase">
                   Interactive Mockup

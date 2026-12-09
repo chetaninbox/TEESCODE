@@ -126,7 +126,7 @@ export const VisitingCardVisual: React.FC<{
           <circle cx="70" cy="68" r="14" fill="url(#vcCopper)" />
           <path d="M 65 68 L 70 62 L 75 68 L 70 74 Z" fill="#ffffff" />
           <text x="70" y="110" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="800" letterSpacing="2">
-            BRANDORA
+            teescode.store
           </text>
           <text x="70" y="126" textAnchor="middle" fill="#94a3b8" fontSize="7.5" fontWeight="600" letterSpacing="1.2">
             BESPOKE DIE-LINE
@@ -209,11 +209,11 @@ export const VisitingCardsPage: React.FC<VisitingCardsPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     applySEOToDocument({
-      title: 'Visiting Cards — Select from Various Shapes & Sizes | BRANDORA',
+      title: 'Visiting Cards — Select from Various Shapes & Sizes | teescode.store',
       description:
         'Shop custom Visiting Cards in 8 signature shapes: Standard, Classic, Rounded Corner, Square, Leaf, Oval, Circle, and Custom Shape die-cut cards starting at ₹200.',
-      canonicalUrl: 'https://brandora.in/visiting-cards',
-      ogTitle: 'Visiting Cards | Select from Various Shapes & Sizes — BRANDORA',
+      canonicalUrl: 'https://teescode.store/visiting-cards',
+      ogTitle: 'Visiting Cards | Select from Various Shapes & Sizes — teescode.store',
       ogDescription:
         'Premium 300–400 GSM visiting card printing in India. Upload your print-ready PDF/PNG/JPG or request custom design.',
     });

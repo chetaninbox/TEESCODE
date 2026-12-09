@@ -8,8 +8,8 @@ import { TESTIMONIALS, FAQS, PRODUCTS } from '../data';
 import { Product } from '../types';
 import ProductCard from './ProductCard';
 
-// 1. WHY CHOOSE BRANDORA (Section 12)
-export function WhyChooseBrandoraSection() {
+// 1. WHY CHOOSE TEESCODE.STORE (Section 12)
+export function WhyChooseTeescodeSection() {
   const pillars = [
     {
       icon: <ShieldCheck className="w-6 h-6 text-orange-600" />,
@@ -37,9 +37,9 @@ export function WhyChooseBrandoraSection() {
     <section className="py-16 bg-white border-t border-slate-100 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">The Brandora Advantage</span>
+          <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">The teescode.store Advantage</span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
-            Why Leading Enterprises Partner with BRANDORA
+            Why Leading Enterprises Partner with teescode.store
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 font-light mt-2">
             Engineered from the ground up for modern corporate branding, high print fidelity, and hassle-free B2B procurement.
@@ -101,7 +101,7 @@ export function HowCustomizationWorksSection({ onOpenDesignStudio }: { onOpenDes
           <div>
             <span className="text-xs font-bold text-orange-400 tracking-widest uppercase">Streamlined Workflow</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mt-1">
-              How Customization Works at Brandora
+              How Customization Works at teescode.store
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 font-light mt-1 max-w-xl">
               From concept to finished product in four transparent, verified steps.
@@ -170,7 +170,13 @@ export function CategoryShowcaseSection({
   badgeText,
   bgColor = 'bg-white',
 }: CategoryShowcaseSectionProps) {
-  const filtered = PRODUCTS.filter(p => p.category.toLowerCase().includes(categoryFilter.toLowerCase())).slice(0, 3);
+  const filtered = PRODUCTS
+    .filter(
+      (product) =>
+        product.id !== 'mkt-signage-standees-03' &&
+        product.category.toLowerCase().includes(categoryFilter.toLowerCase())
+    )
+    .slice(0, 3);
 
   if (filtered.length === 0) return null;
 
@@ -238,7 +244,7 @@ export function BulkOrderInquiryBanner({ onOpenBulkQuote }: { onOpenBulkQuote: (
               Need 100+ Custom Corporate Welcome Kits or Bulk Apparel?
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
-              Partner with Brandora for customized brand packages, dedicated account managers, physical pre-production sample couriers, and tailored Net-30 payment invoicing.
+              Partner with teescode.store for customized brand packages, dedicated account managers, physical pre-production sample couriers, and tailored Net-30 payment invoicing.
             </p>
           </div>
 
@@ -250,7 +256,7 @@ export function BulkOrderInquiryBanner({ onOpenBulkQuote }: { onOpenBulkQuote: (
               Request a Bulk Quote Now
             </button>
             <button
-              onClick={() => alert('Official Brandora Corporate Product Catalog (PDF, 42MB) download initiated.')}
+              onClick={() => alert('Official teescode.store Corporate Product Catalog (PDF, 42MB) download initiated.')}
               className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-xl transition-colors border border-white/20 text-center"
             >
               Download Catalog (PDF)
@@ -386,7 +392,7 @@ export function NewsletterSection() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
         <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">Stay Informed</span>
         <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-          Subscribe to the Brandora B2B Branding Dispatch
+          Subscribe to the teescode.store B2B Branding Dispatch
         </h2>
         <p className="text-xs text-slate-500 font-light max-w-lg mx-auto">
           Get quarterly corporate gifting trends, new product release previews, and exclusive bulk discount invitations. No spam, ever.
@@ -424,7 +430,7 @@ export function NewsletterSection() {
                 className="mt-0.5 rounded text-orange-600 focus:ring-orange-500" 
               />
               <span className="text-[11px] text-slate-400 font-light leading-snug">
-                I agree to receive communications from Brandora regarding corporate products and offers. I can unsubscribe anytime.
+                I agree to receive communications from teescode.store regarding corporate products and offers. I can unsubscribe anytime.
               </span>
             </label>
           </form>

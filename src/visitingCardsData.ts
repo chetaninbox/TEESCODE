@@ -142,9 +142,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Standard Visiting Cards | Starting ₹200 | BRANDORA',
+      metaTitle: 'Standard Visiting Cards | Starting ₹200 | teescode.store',
       metaDescription: 'Order Standard Visiting Cards starting at ₹200 for 100 cards (₹2.00/unit) with exact bulk tiers up to 2,000 cards. Upload print-ready artwork online.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/standard-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/standard-visiting-cards',
     },
   },
 
@@ -201,9 +201,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Classic Visiting Cards | Starting ₹230 | BRANDORA',
+      metaTitle: 'Classic Visiting Cards | Starting ₹230 | teescode.store',
       metaDescription: 'Print Classic Visiting Cards from ₹230 for 100 cards (₹2.30/unit) with bulk tiers up to 2,000 cards.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/classic-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/classic-visiting-cards',
     },
   },
 
@@ -260,9 +260,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Rounded Corner Visiting Cards | Starting ₹250 | BRANDORA',
+      metaTitle: 'Rounded Corner Visiting Cards | Starting ₹250 | teescode.store',
       metaDescription: 'Custom Rounded Corner Visiting Cards starting at ₹250 for 100 cards (₹2.50/unit) with instant dynamic quantity pricing.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/rounded-corner-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/rounded-corner-visiting-cards',
     },
   },
 
@@ -319,9 +319,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Square Visiting Cards | Starting ₹250 | BRANDORA',
+      metaTitle: 'Square Visiting Cards | Starting ₹250 | teescode.store',
       metaDescription: 'Order custom Square Visiting Cards starting at ₹250 for 100 cards (₹2.50/unit). Choose 100 to 2,000 cards with exact volume rates.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/square-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/square-visiting-cards',
     },
   },
 
@@ -382,9 +382,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Leaf Visiting Cards | Starting ₹270 | BRANDORA',
+      metaTitle: 'Leaf Visiting Cards | Starting ₹270 | teescode.store',
       metaDescription: 'Shop Leaf Visiting Cards starting at ₹270 for 100 cards (₹2.70/unit). Two opposite rounded corners for a signature look.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/leaf-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/leaf-visiting-cards',
     },
   },
 
@@ -445,9 +445,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Oval Visiting Cards | Starting ₹270 | BRANDORA',
+      metaTitle: 'Oval Visiting Cards | Starting ₹270 | teescode.store',
       metaDescription: 'Order Oval Visiting Cards starting at ₹270 for 100 cards (₹2.70/unit). Smooth elliptical die-cut on thick 300–400 GSM board.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/oval-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/oval-visiting-cards',
     },
   },
 
@@ -508,9 +508,9 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
       },
     ],
     seo: {
-      metaTitle: 'Circle Visiting Cards | Starting ₹270 | BRANDORA',
+      metaTitle: 'Circle Visiting Cards | Starting ₹270 | teescode.store',
       metaDescription: 'Print Circle Visiting Cards starting at ₹270 for 100 cards (₹2.70/unit). Crisp round die-cut cards with exact quantity pricing.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/circle-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/circle-visiting-cards',
     },
   },
 
@@ -553,14 +553,14 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
         company: 'Apex Auto Detailing',
         rating: 5,
         date: '2026-11-28',
-        comment: 'Brandora cut our cards in our exact shield crest shape. The pre-press engineer shared the die-line proof and final quote within 3 hours.',
+        comment: 'teescode.store cut our cards in our exact shield crest shape. The pre-press engineer shared the die-line proof and final quote within 3 hours.',
         verified: true,
       },
     ],
     seo: {
-      metaTitle: 'Custom Shape Visiting Cards (NEW) | Custom Quotation | BRANDORA',
+      metaTitle: 'Custom Shape Visiting Cards (NEW) | Custom Quotation | teescode.store',
       metaDescription: 'Bespoke Custom Shape Die-Cut Visiting Cards — Price depends on design. Upload reference & print-ready artwork or request a custom quotation via WhatsApp.',
-      canonicalUrl: 'https://brandora.in/visiting-cards/custom-shape-visiting-cards',
+      canonicalUrl: 'https://teescode.store/visiting-cards/custom-shape-visiting-cards',
     },
   },
 ];

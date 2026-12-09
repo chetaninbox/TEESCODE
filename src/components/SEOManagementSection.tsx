@@ -7,7 +7,6 @@ import {
   Layers, CheckCheck, RefreshCcw
 } from 'lucide-react';
 import { Product, Category, SEOConfig, StoreGlobalSEO } from '../types';
-import { BRANDORA_LOGO_URL } from '../data';
 import { 
   generateProductSchema, 
   generateCategorySchema, 
@@ -216,7 +215,7 @@ export default function SEOManagementSection({
   const handleExportSEO = () => {
     const exportData = {
       exportDate: new Date().toISOString(),
-      store: 'Brandora',
+      store: 'teescode.store',
       globalSEO,
       categoriesSEO: categories.map(c => ({ id: c.id, name: c.name, seo: c.seo })),
       productsSEO: products.map(p => ({ id: p.id, name: p.name, seo: p.seo })),
@@ -302,7 +301,7 @@ export default function SEOManagementSection({
             <span className="px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-800 text-[10px] font-extrabold uppercase tracking-wider">
               Search Engine Optimization
             </span>
-            <span className="text-xs text-slate-400 font-mono">Brandora v2.5 SEO Engine</span>
+            <span className="text-xs text-slate-400 font-mono">teescode.store v2.5 SEO Engine</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
             Storefront SEO, Meta Tags &amp; Schema.org Management
@@ -546,22 +545,19 @@ export default function SEOManagementSection({
                   {/* Google Search Result Simulation */}
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-xs text-slate-600">
-                      <img
-                        src={BRANDORA_LOGO_URL}
-                        alt="Brandora"
-                        referrerPolicy="no-referrer"
-                        className="w-5 h-5 rounded-full bg-white border border-slate-200 object-contain p-0.5 shrink-0"
-                      />
+                      <span className="w-5 h-5 rounded-full bg-orange-600 text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                        T
+                      </span>
                       <div className="flex flex-col">
-                        <span className="text-[12px] font-medium text-slate-800 leading-none">Brandora</span>
+                        <span className="text-[12px] font-medium text-slate-800 leading-none">teescode.store</span>
                         <span className="text-[10px] text-slate-500 truncate mt-0.5">
-                          {productDraft.canonicalUrl || `https://brandora.in/products/${selectedProduct?.id}`}
+                          {productDraft.canonicalUrl || `https://teescode.store/products/${selectedProduct?.id}`}
                         </span>
                       </div>
                     </div>
 
                     <h3 className="text-base sm:text-lg text-[#1a0dab] font-medium hover:underline cursor-pointer leading-snug line-clamp-2">
-                      {productDraft.metaTitle || `${selectedProduct?.name} | Brandora`}
+                      {productDraft.metaTitle || `${selectedProduct?.name} | teescode.store`}
                     </h3>
 
                     {/* Rich snippet badges */}
@@ -599,7 +595,7 @@ export default function SEOManagementSection({
                     </div>
                   </div>
                   <div className="p-3.5 space-y-1 bg-slate-50 border-t border-slate-100">
-                    <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">brandora.in</span>
+                    <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block">teescode.store</span>
                     <h4 className="text-xs font-bold text-slate-900 line-clamp-1">
                       {productDraft.ogTitle || productDraft.metaTitle || selectedProduct?.name}
                     </h4>
@@ -688,7 +684,7 @@ export default function SEOManagementSection({
                   type="text"
                   value={productDraft.metaTitle || ''}
                   onChange={(e) => setProductDraft({ ...productDraft, metaTitle: e.target.value })}
-                  placeholder="e.g. Custom Corporate Polo T-Shirts | Brandora India"
+                  placeholder="e.g. Custom Corporate Polo T-Shirts | teescode.store"
                   className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none"
                 />
                 
@@ -697,21 +693,21 @@ export default function SEOManagementSection({
                   <span className="text-[10px] text-slate-400 font-semibold">Quick Tokens:</span>
                   <button
                     type="button"
-                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `${selectedProduct?.name} | Brandora` }))}
+                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `${selectedProduct?.name} | teescode.store` }))}
                     className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md"
                   >
-                    + [Product Name] | Brandora
+                    + [Product Name] | teescode.store
                   </button>
                   <button
                     type="button"
-                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `Buy ${selectedProduct?.name} at ₹${selectedProduct?.price} | Brandora` }))}
+                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `Buy ${selectedProduct?.name} at ₹${selectedProduct?.price} | teescode.store` }))}
                     className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md"
                   >
                     + With Price
                   </button>
                   <button
                     type="button"
-                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `${selectedProduct?.name} - Custom Corporate Printing | Brandora` }))}
+                    onClick={() => setProductDraft(d => ({ ...d, metaTitle: `${selectedProduct?.name} - Custom Corporate Printing | teescode.store` }))}
                     className="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md"
                   >
                     + Corporate Printing
@@ -760,7 +756,7 @@ export default function SEOManagementSection({
                     type="url"
                     value={productDraft.canonicalUrl || ''}
                     onChange={(e) => setProductDraft({ ...productDraft, canonicalUrl: e.target.value })}
-                    placeholder="https://brandora.in/products/..."
+                    placeholder="https://teescode.store/products/..."
                     className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-orange-500 focus:outline-none font-mono"
                   />
                 </div>
@@ -979,10 +975,10 @@ export default function SEOManagementSection({
                   SERP Simulation
                 </span>
                 <span className="text-xs font-mono text-slate-500 block">
-                  {categoryDraft.canonicalUrl || `https://brandora.in/categories/${selectedCategory?.id}`}
+                  {categoryDraft.canonicalUrl || `https://teescode.store/categories/${selectedCategory?.id}`}
                 </span>
                 <h4 className="text-base text-[#1a0dab] font-medium hover:underline cursor-pointer">
-                  {categoryDraft.metaTitle || `${selectedCategory?.name} | Brandora`}
+                  {categoryDraft.metaTitle || `${selectedCategory?.name} | teescode.store`}
                 </h4>
                 <p className="text-xs text-[#4d5156] leading-relaxed">
                   {categoryDraft.metaDescription || selectedCategory?.description}

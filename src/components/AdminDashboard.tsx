@@ -33,7 +33,7 @@ import AdminMousePadManager from './AdminMousePadManager';
 import AdminMarketingBannerManager from './AdminMarketingBannerManager';
 import AdminMarketingPosterManager from './AdminMarketingPosterManager';
 import AdminTentCardManager from './AdminTentCardManager';
-import { INITIAL_GLOBAL_SEO, BRANDORA_LOGO_URL } from '../data';
+import { INITIAL_GLOBAL_SEO } from '../data';
 import { INITIAL_LETTERHEAD_CONFIG } from '../letterheadData';
 import { INITIAL_BILL_BOOK_CONFIG } from '../billBookData';
 import { INITIAL_ENVELOPE_CONFIG } from '../envelopeData';
@@ -214,7 +214,7 @@ export default function AdminDashboard({
       id: `prod-${Date.now()}`,
       name: newProdName,
       category: newProdCategory,
-      description: newProdDesc || 'Brandora premium manufactured B2B product tailored for company branding.',
+      description: newProdDesc || 'teescode.store premium manufactured B2B product tailored for company branding.',
       images: [newProdImage],
       mrp: newProdMrp,
       price: newProdPrice,
@@ -235,7 +235,7 @@ export default function AdminDashboard({
     setShowAddProductModal(false);
     setNewProdName('');
     setNewProdDesc('');
-    alert(`Product "${newProd.name}" added to Brandora Catalog!`);
+    alert(`Product "${newProd.name}" added to teescode.store catalog!`);
   };
 
   return (
@@ -245,14 +245,11 @@ export default function AdminDashboard({
         {/* Header Title */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div className="flex items-center gap-4">
-            <img
-              src={BRANDORA_LOGO_URL}
-              alt="BRANDORA"
-              referrerPolicy="no-referrer"
-              className="h-[82px] w-auto object-contain shrink-0 bg-white rounded-xl p-1.5 border border-slate-200/80 shadow-2xs"
-            />
+            <span className="text-lg font-black tracking-tight text-slate-900 shrink-0 bg-white rounded-xl px-3 py-2 border border-slate-200/80 shadow-2xs">
+              teescode.store
+            </span>
             <div>
-              <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">Brandora Corporate Control Hub</span>
+              <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">teescode.store Corporate Control Hub</span>
               <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-0.5">
                 Procurement &amp; Store Management Panel
               </h1>

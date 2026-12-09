@@ -188,7 +188,7 @@ function KeychainMockup({ shape, text, logoIconName }: { shape: 'rectangle' | 's
           <div className="flex flex-col items-center text-center gap-1">
             <Icon className="w-3.5 h-3.5 text-slate-700 stroke-[2.5]" />
             <span className="text-[8px] font-black text-slate-800 tracking-wider uppercase truncate max-w-[90px] font-sans">
-              {text.slice(0, 12) || 'BRANDORA'}
+              {text.slice(0, 12) || 'TEESCODE'}
             </span>
             <span className="text-[5px] text-slate-600 font-mono tracking-widest uppercase">
               DOUBLE ENGRAVING
@@ -307,12 +307,12 @@ export default function Hero({ setActivePage }: HeroProps) {
     <div id="hero-banner-root" className="relative w-full overflow-hidden bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-8">
         
-        {/* Brandora Official Brand Statement */}
+        {/* Store brand statement */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-3.5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/80 shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
             <span className="text-[10px] sm:text-xs font-black tracking-[0.2em] uppercase text-orange-600 font-mono">
-              BRANDORA &bull; PRINT · APPAREL · MERCHANDISE
+              TEESCODE.STORE &bull; PRINT · APPAREL · MERCHANDISE
             </span>
           </div>
 
@@ -321,7 +321,7 @@ export default function Hero({ setActivePage }: HeroProps) {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto">
-            From custom T-shirts and corporate merchandise to premium printing, business stationery, bags, and promotional products, Brandora brings your branding needs together in one place.
+            From custom T-shirts and corporate merchandise to premium printing, business stationery, bags, and promotional products, teescode.store brings your branding needs together in one place.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">

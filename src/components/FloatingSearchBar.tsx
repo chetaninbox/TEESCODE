@@ -8,6 +8,10 @@ import { Product, Category } from '../types';
 import { CATEGORIES, PRODUCTS } from '../data';
 import { handleProductImageError } from '../utils/productImage';
 
+const STOREFRONT_PRODUCTS = PRODUCTS.filter(
+  (product) => product.id !== 'mkt-signage-standees-03'
+);
+
 interface FloatingSearchBarProps {
   isOpen: boolean;
   onClose: () => void;
@@ -127,7 +131,7 @@ export default function FloatingSearchBar({
       return nameMatch || idMatch || keywordMatch;
     }).map(cat => {
       // count matching products in this category
-      const count = PRODUCTS.filter(p => {
+      const count = STOREFRONT_PRODUCTS.filter(p => {
         const pCat = p.category.toLowerCase();
         if (cat.id === 'apparel') return pCat.includes('apparel') || pCat.includes('t-shirt');
         if (cat.id === 'kits') return pCat.includes('kit') || pCat.includes('welcome');
@@ -147,7 +151,7 @@ export default function FloatingSearchBar({
   const matchingProducts = useMemo(() => {
     if (!query.trim()) return [];
     const q = query.toLowerCase().trim();
-    return PRODUCTS.filter(prod => {
+    return STOREFRONT_PRODUCTS.filter(prod => {
       const nameMatch = prod.name.toLowerCase().includes(q);
       const catMatch = prod.category.toLowerCase().includes(q);
       const descMatch = prod.description.toLowerCase().includes(q);
@@ -509,7 +513,7 @@ export default function FloatingSearchBar({
               <div>
                 <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5 mb-2 px-1">
                   <Layers className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Popular Brandora Categories</span>
+                  <span>Popular teescode.store Categories</span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {CATEGORIES.slice(0, 8).map((cat) => (

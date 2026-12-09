@@ -168,10 +168,10 @@ export const MousePadDetailPage: React.FC<MousePadDetailPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     applySEOToDocument({
-      title: config.seo?.metaTitle || `${config.name} | Brandora`,
+      title: config.seo?.metaTitle || `${config.name} | teescode.store`,
       description: config.seo?.metaDescription || config.tagline,
       canonicalUrl:
-        config.seo?.canonicalUrl || 'https://brandora.in/#/stationery/custom-mouse-pad',
+        config.seo?.canonicalUrl || 'https://teescode.store/#/stationery/custom-mouse-pad',
       ogTitle: config.seo?.ogTitle || config.name,
       ogDescription: config.seo?.ogDescription || config.tagline,
       ogImage: config.seo?.ogImage || MOUSE_PAD_IMAGE_URL,
@@ -182,7 +182,7 @@ export const MousePadDetailPage: React.FC<MousePadDetailPageProps> = ({
           name: config.name,
           image: galleryImages,
           description: config.tagline,
-          brand: { '@type': 'Brand', name: 'Brandora' },
+          brand: { '@type': 'Brand', name: 'teescode.store' },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'INR',
@@ -885,7 +885,7 @@ export const MousePadDetailPage: React.FC<MousePadDetailPageProps> = ({
                 <input
                   type="text"
                   maxLength={90}
-                  placeholder="e.g. Brandora Studio · Stay Inspired 2026"
+                  placeholder="e.g. TeesCode Studio · Stay Inspired 2026"
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   className="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500/20"
@@ -968,7 +968,7 @@ export const MousePadDetailPage: React.FC<MousePadDetailPageProps> = ({
                     className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
                   />
                   <span className="text-xs font-semibold text-slate-700">
-                    Need help designing? Request Brandora designer assistance
+                    Need help designing? Request teescode.store designer assistance
                   </span>
                 </label>
 

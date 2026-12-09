@@ -2,8 +2,6 @@ import { Product, Category, Testimonial, BlogPost, FAQItem, AnnouncementConfig, 
 import { INITIAL_MARKETING_POSTER_CONFIG, marketingPosterConfigToProduct } from './posterData';
 import { INITIAL_TENT_CARD_CONFIG, tentCardConfigToProduct } from './tentCardData';
 
-export const BRANDORA_LOGO_URL = 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796404195/1_z4tvcd.png';
-
 export const INITIAL_ANNOUNCEMENT: AnnouncementConfig = {
   text: '✨ Nationwide Delivery Across 24,000+ PIN Codes | Free Sample Kit with Bulk Inquiries | 100% Reprint Quality Guarantee',
   linkText: 'Request Sample',
@@ -12,12 +10,12 @@ export const INITIAL_ANNOUNCEMENT: AnnouncementConfig = {
 };
 
 export const INITIAL_GLOBAL_SEO: StoreGlobalSEO = {
-  siteName: 'Brandora',
-  defaultMetaTitle: 'Brandora | Your Brand. Our Canvas. | Printing, Apparel & Merchandise',
-  defaultMetaDescription: 'Brandora - Printing, Apparel, Merchandise & Branding Solutions. From custom T-shirts and corporate merchandise to premium printing, business stationery, bags, and promotional products.',
-  canonicalBaseUrl: 'https://brandora.in',
+  siteName: 'teescode.store',
+  defaultMetaTitle: 'teescode.store | Your Brand. Our Canvas. | Printing, Apparel & Merchandise',
+  defaultMetaDescription: 'teescode.store - Printing, Apparel, Merchandise & Branding Solutions. From custom T-shirts and corporate merchandise to premium printing, business stationery, bags, and promotional products.',
+  canonicalBaseUrl: 'https://teescode.store',
   ogType: 'website',
-  ogTitle: 'Brandora | Your Brand. Our Canvas.',
+  ogTitle: 'teescode.store | Your Brand. Our Canvas.',
   ogDescription: 'Printing, Apparel, Merchandise & Branding Solutions across India. Fast dispatch, GST invoicing, and bulk discounts.',
   ogImage: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=1200',
   twitterCard: 'summary_large_image',
@@ -26,10 +24,9 @@ export const INITIAL_GLOBAL_SEO: StoreGlobalSEO = {
   organizationSchema: JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Brandora',
-    alternateName: 'Brandora Print & Apparel',
-    url: 'https://brandora.in',
-    logo: BRANDORA_LOGO_URL,
+    name: 'teescode.store',
+    alternateName: 'teescode.store',
+    url: 'https://teescode.store',
     description: 'Enterprise printing, custom apparel, corporate merchandise, and branding solutions.',
     address: {
       '@type': 'PostalAddress',
@@ -291,7 +288,7 @@ export const PRODUCTS: Product[] = [
     colors: [
       { name: 'Classic Crisp White', hex: '#FFFFFF' },
       { name: 'Obsidian Slate', hex: '#0F172A' },
-      { name: 'Brandora Orange', hex: '#EA580C' },
+      { name: 'TeesCode Orange', hex: '#EA580C' },
       { name: 'Executive Navy', hex: '#1E3A8A' },
     ],
     sizes: ['Standard Mousepad (0.3 cm)', 'Premium Mousepad (0.6 cm)'],
@@ -1077,7 +1074,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Zomato India',
     image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
     rating: 5,
-    review: 'Brandora handled our 800-person onboarding kit rollout across 12 tier-1 and tier-2 Indian cities without a single defect. The laser engraving on the matte flasks and the soft-touch magnetic boxes gave our new joiners a genuine luxury unboxing experience.',
+    review: 'teescode.store handled our 800-person onboarding kit rollout across 12 tier-1 and tier-2 Indian cities without a single defect. The laser engraving on the matte flasks and the soft-touch magnetic boxes gave our new joiners a genuine luxury unboxing experience.',
   },
   {
     id: 'test-02',
@@ -1086,7 +1083,7 @@ export const TESTIMONIALS: Testimonial[] = [
     company: 'Razorpay',
     image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200',
     rating: 5,
-    review: 'Finding a print partner that respects CMYK brand color accuracy was nearly impossible until Brandora. Our corporate visiting cards with raised gold foil and our event standees matched our Figma design system 100%. Flawless turnaround.',
+    review: 'Finding a print partner that respects CMYK brand color accuracy was nearly impossible until teescode.store. Our corporate visiting cards with raised gold foil and our event standees matched our Figma design system 100%. Flawless turnaround.',
   },
   {
     id: 'test-03',
@@ -1122,7 +1119,7 @@ export const FAQS: FAQItem[] = [
     id: 'faq-04',
     category: 'b2b',
     question: 'Do you provide valid GST invoices for input tax credit (ITC)?',
-    answer: 'Yes! Brandora is 100% compliant with Indian taxation laws. Simply provide your company name and 15-digit GSTIN during checkout or bulk inquiry. We issue automated tax invoices with HSN/SAC codes and 18% CGST/SGST/IGST breakdown so your accounting team can claim full input tax credit.',
+    answer: 'Yes! teescode.store is 100% compliant with Indian taxation laws. Simply provide your company name and 15-digit GSTIN during checkout or bulk inquiry. We issue automated tax invoices with HSN/SAC codes and 18% CGST/SGST/IGST breakdown so your accounting team can claim full input tax credit.',
   },
   {
     id: 'faq-05',

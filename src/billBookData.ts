@@ -76,10 +76,10 @@ export const INITIAL_BILL_BOOK_CONFIG: BillBookConfig = {
   rating: 4.8,
   reviewsCount: 186,
   seo: {
-    metaTitle: 'Custom Bill Book & Notepads Printing Online (₹160) | Brandora Stationery',
+    metaTitle: 'Custom Bill Book & Notepads Printing Online (₹160) | teescode.store Stationery',
     metaDescription:
       'Print custom Bill Books & Notepads starting at ₹160.00 (MRP incl. all taxes). 50 sheets per pad, 90 gsm acid-free paper, 4 sizes, optional magnetic backing & Cash on Delivery.',
-    canonicalUrl: 'https://brandora.in/#/stationery/bill-book',
+    canonicalUrl: 'https://teescode.store/#/stationery/bill-book',
     ogImage: BILL_BOOK_IMAGE_URL,
   },
 };

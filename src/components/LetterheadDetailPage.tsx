@@ -166,9 +166,9 @@ export const LetterheadDetailPage: React.FC<LetterheadDetailPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const startTier = config.quantityTiers[0];
     applySEOToDocument({
-      title: config.seo?.metaTitle || `${config.name} Printing | Starting ₹${startTier?.totalPrice ?? 230} | Brandora`,
+      title: config.seo?.metaTitle || `${config.name} Printing | Starting ₹${startTier?.totalPrice ?? 230} | teescode.store`,
       description: config.seo?.metaDescription || `${config.tagline} ${config.description}`,
-      canonicalUrl: config.seo?.canonicalUrl || `https://brandora.in/#/stationery/${config.slug}`,
+      canonicalUrl: config.seo?.canonicalUrl || `https://teescode.store/#/stationery/${config.slug}`,
       ogImage: galleryImages[0],
     });
   }, [config, galleryImages]);

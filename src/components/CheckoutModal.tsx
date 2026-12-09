@@ -4,7 +4,6 @@ import {
   Tag, CreditCard, Building2, QrCode, FileText, Printer, Check, Banknote 
 } from 'lucide-react';
 import { CartItem, Order } from '../types';
-import { BRANDORA_LOGO_URL } from '../data';
 import { handleProductImageError } from '../utils/productImage';
 
 interface CheckoutModalProps {
@@ -183,15 +182,12 @@ export default function CheckoutModal({
         {/* Top Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/80">
           <div className="flex items-center gap-3">
-            <img
-              src={BRANDORA_LOGO_URL}
-              alt="BRANDORA"
-              referrerPolicy="no-referrer"
-              className="h-[61px] w-auto object-contain shrink-0"
-            />
+            <span className="text-lg font-black tracking-tight text-slate-900 shrink-0">
+              teescode.store
+            </span>
             <div>
               <span className="text-[10px] font-bold text-orange-600 uppercase tracking-widest block">
-                Brandora Express Checkout
+                teescode.store Express Checkout
               </span>
               <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
                 {step === 'confirmation' ? 'Order Confirmed' : 'B2B Secure Procurement & Invoicing'}
@@ -778,12 +774,9 @@ export default function CheckoutModal({
               {/* Order Receipt Box */}
               <div className="bg-slate-50 p-6 rounded-3xl border border-slate-200 text-xs text-left space-y-3">
                 <div className="flex items-center justify-between border-b pb-3">
-                  <img
-                    src={BRANDORA_LOGO_URL}
-                    alt="BRANDORA"
-                    referrerPolicy="no-referrer"
-                    className="h-[68px] w-auto object-contain"
-                  />
+                  <span className="text-lg font-black tracking-tight text-slate-900">
+                    teescode.store
+                  </span>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Official Tax Invoice</span>
                 </div>
                 <div className="flex justify-between border-b pb-2">

@@ -1,5 +1,4 @@
 import { Mail, Phone, MapPin, Instagram, Facebook, Linkedin, Twitter, ShieldCheck } from 'lucide-react';
-import { BRANDORA_LOGO_URL } from '../data';
 
 interface FooterProps {
   setActivePage: (page: string) => void;
@@ -25,7 +24,7 @@ export default function Footer({ setActivePage, setSelectedCategory }: FooterPro
     { label: 'Customer Account & Invoices', id: 'account' },
     { label: 'Our Story & Heritage', id: 'about' },
     { label: 'Contact Help Desk', id: 'contact' },
-    { label: 'Signage, Marketing & Standees', id: 'signage-product' },
+    { label: 'Signs & Marketing Products', id: 'signs-marketing' },
     { label: 'Admin Control Hub', id: 'admin' },
   ];
 
@@ -43,18 +42,15 @@ export default function Footer({ setActivePage, setSelectedCategory }: FooterPro
             }}
             className="inline-flex items-center bg-white rounded-xl px-3 py-1.5 shadow-sm cursor-pointer hover:opacity-95 transition-opacity"
           >
-            <img
-              src={BRANDORA_LOGO_URL}
-              alt="BRANDORA - Print, Apparel & Merchandise"
-              referrerPolicy="no-referrer"
-              className="h-[75px] w-auto max-w-[280px] object-contain"
-            />
+            <span className="text-xl font-black tracking-tight text-slate-900">
+              teescode.store
+            </span>
           </div>
           <p className="text-[11px] text-orange-400 font-semibold tracking-wide">
             Your Brand. Our Canvas.
           </p>
           <p className="text-[11px] text-slate-400 leading-relaxed font-light">
-            Printing • Custom T-shirts • Bags • Business Stationery • Promotional Products. From corporate merchandise to premium printing, Brandora brings your branding needs together in one place.
+            Printing • Custom T-shirts • Bags • Business Stationery • Promotional Products. teescode.store brings your branding needs together in one place.
           </p>
           
           {/* Social icons */}
@@ -82,8 +78,13 @@ export default function Footer({ setActivePage, setSelectedCategory }: FooterPro
               <li key={idx}>
                 <button
                   onClick={() => {
-                    setActivePage(link.id);
-                    setSelectedCategory(null);
+                    if (link.id === 'signs-marketing') {
+                      setSelectedCategory('signs-marketing');
+                      setActivePage('all-products');
+                    } else {
+                      setActivePage(link.id);
+                      setSelectedCategory(null);
+                    }
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className="text-slate-400 hover:text-white hover:underline transition-all block"
@@ -152,7 +153,7 @@ export default function Footer({ setActivePage, setSelectedCategory }: FooterPro
       {/* Payment Partner Badges & Copyrights */}
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-[10px] text-slate-400 font-light">
-          Copyright © 2026 Brandora Pvt. Ltd. All rights reserved. Registered trademark. GSTIN active.
+          Copyright © 2026 teescode.store. All rights reserved.
         </p>
         
         {/* Mock Payment gateways icons block */}

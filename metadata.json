@@ -1,6 +1,6 @@
 {
-  "name": "Brandora",
-  "description": "Brandora - Printing, Apparel, Merchandise & Branding Solutions. Your Brand. Our Canvas.",
+  "name": "teescode.store",
+  "description": "teescode.store - Printing, Apparel, Merchandise & Branding Solutions. Your Brand. Our Canvas.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

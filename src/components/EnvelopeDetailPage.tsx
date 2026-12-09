@@ -152,10 +152,10 @@ export const EnvelopeDetailPage: React.FC<EnvelopeDetailPageProps> = ({
     applySEOToDocument({
       title:
         config.seo?.metaTitle ||
-        `Custom ${config.name} Printing Online | Brandora Stationery`,
+        `Custom ${config.name} Printing Online | teescode.store Stationery`,
       description: config.seo?.metaDescription || config.tagline,
-      canonicalUrl: config.seo?.canonicalUrl || 'https://brandora.in/#/stationery/envelopes',
-      ogTitle: config.seo?.ogTitle || `${config.name} — Brandora Stationery`,
+      canonicalUrl: config.seo?.canonicalUrl || 'https://teescode.store/#/stationery/envelopes',
+      ogTitle: config.seo?.ogTitle || `${config.name} — teescode.store Stationery`,
       ogDescription: config.seo?.ogDescription || config.tagline,
       ogImage: galleryImages[0],
     });

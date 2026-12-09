@@ -65,7 +65,7 @@ export const INITIAL_ENVELOPE_CONFIG: EnvelopeConfig = {
     'Corporate Business Mail',
   ],
   sourcingDisclosure:
-    'Brandora customizes all its products in facilities located within India. Some of our raw materials, intermediate components, and consumables used in the manufacturing of the final product could be from one or more countries. As we follow Global Sourcing, one product is likely to have a different country of origin depending on the batch sold.',
+    'teescode.store customizes its products in facilities located within India. Some raw materials, intermediate components, and consumables used in the manufacturing of the final product could be from one or more countries. As we follow Global Sourcing, one product may have a different country of origin depending on the batch sold.',
   countryOfOrigin: 'India',
   paperOptions: [
     {
@@ -107,10 +107,10 @@ export const INITIAL_ENVELOPE_CONFIG: EnvelopeConfig = {
   rating: 4.8,
   reviewsCount: 248,
   seo: {
-    metaTitle: 'Custom Printed Envelopes Online (Starting ₹179) | Brandora Stationery',
+    metaTitle: 'Custom Printed Envelopes Online (Starting ₹179) | teescode.store Stationery',
     metaDescription:
       'Make your mail and invites stand out with custom-printed envelopes. Acid-free 90 gsm & 120 gsm bright white paper, sizes 14.6 x 11 cm to 22.9 x 16.2 cm, security tint & Cash on Delivery.',
-    canonicalUrl: 'https://brandora.in/#/stationery/envelopes',
+    canonicalUrl: 'https://teescode.store/#/stationery/envelopes',
     ogImage: ENVELOPE_IMAGE_URL,
   },
 };

@@ -3,7 +3,7 @@ import {
   Search, ShoppingCart, Heart, User, Menu, X, ChevronDown, ChevronRight,
   Sparkles, ShieldCheck, Phone, Mail, Award, Check
 } from 'lucide-react';
-import { CATEGORIES, BRANDORA_LOGO_URL } from '../data';
+import { CATEGORIES } from '../data';
 import { CartItem, Product, AnnouncementConfig, Category } from '../types';
 import FloatingSearchBar from './FloatingSearchBar';
 import MegaMenu from './MegaMenu';
@@ -244,12 +244,9 @@ export default function Header({
           }}
           className="flex items-center cursor-pointer group shrink-0 select-none"
         >
-          <img
-            src={BRANDORA_LOGO_URL}
-            alt="BRANDORA - Print, Apparel & Merchandise"
-            referrerPolicy="no-referrer"
-            className="h-[82px] sm:h-[95px] w-auto max-w-[325px] object-contain group-hover:scale-[1.03] transition-transform duration-300"
-          />
+          <span className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:scale-[1.03] transition-transform duration-300">
+            teescode.store
+          </span>
         </div>
 
         {/* Center Search Bar Trigger (High-profile, prominent) */}

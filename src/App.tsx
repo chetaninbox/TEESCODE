@@ -23,7 +23,7 @@ import ContactSection from './components/ContactSection';
 import Drawers from './components/Drawers';
 import TShirtDetailPage from './components/TShirtDetailPage';
 import { 
-  WhyChooseBrandoraSection,
+  WhyChooseTeescodeSection,
   HowCustomizationWorksSection,
   CategoryShowcaseSection,
   BulkOrderInquiryBanner,
@@ -38,7 +38,6 @@ import LetterheadDetailPage from './components/LetterheadDetailPage';
 import BillBookDetailPage from './components/BillBookDetailPage';
 import EnvelopeDetailPage from './components/EnvelopeDetailPage';
 import MousePadDetailPage from './components/MousePadDetailPage';
-import SignageProductPage from './components/SignageProductPage';
 import MarketingPosterPage from './components/MarketingPosterPage';
 import MarketingBannerPage from './components/MarketingBannerPage';
 import TentCardProductPage from './components/TentCardProductPage';
@@ -128,7 +127,6 @@ export default function App() {
       'billbook-detail': '/stationery/bill-book',
       'envelope-detail': '/stationery/envelopes',
       'mousepad-detail': '/stationery/custom-mouse-pad',
-      'signage-product': '/signage-marketing-standees',
       'tent-card': '/signage-marketing-tent-cards',
       'marketing-poster': '/signage-marketing-posters',
       'marketing-banner': '/signage-marketing-banners',
@@ -234,7 +232,8 @@ export default function App() {
       } else if (
         route === '/signage-marketing-standees'
       ) {
-        setActivePageState('signage-product');
+        setSelectedCategory('signs-marketing');
+        setActivePageState('all-products');
       } else if (
         route === '/signage-marketing-posters' ||
         route === '/products/custom-marketing-posters'
@@ -286,7 +285,10 @@ export default function App() {
       } else if (route.startsWith('/products/')) {
         const slug = route.split('/').filter(Boolean).pop() || '';
         const match = INITIAL_PRODUCTS.find((item) => slugify(item.name) === slug);
-        if (match) {
+        if (match?.id === 'mkt-signage-standees-03') {
+          setSelectedCategory('signs-marketing');
+          setActivePageState('all-products');
+        } else if (match) {
           setDetailedProduct(match);
           setActivePageState('product-detail');
         } else {
@@ -1297,7 +1299,8 @@ export default function App() {
       return;
     }
     if (product.id === 'mkt-signage-standees-03') {
-      setActivePage('signage-product');
+      setSelectedCategory('signs-marketing');
+      setActivePage('all-products');
       return;
     }
     if (product.id === marketingPosterConfig.id) {
@@ -1342,6 +1345,9 @@ export default function App() {
 
   // Filtering products list
   const filteredProducts = products.filter(prod => {
+    if (prod.id === 'mkt-signage-standees-03') {
+      return false;
+    }
     if (prod.id === letterheadConfig.id && letterheadConfig.enabled === false) {
       return false;
     }
@@ -1395,9 +1401,6 @@ export default function App() {
     return 0;
   });
   const marketingPosterProduct = marketingPosterConfigToProduct(marketingPosterConfig);
-  const signageProduct =
-    products.find((item) => item.id === 'mkt-signage-standees-03') ||
-    INITIAL_PRODUCTS.find((item) => item.id === 'mkt-signage-standees-03');
   const tentCardProduct =
     products.find((item) => item.id === tentCardConfig.id) ||
     tentCardConfigToProduct(tentCardConfig);
@@ -1657,8 +1660,8 @@ export default function App() {
               bgColor="bg-slate-50"
             />
 
-            {/* 11. Why Choose Brandora Section */}
-            <WhyChooseBrandoraSection />
+            {/* 11. Why Choose teescode.store Section */}
+            <WhyChooseTeescodeSection />
 
             {/* 12. How Customization Works Section */}
             <HowCustomizationWorksSection 
@@ -1700,17 +1703,6 @@ export default function App() {
           />
         )}
 
-        {activePage === 'signage-product' && signageProduct && (
-          <SignageProductPage
-            product={signageProduct}
-            onBack={() => {
-              setSelectedCategory('signs-marketing');
-              setActivePage('all-products');
-            }}
-            onOrderNow={handleAddCustomItemToCart}
-          />
-        )}
-
         {activePage === 'tent-card' && (
           <TentCardProductPage
             config={tentCardConfig}
@@ -1746,7 +1738,10 @@ export default function App() {
             }}
             onSubmitInquiry={handleSubmitInquiry}
             onOpenPosters={() => setActivePage('marketing-poster')}
-            onOpenStandees={() => setActivePage('signage-product')}
+            onOpenStandees={() => {
+              setSelectedCategory('signs-marketing');
+              setActivePage('all-products');
+            }}
           />
         )}
 
@@ -1859,7 +1854,7 @@ export default function App() {
               {/* Directory Filter Panel */}
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b pb-5 mb-8 gap-4">
                 <div>
-                  <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">Brandora Product Directory</span>
+                  <span className="text-xs font-bold text-orange-600 tracking-widest uppercase">teescode.store Product Directory</span>
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
                     {selectedCategory ? categories.find(c => c.id === selectedCategory)?.name : 'Explore All Branding & Print Products'}
                   </h1>

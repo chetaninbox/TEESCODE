@@ -37,9 +37,9 @@ export default function ProductDetailPage({
 
   // Sync dynamic SEO meta tags & Schema to document head
   useEffect(() => {
-    const metaTitle = product.seo?.metaTitle || `${product.name} | Custom Corporate Printing | Brandora`;
+    const metaTitle = product.seo?.metaTitle || `${product.name} | Custom Corporate Printing | teescode.store`;
     const metaDesc = product.seo?.metaDescription || product.description;
-    const canonical = product.seo?.canonicalUrl || `https://brandora.in/products/${product.id}`;
+    const canonical = product.seo?.canonicalUrl || `https://teescode.store/products/${product.id}`;
     
     applySEOToDocument({
       title: metaTitle,

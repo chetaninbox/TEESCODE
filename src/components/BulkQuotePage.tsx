@@ -6,6 +6,10 @@ import {
 import { Product } from '../types';
 import { PRODUCTS } from '../data';
 
+const QUOTABLE_PRODUCTS = PRODUCTS.filter(
+  (product) => product.id !== 'mkt-signage-standees-03'
+);
+
 interface BulkQuotePageProps {
   selectedProduct: Product | null;
   onSubmitInquiry: (inquiryData: any) => void;
@@ -14,7 +18,7 @@ interface BulkQuotePageProps {
 
 export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setActivePage }: BulkQuotePageProps) {
   // Available product catalogs list for dropdown
-  const [activeProduct, setActiveProduct] = useState<Product>(selectedProduct || PRODUCTS[0]);
+  const [activeProduct, setActiveProduct] = useState<Product>(selectedProduct || QUOTABLE_PRODUCTS[0]);
   const [quantity, setQuantity] = useState(100);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -171,12 +175,12 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
                 <select
                   value={activeProduct.id}
                   onChange={(e) => {
-                    const found = PRODUCTS.find(p => p.id === e.target.value);
+                    const found = QUOTABLE_PRODUCTS.find(p => p.id === e.target.value);
                     if (found) setActiveProduct(found);
                   }}
                   className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 bg-slate-50 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:bg-white mb-6"
                 >
-                  {PRODUCTS.map((prod) => (
+                  {QUOTABLE_PRODUCTS.map((prod) => (
                     <option key={prod.id} value={prod.id}>
                       {prod.category} - {prod.name}
                     </option>

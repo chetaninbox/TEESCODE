@@ -64,10 +64,10 @@ export const INITIAL_LETTERHEAD_CONFIG: LetterheadConfig = {
   rating: 4.8,
   reviewsCount: 142,
   seo: {
-    metaTitle: 'Letter Head Printing Online | Full Colour 120 GSM Matte & 100 GSM Bond | Brandora',
+    metaTitle: 'Letter Head Printing Online | Full Colour 120 GSM Matte & 100 GSM Bond | teescode.store',
     metaDescription:
       'Add a professional touch to every letter, invoice or quote. Custom 21.3 × 30 cm Full Colour Letter Head printing on acid-free paper starting at ₹230 for 10 sheets (MRP inclusive of all taxes).',
-    canonicalUrl: 'https://brandora.in/#/stationery/letter-head',
+    canonicalUrl: 'https://teescode.store/#/stationery/letter-head',
   },
 };
 

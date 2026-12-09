@@ -15,7 +15,7 @@ export interface SEOHealthResult {
 /**
  * Generate Schema.org Product JSON-LD structured data
  */
-export function generateProductSchema(product: Product, baseUrl = 'https://brandora.in'): string {
+export function generateProductSchema(product: Product, baseUrl = 'https://teescode.store'): string {
   const canonical = product.seo?.canonicalUrl || `${baseUrl}/products/${product.id}`;
   const schema = {
     '@context': 'https://schema.org/',
@@ -27,7 +27,7 @@ export function generateProductSchema(product: Product, baseUrl = 'https://brand
     mpn: `MPN-${product.id}`,
     brand: {
       '@type': 'Brand',
-      name: 'Brandora',
+      name: 'teescode.store',
     },
     offers: {
       '@type': 'Offer',
@@ -41,7 +41,7 @@ export function generateProductSchema(product: Product, baseUrl = 'https://brand
         : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
-        name: 'Brandora',
+        name: 'teescode.store',
       },
     },
     aggregateRating: {
@@ -63,7 +63,7 @@ export function generateProductSchema(product: Product, baseUrl = 'https://brand
 export function generateCategorySchema(
   category: Category,
   products: Product[] = [],
-  baseUrl = 'https://brandora.in'
+  baseUrl = 'https://teescode.store'
 ): string {
   const canonical = category.seo?.canonicalUrl || `${baseUrl}/categories/${category.id}`;
   const categoryProducts = products.filter(p => p.category === category.name || p.category === category.id);
@@ -72,11 +72,11 @@ export function generateCategorySchema(
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: category.name,
-    description: category.description || `${category.name} solutions by Brandora. Custom printing and bulk ordering.`,
+    description: category.description || `${category.name} solutions by teescode.store. Custom printing and bulk ordering.`,
     url: canonical,
     provider: {
       '@type': 'Organization',
-      name: 'Brandora',
+      name: 'teescode.store',
       url: baseUrl,
     },
     mainEntity: {
@@ -97,9 +97,9 @@ export function generateCategorySchema(
 /**
  * Auto-generate optimal default SEO for a product
  */
-export function generateDefaultProductSEO(product: Product, baseUrl = 'https://brandora.in'): SEOConfig {
-  const title = `${product.name} | Custom Printing & Merchandise | Brandora`;
-  const desc = `Order ${product.name} with custom corporate branding from Brandora. Starting at ₹${product.price}. Bulk discounts, instant mockup preview, GST invoicing.`;
+export function generateDefaultProductSEO(product: Product, baseUrl = 'https://teescode.store'): SEOConfig {
+  const title = `${product.name} | Custom Printing & Merchandise | teescode.store`;
+  const desc = `Order ${product.name} with custom corporate branding from teescode.store. Starting at ₹${product.price}. Bulk discounts, instant mockup preview, GST invoicing.`;
   const canonical = `${baseUrl}/products/${product.id}`;
   const focusKeyword = product.name.toLowerCase();
 
@@ -107,10 +107,10 @@ export function generateDefaultProductSEO(product: Product, baseUrl = 'https://b
     metaTitle: title.length > 60 ? title.substring(0, 57) + '...' : title,
     metaDescription: desc.length > 160 ? desc.substring(0, 157) + '...' : desc,
     canonicalUrl: canonical,
-    ogTitle: `${product.name} | Brandora`,
+    ogTitle: `${product.name} | teescode.store`,
     ogDescription: desc,
     ogImage: product.images[0] || '',
-    keywords: [product.name, 'corporate printing', 'custom merchandise', 'Brandora', product.category],
+    keywords: [product.name, 'corporate printing', 'custom merchandise', 'teescode.store', product.category],
     focusKeyword,
     robotsDirective: 'index, follow, max-image-preview:large',
     schemaMarkup: generateProductSchema(product, baseUrl),
@@ -124,10 +124,10 @@ export function generateDefaultProductSEO(product: Product, baseUrl = 'https://b
 export function generateDefaultCategorySEO(
   category: Category,
   products: Product[] = [],
-  baseUrl = 'https://brandora.in'
+  baseUrl = 'https://teescode.store'
 ): SEOConfig {
-  const title = `${category.name} | Brandora Custom B2B Branding`;
-  const desc = `Explore premium ${category.name.toLowerCase()} at Brandora. Custom printing, branded apparel, corporate merchandise, nationwide delivery with GST invoice.`;
+  const title = `${category.name} | teescode.store Custom B2B Branding`;
+  const desc = `Explore premium ${category.name.toLowerCase()} at teescode.store. Custom printing, branded apparel, corporate merchandise, nationwide delivery with GST invoice.`;
   const canonical = `${baseUrl}/categories/${category.id}`;
   const focusKeyword = category.name.toLowerCase();
 
@@ -135,10 +135,10 @@ export function generateDefaultCategorySEO(
     metaTitle: title.length > 60 ? title.substring(0, 57) + '...' : title,
     metaDescription: desc.length > 160 ? desc.substring(0, 157) + '...' : desc,
     canonicalUrl: canonical,
-    ogTitle: `${category.name} - Brandora`,
+    ogTitle: `${category.name} - teescode.store`,
     ogDescription: desc,
     ogImage: category.image || '',
-    keywords: [category.name, 'bulk branding', 'custom printing India', 'corporate merchandise', 'Brandora'],
+    keywords: [category.name, 'bulk branding', 'custom printing India', 'corporate merchandise', 'teescode.store'],
     focusKeyword,
     robotsDirective: 'index, follow',
     schemaMarkup: generateCategorySchema(category, products, baseUrl),

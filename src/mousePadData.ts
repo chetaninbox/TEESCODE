@@ -64,9 +64,9 @@ export const INITIAL_MOUSE_PAD_CONFIG: MousePadConfig = {
   ],
   descriptionParagraphs: [
     'Want to elevate the look of your desk? Custom Mouse pads for laptop or desktops are a great way to reflect your personality and add a bit of branding to your workspace. Add your memorable photo or choose from readymade templates or design options and start customising a mouse pad online. With our full-color printing, your photos will come out looking great.',
-    'A good quality printed mousepad by Brandora can certainly be a great gifting option to employees, clients, friends and family. Mouse pads with company logo, image and message are an ideal corporate gift that keep your brand on top of your client’s mind.',
+    'A good quality printed mousepad by teescode.store can certainly be a great gifting option to employees, clients, friends and family. Mouse pads with company logo, image and message are an ideal corporate gift that keep your brand on top of your client’s mind.',
     'We use dye-sublimation technique for mouse mat printing, which gives a permanent and durable print output. The mouse pad has a rubber anti-slip bottom which provides adequate grip when the pad is placed on your office/study table / any other surface near your laptop. The top of the surface has a fabric finish for precise mouse control and better glide. High-quality top and bottom surfaces of the personalized mouse pad makes it ideal for daily and long usage.',
-    'It is quite easy to print your mouse pad design online at Brandora. After you have selected the type of mouse mat, start customizing it by adding your name, message or image or choose from hundreds of readymade templates or design options. You can also choose from color and theme options. Next, sit back and relax while we print your unique personalised mouse pad!',
+    'It is quite easy to print your mouse pad design online at teescode.store. After you have selected the type of mouse mat, start customizing it by adding your name, message or image or choose from hundreds of readymade templates or design options. You can also choose from color and theme options. Next, sit back and relax while we print your unique personalised mouse pad!',
   ],
   templateOptions: [
     '2026 Desk Calendar Template',
@@ -81,7 +81,7 @@ export const INITIAL_MOUSE_PAD_CONFIG: MousePadConfig = {
   themeColors: [
     { name: 'Classic Crisp White', hex: '#FFFFFF' },
     { name: 'Obsidian Slate', hex: '#0F172A' },
-    { name: 'Brandora Orange', hex: '#EA580C' },
+    { name: 'TeesCode Orange', hex: '#EA580C' },
     { name: 'Executive Navy', hex: '#1E3A8A' },
     { name: 'Emerald Studio', hex: '#065F46' },
     { name: 'Warm Sand', hex: '#F5EFE6' },
@@ -116,12 +116,12 @@ export const INITIAL_MOUSE_PAD_CONFIG: MousePadConfig = {
   rating: 4.8,
   reviewsCount: 318,
   seo: {
-    metaTitle: 'Custom Mouse Pad Printing | Dye-Sublimation 23.5 x 19.5 cm | Brandora',
+    metaTitle: 'Custom Mouse Pad Printing | Dye-Sublimation 23.5 x 19.5 cm | teescode.store',
     metaDescription:
       'Personalise custom mouse pads with your photo, logo, message or 2026 Calendar template. Standard (0.3 cm) & Premium (0.6 cm), ₹300 MRP incl. taxes, no setup fee & Mumbai same-day delivery.',
-    canonicalUrl: 'https://brandora.in/#/stationery/custom-mouse-pad',
+    canonicalUrl: 'https://teescode.store/#/stationery/custom-mouse-pad',
     focusKeyword: 'Custom Mouse Pad',
-    ogTitle: 'Custom Mouse Pad – Brandora Stationery & Gifting',
+    ogTitle: 'Custom Mouse Pad – teescode.store Stationery & Gifting',
     ogDescription:
       'Vivid full-colour dye-sublimation mouse pads (23.5 x 19.5 cm) with anti-slip rubber base, rounded corners & 2026 Calendar templates. ₹300 MRP incl. taxes.',
     ogImage: MOUSE_PAD_IMAGE_URL,

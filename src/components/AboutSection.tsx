@@ -2,7 +2,7 @@ import { Sparkles, Trophy, Sprout, Heart, Target, Star, Users } from 'lucide-rea
 
 export default function AboutSection() {
   const TIMELINE = [
-    { year: '2020', title: 'Humble Foundations', desc: 'Brandora launched with 2 digital printing presses in Delhi, focusing on customized corporate diaries.' },
+    { year: '2020', title: 'Humble Foundations', desc: 'The business launched with 2 digital printing presses in Delhi, focusing on customized corporate diaries.' },
     { year: '2022', title: 'Automated Merchandise Hub', desc: 'We inaugurated a state-of-the-art 12,000 sq ft production facility equipped with Japanese multi-head embroidery machines and precision fiber laser markers.' },
     { year: '2024', title: 'Multi-Location Delivery Network', desc: 'Fulfillment capabilities expanded nationwide. We integrated multi-location split shipping across 1,500 cities for bulk onboarding projects.' },
     { year: '2026', title: 'Interactive Procurement Engine', desc: 'We scaled to serve over 20,000+ top corporates with our intelligent digital mock-ups and climate-positive carbon-neutral welcome kit customizers.' }
@@ -15,7 +15,7 @@ export default function AboutSection() {
   ];
 
   const TEAM = [
-    { name: 'Ananya Sharma', role: 'Chief Executive Officer', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200', bio: 'Former Supply Chain Director at Tata Brands, leading Brandora’s strategic corporate alliances.' },
+    { name: 'Ananya Sharma', role: 'Chief Executive Officer', image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200', bio: 'Former Supply Chain Director at Tata Brands, leading the company’s strategic corporate alliances.' },
     { name: 'Rohan Deshmukh', role: 'Head of Printing & Laser Etch', image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200', bio: 'With 15+ years managing high-density embroidery and industrial printing processes.' },
     { name: 'Kunal G.', role: 'Chief Design Engineer', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200', bio: 'Pioneered our interactive 3D logo digital preview system and onboarding welcome kits designs.' }
   ];
@@ -28,13 +28,13 @@ export default function AboutSection() {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-1 px-3 py-1 bg-slate-900 rounded-full border border-slate-800 text-xs font-bold text-orange-400 mb-4 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>The Brandora Story</span>
+            <span>The teescode.store Story</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-none mb-4">
             Forging Exceptional Brand Connections
           </h1>
           <p className="text-sm text-slate-500 font-light leading-relaxed">
-            Brandora is the premier destination for high-end customized printing, apparel, corporate gifts, and branding merchandise.
+            teescode.store is the destination for customized printing, apparel, corporate gifts, and branding merchandise.
           </p>
         </div>
 

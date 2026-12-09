@@ -201,10 +201,10 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
     setReviewSubmitted(false);
 
     applySEOToDocument({
-      title: card.seo?.metaTitle || `${card.name} | BRANDORA`,
+      title: card.seo?.metaTitle || `${card.name} | teescode.store`,
       description: card.seo?.metaDescription || card.description,
-      canonicalUrl: card.seo?.canonicalUrl || `https://brandora.in/visiting-cards/${card.slug}`,
-      ogTitle: card.seo?.ogTitle || `${card.name} | BRANDORA Print`,
+      canonicalUrl: card.seo?.canonicalUrl || `https://teescode.store/visiting-cards/${card.slug}`,
+      ogTitle: card.seo?.ogTitle || `${card.name} | teescode.store Print`,
       ogDescription: card.seo?.ogDescription || card.description,
       ogImage: card.images[0],
     });
@@ -348,7 +348,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello BRANDORA! I would like a custom quotation for ${card.name}.\n• Shape: ${customShapeChoice}\n• Estimated Qty: ${customShapeQty} cards\n• Paper/Finish: ${selectedGsm?.label}, ${selectedPaper?.label}, ${selectedFinish?.label}${refFile ? `\n• Reference File: ${refFile.name}` : ''}${printArtworkFile ? `\n• Print Artwork: ${printArtworkFile.name}` : ''}`
+    `Hello teescode.store! I would like a custom quotation for ${card.name}.\n• Shape: ${customShapeChoice}\n• Estimated Qty: ${customShapeQty} cards\n• Paper/Finish: ${selectedGsm?.label}, ${selectedPaper?.label}, ${selectedFinish?.label}${refFile ? `\n• Reference File: ${refFile.name}` : ''}${printArtworkFile ? `\n• Print Artwork: ${printArtworkFile.name}` : ''}`
   );
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
 
