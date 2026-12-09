@@ -148,6 +148,15 @@ export default function Header({
       setMegaMenuOpen(false);
       return;
     }
+    if (itemLower === 'standees' && catName.toLowerCase().includes('sign')) {
+      setSelectedCategory('signs-marketing');
+      if (setSearchCatalogQuery) {
+        setSearchCatalogQuery('standee');
+      }
+      setActivePage('all-products');
+      setMegaMenuOpen(false);
+      return;
+    }
     const matchedCategory = categories.find(c => c.name.toLowerCase() === catName.toLowerCase());
     if (
       matchedCategory?.id === 'visiting-cards' ||
