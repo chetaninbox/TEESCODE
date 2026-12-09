@@ -8,7 +8,7 @@ export const INITIAL_TENT_CARD_CONFIG: TentCardConfig = {
   description:
     'Promote your business, products, offers, and special events with professionally printed tent cards. Lightweight, attractive, and easy to set up, these cards are ideal for restaurants, cafés, retail counters, exhibitions, events, promotions, and tabletop advertising.',
   images: [
-    'https://res.cloudinary.com/dtzyjynai/image/upload/v1796752067/cccc_po7nhy.webp',
+    'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
   ],
   printedSidesSize: '12.7 cm × 17.78 cm',
   printing: 'Double-sided, full-colour printing',
