@@ -511,22 +511,30 @@ export default function ProductDetailPage({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Material Composition</span>
-                  <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.material || 'Premium Commercial Grade'}</span>
-                </div>
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Dimensions &amp; Sizing</span>
-                  <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.dimensions || (product.sizes ? product.sizes.join(', ') : 'Standard Standard Dimensions')}</span>
-                </div>
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Printing Technology</span>
-                  <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.printingMethod || 'Industrial Rotary Laser / Offset'}</span>
-                </div>
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Production Turnaround</span>
-                  <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.productionTime || '2-4 Business Days'}</span>
-                </div>
+                {product.material && (
+                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Material Composition</span>
+                    <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.material}</span>
+                  </div>
+                )}
+                {(product.dimensions || product.sizes?.length) && (
+                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Dimensions &amp; Sizing</span>
+                    <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.dimensions || product.sizes?.join(', ')}</span>
+                  </div>
+                )}
+                {product.printingMethod && (
+                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Printing Technology</span>
+                    <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.printingMethod}</span>
+                  </div>
+                )}
+                {product.productionTime && (
+                  <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Production Turnaround</span>
+                    <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.productionTime}</span>
+                  </div>
+                )}
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Minimum Order Quantity (MOQ)</span>
                   <span className="text-xs font-bold text-slate-800 mt-0.5 block">{product.minOrder || 1} units</span>
