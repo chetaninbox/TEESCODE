@@ -361,7 +361,9 @@ export default function FloatingSearchBar({
                               src={prod.images[0]} 
                               alt={prod.name}
                               className={`w-12 h-12 rounded-lg ${
-                                prod.id === 'mkt-signage-standees-03' || prod.id === 'mkt-tent-cards-01'
+                                prod.id === 'mkt-signage-standees-03' ||
+                                prod.id === 'mkt-standee-02' ||
+                                prod.id === 'mkt-tent-cards-01'
                                   ? 'object-contain'
                                   : 'object-cover'
                               } bg-slate-100 border border-slate-200 shrink-0`}

@@ -187,6 +187,7 @@ export default function CustomerAccountPage({
                           alt={item.product.name}
                           className={`w-12 h-12 rounded-xl ${
                             item.product.id === 'mkt-signage-standees-03' ||
+                            item.product.id === 'mkt-standee-02' ||
                             item.product.id === 'mkt-tent-cards-01'
                               ? 'object-contain'
                               : 'object-cover'

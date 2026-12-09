@@ -361,6 +361,7 @@ export default function CheckoutModal({
                               className={`w-full h-full ${
                                 item.marketingPosterConfig ||
                                 item.tentCardConfig ||
+                                item.product.id === 'mkt-standee-02' ||
                                 item.product.id === 'mkt-signage-standees-03'
                                   ? 'object-contain'
                                   : 'object-cover'

@@ -69,6 +69,7 @@ export default function ProductCard({
           alt={product.name}
           className={`w-full h-full ${
             product.id === 'mkt-signage-standees-03' ||
+            product.id === 'mkt-standee-02' ||
             product.id === 'mkt-tent-cards-01' ||
             isMarketingPoster
               ? 'object-contain'

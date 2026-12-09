@@ -398,7 +398,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'standees-banners',
     description: 'Heavy-gauge aluminum roll-up mechanism with premium non-curl star flex vinyl banner. Includes a padded nylon carry bag with shoulder strap for effortless event mobility.',
     images: [
-      'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&q=80&w=600',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
     ],
     mrp: 1899,
     price: 1199,

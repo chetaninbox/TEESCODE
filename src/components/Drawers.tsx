@@ -163,6 +163,7 @@ export default function Drawers({
                           alt={item.product.name}
                           className={`w-full h-full ${
                             item.product.id === 'mkt-signage-standees-03' ||
+                            item.product.id === 'mkt-standee-02' ||
                             item.marketingPosterConfig
                               || item.tentCardConfig
                               ? 'object-contain'
@@ -488,7 +489,9 @@ export default function Drawers({
                         src={prod.images[0]}
                         alt={prod.name}
                         className={`w-full h-full ${
-                          prod.id === 'mkt-signage-standees-03' || prod.id === 'mkt-tent-cards-01'
+                          prod.id === 'mkt-signage-standees-03' ||
+                          prod.id === 'mkt-standee-02' ||
+                          prod.id === 'mkt-tent-cards-01'
                             ? 'object-contain'
                             : 'object-cover'
                         }`}
