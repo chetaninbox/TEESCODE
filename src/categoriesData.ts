@@ -8,13 +8,10 @@ export const ALL_CATEGORIES: Category[] = [
     shortName: 'Visiting Cards',
     icon: 'CreditCard',
     image: 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796573050/936838678_2993771777652961_732209593402260674_n_m0spny.webp',
-    description: 'First impressions made permanent. Standard, premium finishes, specialty cards, and holders.',
+    description: 'Browse classic visiting card styles and specialty finishes such as Spot UV.',
     subcategories: [
       { id: 'standard-cards', name: 'Standard Visiting Cards', description: '350 GSM matte or glossy finish' },
-      { id: 'spot-uv-cards', name: 'Spot UV & Raised Foil Cards', description: 'Raised clear gloss accents and metallic foil finishes' },
-      { id: 'specialty-cards', name: 'Specialty Cards (Magnetic & Transparent)', description: 'Unique materials that stand out' },
-      { id: 'premium-papers', name: 'Premium Papers (Velvet, Pearl, Kraft)', description: 'Luxury tactile textures' },
-      { id: 'card-holders', name: 'Visiting Card Holders', description: 'Engraved metal and leatherite holders' },
+      { id: 'spot-uv-cards', name: 'Spot UV Visiting Cards', description: 'Raised clear gloss accents on selected artwork' },
     ],
     columns: [
       {
@@ -42,58 +39,6 @@ export const ALL_CATEGORIES: Category[] = [
         title: 'Brilliant Finishes',
         items: [
           { name: 'Spot UV Visiting Cards' },
-          { name: 'Raised Foil Visiting Cards' },
-        ],
-        subSections: [
-          {
-            title: 'Standard Papers',
-            items: [
-              { name: 'Glossy Visiting Cards' },
-              { name: 'Matte Visiting Cards' },
-              { name: 'Bulk Visiting Cards', isNew: true },
-            ],
-          },
-          {
-            title: 'Reorder Visiting Cards',
-            items: [
-              { name: 'Reorder Past Card Designs' },
-            ],
-          },
-        ],
-      },
-      {
-        title: 'Specialty Cards',
-        items: [
-          { name: 'Magnetic Visiting Cards' },
-          { name: 'Transparent Visiting Cards' },
-        ],
-      },
-      {
-        title: 'Premium Papers',
-        items: [
-          { name: 'Premium Plus Visiting Cards' },
-          { name: 'Non-Tearable Visiting Cards' },
-          { name: 'Velvet Touch Visiting Cards' },
-          { name: 'Pearl Visiting Cards', isNew: true },
-          { name: 'Kraft Visiting Cards', isNew: true },
-          { name: 'Diamond Visiting Cards', isNew: true },
-        ],
-      },
-      {
-        title: 'Design and Logo',
-        isNew: true,
-        items: [
-          { name: 'Design Services' },
-          { name: 'Logo Maker' },
-        ],
-      },
-      {
-        title: 'Visiting Cards Holder',
-        items: [
-          { name: 'Engraved Metal Visiting Card Holders' },
-          { name: 'Metal Visiting Card Holder' },
-          { name: 'Leatherite Visiting Cards Holder' },
-          { name: 'Premium Metal Card Holders', isNew: true },
         ],
       },
     ],
@@ -529,7 +474,6 @@ export const ALL_CATEGORIES: Category[] = [
         items: [
           { name: 'Fridge Magnets' },
           { name: 'Photo Magnets' },
-          { name: 'Magnetic Visiting Cards' },
           { name: 'Acrylic Photo Magnets' },
           { name: 'Shop all Custom Magnets' },
         ],
