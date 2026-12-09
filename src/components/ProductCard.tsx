@@ -25,6 +25,7 @@ export default function ProductCard({
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || '');
   const [hoverImage, setHoverImage] = useState(product.images[0]);
   const isMarketingPoster = product.subCategory === 'posters';
+  const isQuoteRequired = product.availabilityStatus === 'quote_required';
 
   // Find HEX code for selected color
   const activeColorHex = product.colors.find(c => c.name === selectedColor)?.hex || '#ccc';
@@ -151,9 +152,9 @@ export default function ProductCard({
           {/* Price Tag */}
           <div className="flex items-baseline gap-2 mb-3">
             <span className="text-base font-extrabold text-slate-950">
-              ₹{product.price}
+              {isQuoteRequired ? 'Price on request' : `₹${product.price}`}
             </span>
-            {product.mrp > product.price && (
+            {!isQuoteRequired && product.mrp > product.price && (
               <>
                 <span className="text-xs text-slate-400 line-through font-light">
                   ₹{product.mrp}
@@ -166,7 +167,7 @@ export default function ProductCard({
           </div>
 
           {/* Bulk Offer pricing table header */}
-          {product.bulkPricing.length > 0 && (
+          {!isQuoteRequired && product.bulkPricing.length > 0 && (
             <div className="bg-slate-50 rounded-lg p-2 mb-4 border border-slate-100">
               <div className="flex justify-between items-center text-[10px] font-mono text-slate-500 mb-1">
                 <span>Bulk Qty</span>
@@ -180,24 +181,35 @@ export default function ProductCard({
           )}
 
           {/* Action Row */}
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() =>
-                isMarketingPoster
-                  ? (onOpenProductDetail ? onOpenProductDetail(product) : onOpenQuickView(product))
-                  : onAddToCart(product, 50, selectedColor)
-              }
-              className="py-2 px-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
-            >
-              {isMarketingPoster ? <Eye className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
-              <span>{isMarketingPoster ? 'Customize' : 'Add to Cart'}</span>
-            </button>
+          <div className={`grid ${isQuoteRequired ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
+            {isQuoteRequired ? (
+              <button
+                onClick={() => onOpenBulkQuote(product)}
+                className="py-2 px-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <span>Request a Quote</span>
+              </button>
+            ) : (
+              <button
+                onClick={() =>
+                  isMarketingPoster
+                    ? (onOpenProductDetail ? onOpenProductDetail(product) : onOpenQuickView(product))
+                    : onAddToCart(product, 50, selectedColor)
+                }
+                className="py-2 px-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
+              >
+                {isMarketingPoster ? <Eye className="w-3.5 h-3.5" /> : <ShoppingCart className="w-3.5 h-3.5" />}
+                <span>{isMarketingPoster ? 'Customize' : 'Add to Cart'}</span>
+              </button>
+            )}
+            {!isQuoteRequired && (
             <button
               onClick={() => onOpenBulkQuote(product)}
               className="py-2 px-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>Get Quote</span>
             </button>
+            )}
           </div>
         </div>
 

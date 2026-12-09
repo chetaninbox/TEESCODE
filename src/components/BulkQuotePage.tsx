@@ -21,7 +21,7 @@ interface BulkQuotePageProps {
 export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setActivePage }: BulkQuotePageProps) {
   // Available product catalogs list for dropdown
   const [activeProduct, setActiveProduct] = useState<Product>(selectedProduct || QUOTABLE_PRODUCTS[0]);
-  const [quantity, setQuantity] = useState(100);
+  const [quantity, setQuantity] = useState(selectedProduct?.minOrder || 10);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [inquiryId, setInquiryId] = useState('');
@@ -43,6 +43,10 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
       setActiveProduct(selectedProduct);
     }
   }, [selectedProduct]);
+
+  useEffect(() => {
+    setQuantity(activeProduct.minOrder || 1);
+  }, [activeProduct.id, activeProduct.minOrder]);
 
   // Handle Logo Upload base64
   const handleLogoUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -71,6 +75,8 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
 
   const currentUnitPrice = getProductBulkPrice(quantity);
   const totalCost = currentUnitPrice * quantity;
+  const isQuoteRequired = activeProduct.availabilityStatus === 'quote_required';
+  const minimumQuantity = activeProduct.minOrder || 1;
 
   // Handle Submit
   const handleFormSubmit = (e: FormEvent) => {
@@ -96,7 +102,15 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
       logoUrl: logoPreview || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=40&q=80',
       status: 'pending' as const,
       createdAt: new Date().toLocaleDateString('en-IN'),
-      notes: `${notes}. Selected Color Finish: Default. Dynamic bulk rate computed: ₹${currentUnitPrice}/unit. Total estimate: ₹${totalCost}.`,
+      notes: [
+        notes,
+        'Selected Color Finish: Default.',
+        isQuoteRequired
+          ? 'Price requested; no estimate displayed.'
+          : `Dynamic bulk rate computed: ₹${currentUnitPrice}/unit. Total estimate: ₹${totalCost}.`,
+      ]
+        .filter(Boolean)
+        .join(' '),
     };
 
     onSubmitInquiry(newInquiry);
@@ -134,7 +148,12 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
 
             <div className="bg-slate-50 rounded-2xl p-5 text-left border border-slate-100 text-xs text-slate-600 space-y-2.5 mb-8">
               <p>• <strong>Customized Merchandise:</strong> {activeProduct.name}</p>
-              <p>• <strong>Selected Quantity:</strong> {quantity} Units (Estimated unit rate: ₹{currentUnitPrice} per unit)</p>
+              <p>
+                • <strong>Selected Quantity:</strong> {quantity} Units
+                {isQuoteRequired
+                  ? ' (Pricing to be provided after review)'
+                  : ` (Estimated unit rate: ₹${currentUnitPrice} per unit)`}
+              </p>
               <p>• <strong>Corporate Hub:</strong> {companyName} {gstNumber && `(GSTIN: ${gstNumber})`}</p>
               <p>• <strong>Timeline Deadline:</strong> {deadline} with door-to-door direct fulfillment</p>
             </div>
@@ -286,6 +305,14 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
             <div className="lg:col-span-5 space-y-6">
               
               {/* Dynamic volume calculator widget */}
+              {isQuoteRequired ? (
+                <div className="bg-slate-900 text-white rounded-3xl p-6 shadow-lg border border-slate-800">
+                  <h3 className="text-sm font-bold mb-3">Pricing on Request</h3>
+                  <p className="text-xs text-slate-300">
+                    Add your requested quantity and specifications. The team will confirm pricing after reviewing your inquiry.
+                  </p>
+                </div>
+              ) : (
               <div className="bg-slate-900 text-white rounded-3xl p-6 shadow-lg border border-slate-800">
                 <h3 className="text-sm font-bold mb-4 flex items-center gap-1.5">
                   <Calculator className="w-4 h-4 text-orange-500" />
@@ -311,15 +338,15 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
                     <input 
                       type="number" 
                       value={quantity}
-                      min="10"
-                      onChange={(e) => setQuantity(Math.max(10, parseInt(e.target.value) || 0))}
+                      min={minimumQuantity}
+                      onChange={(e) => setQuantity(Math.max(minimumQuantity, parseInt(e.target.value) || minimumQuantity))}
                       className="w-20 px-2 py-1 text-center font-bold text-xs bg-white/10 border border-white/15 text-white rounded-lg focus:outline-none"
                     />
                   </div>
 
                   <input
                     type="range"
-                    min="10"
+                    min={minimumQuantity}
                     max="1000"
                     step="10"
                     value={quantity}
@@ -339,6 +366,7 @@ export default function BulkQuotePage({ selectedProduct, onSubmitInquiry, setAct
                   </div>
                 </div>
               </div>
+              )}
 
               {/* Contact and shipping information form */}
               <div className="bg-white rounded-3xl p-6 shadow-md border border-slate-100">

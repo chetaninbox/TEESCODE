@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   category: string;
   subCategory?: string;
+  additionalCategoryIds?: string[];
   description: string;
   images: string[];
   mrp: number;
@@ -19,6 +20,7 @@ export interface Product {
   productionTime?: string;
   minOrder?: number;
   sizes?: string[];
+  priceIncludesTax?: boolean;
   availabilityStatus?: 'in_stock' | 'made_to_order' | 'quote_required' | 'coming_soon';
   isBestSeller?: boolean;
   isTrending?: boolean;

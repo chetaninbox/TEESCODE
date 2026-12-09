@@ -1079,7 +1079,17 @@ export default function App() {
       updated[existingIdx].quantity += quantity;
       setCart(updated);
     } else {
-      setCart([...cart, { product, quantity, selectedColor, customLogo, unitPrice }]);
+      setCart([
+        ...cart,
+        {
+          product,
+          quantity,
+          selectedColor,
+          customLogo,
+          unitPrice,
+          isTaxInclusive: product.priceIncludesTax,
+        },
+      ]);
     }
     setCartOpen(true);
   };
@@ -1368,7 +1378,8 @@ export default function App() {
     const catNameLower = selectedCatObj?.name.toLowerCase() || '';
     const prodCatLower = prod.category.toLowerCase();
     const matchesCategory = selectedCategory 
-      ? (prod.category === selectedCatObj?.name ||
+      ? (prod.additionalCategoryIds?.includes(selectedCategory) ||
+         prod.category === selectedCatObj?.name ||
          prodCatLower.includes(catNameLower) ||
          (selectedCategory === 'corporate-kits' && (prodCatLower.includes('kit') || prodCatLower.includes('package') || prodCatLower.includes('bundle'))) ||
          (selectedCategory === 'custom-polo-tshirts' && (prodCatLower.includes('polo') || prodCatLower.includes('apparel') || prodCatLower.includes('t-shirt'))) ||

@@ -20,6 +20,7 @@ export default function QuickViewModal({
   const [quantity, setQuantity] = useState(50); // Default bulk quantity
   const [pincode, setPincode] = useState('');
   const [deliveryStatus, setDeliveryStatus] = useState<string | null>(null);
+  const isQuoteRequired = product.availabilityStatus === 'quote_required';
 
   const activeColorHex = product.colors.find(c => c.name === selectedColor)?.hex || '#ccc';
 
@@ -87,30 +88,40 @@ export default function QuickViewModal({
             )}
 
             {/* Bulk Pricing Tier Chart */}
-            <div className="mb-4">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1">
-                <Calculator className="w-3.5 h-3.5 text-orange-500" />
-                <span>Bulk Pricing Matrix</span>
-              </h4>
-              <div className="grid grid-cols-3 gap-2">
-                <div className="bg-white p-2.5 rounded-xl border border-slate-100 text-center">
-                  <span className="block text-[10px] text-slate-400 font-medium">Standard</span>
-                  <span className="block text-xs text-slate-400 line-through">₹{product.mrp}</span>
-                  <span className="block text-sm font-extrabold text-slate-700">₹{product.price}</span>
-                </div>
-                {product.bulkPricing.map((tier, idx) => (
-                  <div key={idx} className="bg-white p-2.5 rounded-xl border border-orange-100 text-center ring-2 ring-orange-50/50">
-                    <span className="block text-[10px] font-bold text-orange-600 tracking-tight">{tier.minQty}+ Qty</span>
-                    <span className="block text-[10px] text-slate-400">Save {Math.round(((product.price - tier.pricePerUnit)/product.price)*100)}%</span>
-                    <span className="block text-sm font-extrabold text-slate-950">₹{tier.pricePerUnit}</span>
+            {!isQuoteRequired && (
+              <div className="mb-4">
+                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1">
+                  <Calculator className="w-3.5 h-3.5 text-orange-500" />
+                  <span>Bulk Pricing Matrix</span>
+                </h4>
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="bg-white p-2.5 rounded-xl border border-slate-100 text-center">
+                    <span className="block text-[10px] text-slate-400 font-medium">Standard</span>
+                    <span className="block text-xs text-slate-400 line-through">₹{product.mrp}</span>
+                    <span className="block text-sm font-extrabold text-slate-700">₹{product.price}</span>
                   </div>
-                ))}
+                  {product.bulkPricing.map((tier, idx) => (
+                    <div key={idx} className="bg-white p-2.5 rounded-xl border border-orange-100 text-center ring-2 ring-orange-50/50">
+                      <span className="block text-[10px] font-bold text-orange-600 tracking-tight">{tier.minQty}+ Qty</span>
+                      <span className="block text-[10px] text-slate-400">
+                        {product.mrp > tier.pricePerUnit
+                          ? `Save ${Math.round(((product.mrp - tier.pricePerUnit) / product.mrp) * 100)}%`
+                          : 'Published rate'}
+                      </span>
+                      <span className="block text-sm font-extrabold text-slate-950">₹{tier.pricePerUnit}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <p className="text-[10px] font-mono text-slate-400 leading-relaxed text-center mt-4">
-            *GST of 18% is applicable. Input tax credit is claimable with provided GSTIN details on checkout or quotes.
+            {isQuoteRequired
+              ? 'Pricing is provided after reviewing your quantity and requirements.'
+              : product.priceIncludesTax
+                ? 'Prices include applicable taxes.'
+                : '*GST of 18% is applicable. Input tax credit is claimable with provided GSTIN details on checkout or quotes.'}
           </p>
         </div>
 
@@ -181,6 +192,11 @@ export default function QuickViewModal({
             )}
 
             {/* Bulk Quantity Slider Calculator */}
+            {isQuoteRequired ? (
+              <div className="bg-slate-50 rounded-2xl p-4 mb-6 border border-slate-100 text-sm font-semibold text-slate-700">
+                Price on request. Submit a quote inquiry with your order quantity and artwork requirements.
+              </div>
+            ) : (
             <div className="bg-slate-50 rounded-2xl p-4 mb-6 border border-slate-100">
               <div className="flex justify-between items-center mb-2">
                 <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1">
@@ -222,6 +238,7 @@ export default function QuickViewModal({
                 </div>
               </div>
             </div>
+            )}
 
             {/* Delivery Pincode Checker */}
             <div className="mb-6">
@@ -254,17 +271,19 @@ export default function QuickViewModal({
           </div>
 
           {/* Checkout & Inquiry CTA Trigger Row */}
-          <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
-            <button
-              onClick={() => {
-                onAddToCart(product, quantity, selectedColor);
-                onClose();
-              }}
-              className="py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5"
-            >
-              <ShoppingCart className="w-4 h-4" />
-              <span>Add {quantity} to Cart</span>
-            </button>
+          <div className={`grid ${isQuoteRequired ? 'grid-cols-1' : 'grid-cols-2'} gap-3 pt-4 border-t border-slate-100`}>
+            {!isQuoteRequired && (
+              <button
+                onClick={() => {
+                  onAddToCart(product, quantity, selectedColor);
+                  onClose();
+                }}
+                className="py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5"
+              >
+                <ShoppingCart className="w-4 h-4" />
+                <span>Add {quantity} to Cart</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 onOpenBulkQuote(product);
@@ -273,7 +292,7 @@ export default function QuickViewModal({
               className="py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5"
             >
               <Sparkles className="w-4 h-4 text-orange-200" />
-              <span>Request Custom Logo Quote</span>
+              <span>{isQuoteRequired ? 'Request a Quote' : 'Request Custom Logo Quote'}</span>
             </button>
           </div>
         </div>

@@ -63,8 +63,12 @@ export default function ProductDetailPage({
 
   const unitPrice = calculateUnitPrice(quantity);
   const subtotal = unitPrice * quantity;
-  const gstTax = Math.round(subtotal * 0.18);
+  const gstTax = product.priceIncludesTax ? 0 : Math.round(subtotal * 0.18);
   const total = subtotal + gstTax;
+  const isQuoteRequired = product.availabilityStatus === 'quote_required';
+  const hasVolumeDiscount = product.bulkPricing.some(
+    (tier) => quantity >= tier.minQty && tier.pricePerUnit < product.price
+  );
 
   const handleCheckDelivery = () => {
     if (pinCode.length === 6) {
@@ -206,26 +210,45 @@ export default function ProductDetailPage({
                 <span className="text-slate-500">{product.reviewsCount} verified corporate reviews</span>
                 <span className="text-slate-300">•</span>
                 <span className="text-emerald-700 font-semibold">
-                  {product.availabilityStatus === 'made_to_order' ? 'Made to Order' : 'In Stock'}
+                  {isQuoteRequired
+                    ? 'Price on Request'
+                    : product.availabilityStatus === 'made_to_order'
+                      ? 'Made to Order'
+                      : 'In Stock'}
                 </span>
               </div>
             </div>
 
             {/* Price Display */}
+            {isQuoteRequired ? (
+              <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
+                <span className="text-xl font-black text-slate-900">Price on request</span>
+                <p className="text-[11px] text-slate-500 font-light">
+                  Request a quote with your quantity and requirements for current pricing.
+                </p>
+              </div>
+            ) : (
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-1">
               <div className="flex items-baseline gap-2.5">
                 <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-mono">
                   ₹{unitPrice}
                 </span>
-                <span className="text-sm text-slate-400 line-through">₹{product.mrp}</span>
-                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
-                  Save {Math.round(((product.mrp - unitPrice) / product.mrp) * 100)}%
-                </span>
+                {product.mrp > unitPrice && (
+                  <span className="text-sm text-slate-400 line-through">₹{product.mrp}</span>
+                )}
+                {product.mrp > unitPrice && (
+                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+                    Save {Math.round(((product.mrp - unitPrice) / product.mrp) * 100)}%
+                  </span>
+                )}
               </div>
               <p className="text-[11px] text-slate-500 font-light">
-                Starting from ₹{unitPrice}/unit based on selected volume. Excl. GST (18%).
+                {product.priceIncludesTax
+                  ? `₹${unitPrice} per unit, including applicable taxes.`
+                  : `Starting from ₹${unitPrice}/unit based on selected volume. Excl. GST (18%).`}
               </p>
             </div>
+            )}
 
             {/* Color Swatches */}
             {product.colors.length > 0 && (
@@ -262,7 +285,9 @@ export default function ProductDetailPage({
                   <label className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                     Select Size: <span className="text-orange-600">{selectedSize}</span>
                   </label>
-                  <span className="text-[11px] text-slate-400">True to fit (Indian Standard)</span>
+                  <span className="text-[11px] text-slate-400">
+                    {isApparel ? 'True to fit (Indian Standard)' : 'Available options'}
+                  </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map((s) => (
@@ -288,13 +313,15 @@ export default function ProductDetailPage({
                 <label className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   Order Quantity
                 </label>
-                <span className="text-xs font-semibold text-emerald-600">
-                  {quantity >= 100 ? 'Volume Tier Applied' : 'Standard Rate'}
-                </span>
+                {!isQuoteRequired && (
+                  <span className="text-xs font-semibold text-emerald-600">
+                    {hasVolumeDiscount ? 'Volume Discount Applied' : 'Standard Rate'}
+                  </span>
+                )}
               </div>
 
               {/* Tiers matrix buttons */}
-              <div className="grid grid-cols-4 gap-1.5 text-center">
+              {!isQuoteRequired && <div className="grid grid-cols-4 gap-1.5 text-center">
                 {(product.bulkPricing && product.bulkPricing.length > 0
                   ? product.bulkPricing
                   : [
@@ -317,7 +344,7 @@ export default function ProductDetailPage({
                     <span className="text-[10px] text-emerald-600">₹{tier.pricePerUnit}</span>
                   </button>
                 ))}
-              </div>
+              </div>}
 
               {/* Exact units input */}
               <div className="flex items-center gap-3 pt-1">
@@ -326,7 +353,7 @@ export default function ProductDetailPage({
                   type="number"
                   min={product.minOrder || 1}
                   value={quantity}
-                  onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                  onChange={(e) => setQuantity(Math.max(product.minOrder || 1, parseInt(e.target.value) || product.minOrder || 1))}
                   className="w-24 px-3 py-1.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:outline-none"
                 />
                 <span className="text-[11px] text-slate-400">
@@ -336,48 +363,62 @@ export default function ProductDetailPage({
             </div>
 
             {/* Total Estimated Cost breakdown */}
-            <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1.5 text-xs text-slate-600">
+            {!isQuoteRequired && <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1.5 text-xs text-slate-600">
               <div className="flex justify-between">
                 <span>Units ({quantity} × ₹{unitPrice}):</span>
                 <span className="font-semibold text-slate-900">₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between">
-                <span>GST (18% ITC claimable):</span>
-                <span className="font-semibold text-slate-900">₹{gstTax.toLocaleString('en-IN')}</span>
+                <span>{product.priceIncludesTax ? 'Taxes (included):' : 'GST (18% ITC claimable):'}</span>
+                <span className="font-semibold text-slate-900">
+                  {product.priceIncludesTax ? 'Included in price' : `₹${gstTax.toLocaleString('en-IN')}`}
+                </span>
               </div>
               <div className="flex justify-between text-slate-900 font-bold border-t border-slate-200 pt-2">
                 <span>Total Payable:</span>
                 <span className="text-base font-extrabold text-orange-600">₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
+            }
 
             {/* Primary Action Buttons */}
             <div className="space-y-2.5 pt-2">
               
-              {/* Personalize Button */}
-              <button
-                onClick={() => onOpenCustomizer(product)}
-                className="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 group"
-              >
-                <Sparkles className="w-4 h-4 text-orange-200 group-hover:scale-110 transition-transform" />
-                <span>Personalize &amp; Customize Design (Add Logo)</span>
-              </button>
+              {isQuoteRequired ? (
+                <button
+                  onClick={() => onOpenBulkQuote(product)}
+                  className="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>Request a Quote</span>
+                </button>
+              ) : (
+                <>
+                  {/* Personalize Button */}
+                  <button
+                    onClick={() => onOpenCustomizer(product)}
+                    className="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 group"
+                  >
+                    <Sparkles className="w-4 h-4 text-orange-200 group-hover:scale-110 transition-transform" />
+                    <span>Personalize &amp; Customize Design (Add Logo)</span>
+                  </button>
 
-              {/* Quick Add To Cart */}
-              <button
-                onClick={() => onAddToCart(product, quantity, selectedColor)}
-                className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors shadow-xs"
-              >
-                Add Standard Units to Cart (₹{total.toLocaleString('en-IN')})
-              </button>
+                  {/* Quick Add To Cart */}
+                  <button
+                    onClick={() => onAddToCart(product, quantity, selectedColor)}
+                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors shadow-xs"
+                  >
+                    Add Standard Units to Cart (₹{total.toLocaleString('en-IN')})
+                  </button>
 
-              {/* Request Bulk Quote */}
-              <button
-                onClick={() => onOpenBulkQuote(product)}
-                className="w-full py-2.5 bg-white border border-slate-300 hover:border-slate-500 text-slate-700 font-bold text-xs rounded-xl transition-colors"
-              >
-                Request Custom Bulk Quotation for Enterprise
-              </button>
+                  {/* Request Bulk Quote */}
+                  <button
+                    onClick={() => onOpenBulkQuote(product)}
+                    className="w-full py-2.5 bg-white border border-slate-300 hover:border-slate-500 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                  >
+                    Request Custom Bulk Quotation for Enterprise
+                  </button>
+                </>
+              )}
 
             </div>
 
@@ -513,6 +554,17 @@ export default function ProductDetailPage({
           {/* Tab 2: Tiers Matrix */}
           {activeTab === 'tiers' && (
             <div className="p-6 sm:p-8 space-y-4">
+              {isQuoteRequired ? (
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1">
+                    Pricing by Request
+                  </h3>
+                  <p className="text-xs text-slate-500 font-light">
+                    Pricing is confirmed after reviewing the requested quantity and product specifications.
+                  </p>
+                </div>
+              ) : (
+                <>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-1">
                   Transparent Volume Discount Schedule
@@ -546,7 +598,9 @@ export default function ProductDetailPage({
                         <td className="py-3 px-4 font-bold text-slate-900">{tier.minQty}+ units</td>
                         <td className="py-3 px-4 font-bold text-slate-800 font-mono">₹{tier.pricePerUnit}</td>
                         <td className="py-3 px-4 text-emerald-600 font-semibold">
-                          Save {Math.round(((product.mrp - tier.pricePerUnit) / product.mrp) * 100)}% off MRP
+                          {product.mrp > tier.pricePerUnit
+                            ? `Save ${Math.round(((product.mrp - tier.pricePerUnit) / product.mrp) * 100)}% off MRP`
+                            : '—'}
                         </td>
                         <td className="py-3 px-4">
                           <button
@@ -561,6 +615,8 @@ export default function ProductDetailPage({
                   </tbody>
                 </table>
               </div>
+                </>
+              )}
             </div>
           )}
 

@@ -68,7 +68,7 @@ export default function ProductCustomizerModal({
 
   const unitPrice = calculateUnitPrice(quantity);
   const subtotal = unitPrice * quantity;
-  const gstTax = Math.round(subtotal * 0.18);
+  const gstTax = product.priceIncludesTax ? 0 : Math.round(subtotal * 0.18);
   const total = subtotal + gstTax;
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -104,6 +104,7 @@ export default function ProductCustomizerModal({
       customPlacement: placement,
       customInstructions: instructions || undefined,
       unitPrice,
+      isTaxInclusive: product.priceIncludesTax,
     };
 
     onAddToCart(item);
@@ -504,8 +505,10 @@ export default function ProductCustomizerModal({
                   <span className="font-semibold text-slate-800">₹{subtotal.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>GST (18% with Tax Credit):</span>
-                  <span className="font-semibold text-slate-800">₹{gstTax.toLocaleString('en-IN')}</span>
+                  <span>{product.priceIncludesTax ? 'Taxes (included):' : 'GST (18% with Tax Credit):'}</span>
+                  <span className="font-semibold text-slate-800">
+                    {product.priceIncludesTax ? 'Included in price' : `₹${gstTax.toLocaleString('en-IN')}`}
+                  </span>
                 </div>
                 <div className="flex justify-between text-slate-900 font-bold border-t pt-1.5">
                   <span>Estimated Total:</span>
