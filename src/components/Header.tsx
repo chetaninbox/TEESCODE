@@ -182,13 +182,18 @@ export default function Header({
     setMegaMenuOpen(false);
   };
 
-  const handleMouseEnterCategory = (cat: Category) => {
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
+  const handleCategoryToggle = (cat: Category) => {
+    if (megaMenuOpen && activeMegaCategory?.id === cat.id) {
+      setMegaMenuOpen(false);
+      return;
     }
+
     setActiveMegaCategory(cat);
     setMegaMenuOpen(true);
+  };
+
+  const handleMobileCategoryToggle = (catId: string) => {
+    setMobileExpandedCat((current) => current === catId ? null : catId);
   };
 
   const handleMouseLeaveNav = () => {
@@ -359,7 +364,7 @@ export default function Header({
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
           <nav className="flex items-center justify-between gap-0.5 xl:gap-1.5 overflow-x-auto no-scrollbar py-0">
             {categories.map((cat) => {
-              const isHovered = megaMenuOpen && activeMegaCategory?.id === cat.id;
+              const isPanelOpen = megaMenuOpen && activeMegaCategory?.id === cat.id;
               const isVisitingCardsActive =
                 (cat.id === 'visiting-cards' &&
                   (activePage === 'visiting-cards' || activePage === 'visiting-card-detail')) ||
@@ -373,25 +378,26 @@ export default function Header({
                 <div
                   key={cat.id}
                   className="relative group py-2.5 shrink-0"
-                  onMouseEnter={() => handleMouseEnterCategory(cat)}
                 >
                   <button
                     type="button"
-                    onClick={() => handleCategorySelect(cat.id)}
+                    onClick={() => handleCategoryToggle(cat)}
+                    aria-expanded={isPanelOpen}
+                    aria-controls={`mega-menu-${cat.id}`}
                     className={`px-2 xl:px-2.5 py-1 text-[12px] xl:text-[13px] font-medium transition-all duration-150 rounded-md cursor-pointer whitespace-nowrap flex items-center gap-1 ${
-                      isHovered || isVisitingCardsActive
+                      isPanelOpen || isVisitingCardsActive
                         ? 'text-orange-600 font-bold bg-orange-50/70'
                         : 'text-slate-700 hover:text-orange-600 hover:bg-slate-50'
                     }`}
                   >
                     <span>{cat.shortName || cat.name}</span>
                     <ChevronDown className={`w-3 h-3 text-slate-400 group-hover:text-orange-600 transition-transform duration-200 ${
-                      isHovered ? 'rotate-180 text-orange-600' : ''
+                      isPanelOpen ? 'rotate-180 text-orange-600' : ''
                     }`} />
                   </button>
 
                   {/* Active bottom highlight underline */}
-                  {(isHovered || isVisitingCardsActive) && (
+                  {(isPanelOpen || isVisitingCardsActive) && (
                     <div className="absolute bottom-0 left-2 right-2 h-0.5 bg-orange-600 rounded-full" />
                   )}
                 </div>
@@ -498,9 +504,10 @@ export default function Header({
                     <div className="flex items-center justify-between p-2.5">
                       <button
                         onClick={() => {
-                          handleCategorySelect(cat.id);
-                          setMobileMenuOpen(false);
+                          handleMobileCategoryToggle(cat.id);
                         }}
+                        aria-expanded={isExpanded}
+                        aria-controls={`mobile-category-${cat.id}`}
                         className="text-xs font-bold text-slate-800 hover:text-orange-600 text-left flex-1 truncate"
                       >
                         {cat.name}
@@ -509,8 +516,10 @@ export default function Header({
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setMobileExpandedCat(isExpanded ? null : cat.id);
+                          handleMobileCategoryToggle(cat.id);
                         }}
+                        aria-expanded={isExpanded}
+                        aria-controls={`mobile-category-${cat.id}`}
                         className="p-1 text-slate-400 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
                       >
                         <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
@@ -519,7 +528,7 @@ export default function Header({
 
                     {/* Expanded Columns and Subcategories for Mobile */}
                     {isExpanded && (
-                      <div className="px-3 pb-3 pt-1 bg-white border-t border-slate-100 space-y-3 text-xs">
+                      <div id={`mobile-category-${cat.id}`} className="px-3 pb-3 pt-1 bg-white border-t border-slate-100 space-y-3 text-xs">
                         {cat.subcategories && cat.subcategories.length > 0 && (
                           <div className="space-y-1">
                             <span className="text-[10px] font-bold text-orange-600 uppercase">Subcategories</span>

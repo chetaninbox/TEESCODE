@@ -457,7 +457,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'office-supplies',
     description: 'Custom note cards for thank-you messages, invitations and branded correspondence. Choose a flat or folded format and a suitable paper finish.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/06-note-cards_nxkm6f.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796831069/AA_ki5iyl.webp',
     ],
     mrp: 0,
     price: 0,
@@ -484,7 +484,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'office-supplies',
     description: 'Custom invoice books with duplicate sheets for keeping a copy of each transaction. Available in practical A4 and A5 formats with a 50-page book and black printing.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/05-invoice-books_qjtwph.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796830952/Z_yhmcj3.webp',
     ],
     mrp: 0,
     price: 0,

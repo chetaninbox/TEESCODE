@@ -33,6 +33,7 @@ export default function MegaMenu({
 
   return (
     <div 
+      id={`mega-menu-${currentCategory.id}`}
       className="absolute top-full left-0 w-full bg-white border-b border-slate-200/95 shadow-2xl z-50 animate-in fade-in slide-in-from-top-1 duration-150 text-left font-sans"
       onMouseEnter={() => {
         // Keep open while hovering the mega menu
