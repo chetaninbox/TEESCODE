@@ -19,6 +19,8 @@ export const VISITING_CARD_IMAGES = {
     'https://res.cloudinary.com/dtzyjynai/image/upload/v1796574096/Screenshot_2026-12-06_at_21.28.39_bitnu7.png',
   standardAlt:
     'https://res.cloudinary.com/dtzyjynai/image/upload/v1796573050/936838678_2993771777652961_732209593402260674_n_m0spny.webp',
+  spotUv:
+    'https://res.cloudinary.com/dtzyjynai/image/upload/v1796812351/1_uwzlaz.webp',
   classic:
     'https://res.cloudinary.com/dtzyjynai/image/upload/v1796574094/1_eb2bod.jpg',
   rounded:
@@ -148,7 +150,57 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 2. CLASSIC VISITING CARDS
+  // 2. SPOT UV VISITING CARDS
+  {
+    id: 'vc-finish-spot-uv',
+    slug: 'spot-uv-visiting-cards',
+    name: 'Spot UV Visiting Cards',
+    shapeType: 'standard',
+    enabled: true,
+    pricingMode: 'fixed_tiers',
+    description:
+      'Give selected front-side details a raised, clear gloss over a velvet-laminated surface. Choose 350 GSM or 400 GSM premium stock, then upload finished artwork or request help preparing your design.',
+    images: [VISITING_CARD_IMAGES.spotUv],
+    startingPrice: 660,
+    pricePerUnit: 6.6,
+    quantityTiers: [
+      { id: 'spot-uv-100', quantity: 100, totalPrice: 660, pricePerUnit: 6.6 },
+      { id: 'spot-uv-200', quantity: 200, totalPrice: 1140, pricePerUnit: 5.7, isRecommended: true },
+      { id: 'spot-uv-300', quantity: 300, totalPrice: 1630, pricePerUnit: 5.44 },
+      { id: 'spot-uv-400', quantity: 400, totalPrice: 2020, pricePerUnit: 5.05 },
+      { id: 'spot-uv-500', quantity: 500, totalPrice: 2250, pricePerUnit: 4.5 },
+    ],
+    discountPercent: 0,
+    rating: 0,
+    reviewsCount: 0,
+    isNew: false,
+    availableSizes: [
+      { id: 'spot-uv-89x51', label: '89 × 51 mm (Standard India)', description: 'Standard wallet-size visiting card', extraPer100: 0 },
+    ],
+    paperQualities: [
+      { id: 'spot-uv-velvet', label: 'Velvet Lamination', description: 'Soft-touch laminated surface beneath the gloss accent', extraPer100: 0 },
+    ],
+    gsmOptions: [
+      { id: 'spot-uv-350-gsm', label: '350 GSM', description: 'Velvet lamination with front-side Spot UV', extraPer100: 0 },
+      { id: 'spot-uv-400-gsm', label: '400 GSM Premium', description: 'Premium stock with velvet lamination and front-side Spot UV', extraPer100: 0 },
+    ],
+    finishes: [
+      { id: 'spot-uv-gloss', label: 'Spot UV Gloss (Front Side)', description: 'Raised clear gloss on selected front-side artwork', extraPer100: 0 },
+    ],
+    printingSides: [
+      { id: 'spot-uv-front', label: 'Spot UV on Front Only', description: 'The Spot UV effect is applied to the front side', extraPer100: 0 },
+    ],
+    quantityDiscounts: [],
+    productionTime: 'Confirmed after artwork review',
+    reviews: [],
+    seo: {
+      metaTitle: 'Spot UV Visiting Cards | teescode.store',
+      metaDescription: 'Order Spot UV visiting cards with a raised gloss accent, velvet lamination, two paper weights, and exact quantity pricing.',
+      canonicalUrl: 'https://teescode.store/visiting-cards/spot-uv-visiting-cards',
+    },
+  },
+
+  // 3. CLASSIC VISITING CARDS
   {
     id: 'vc-shape-classic',
     slug: 'classic-visiting-cards',
@@ -207,7 +259,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 3. ROUNDED CORNER VISITING CARDS
+  // 4. ROUNDED CORNER VISITING CARDS
   {
     id: 'vc-shape-rounded',
     slug: 'rounded-corner-visiting-cards',
@@ -266,7 +318,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 4. SQUARE VISITING CARDS
+  // 5. SQUARE VISITING CARDS
   {
     id: 'vc-shape-square',
     slug: 'square-visiting-cards',
@@ -325,7 +377,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 5. LEAF VISITING CARDS
+  // 6. LEAF VISITING CARDS
   {
     id: 'vc-shape-leaf',
     slug: 'leaf-visiting-cards',
@@ -388,7 +440,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 6. OVAL VISITING CARDS
+  // 7. OVAL VISITING CARDS
   {
     id: 'vc-shape-oval',
     slug: 'oval-visiting-cards',
@@ -451,7 +503,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 7. CIRCLE VISITING CARDS
+  // 8. CIRCLE VISITING CARDS
   {
     id: 'vc-shape-circle',
     slug: 'circle-visiting-cards',
@@ -514,7 +566,7 @@ export const INITIAL_VISITING_CARDS: VisitingCardProduct[] = [
     },
   },
 
-  // 8. CUSTOM SHAPE VISITING CARDS (Price: Depends on design)
+  // 9. CUSTOM SHAPE VISITING CARDS (Price: Depends on design)
   {
     id: 'vc-shape-custom',
     slug: 'custom-shape-visiting-cards',

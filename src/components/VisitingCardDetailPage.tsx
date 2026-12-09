@@ -129,6 +129,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
   onSubmitCustomQuote,
 }) => {
   const isCustomQuote = card.pricingMode === 'custom_quote';
+  const isSpotUvCard = card.id === 'vc-finish-spot-uv';
 
   // Gallery & Interactive Zoom State
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -143,7 +144,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
   );
 
   // Optional Print Specification Upgrades (defaults are Base ₹0 so table price is exact)
-  const [showPrintOptions, setShowPrintOptions] = useState(false);
+  const [showPrintOptions, setShowPrintOptions] = useState(isSpotUvCard);
   const [selectedSizeId, setSelectedSizeId] = useState(card.availableSizes[0]?.id || '');
   const [selectedPaperId, setSelectedPaperId] = useState(card.paperQualities[0]?.id || '');
   const [selectedGsmId, setSelectedGsmId] = useState(card.gsmOptions[0]?.id || '');
@@ -193,7 +194,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
     setSelectedGsmId(card.gsmOptions[0]?.id || '');
     setSelectedFinishId(card.finishes[0]?.id || '');
     setSelectedSideId(card.printingSides[0]?.id || '');
-    setShowPrintOptions(false);
+    setShowPrintOptions(card.id === 'vc-finish-spot-uv');
     setUploadError(null);
     setActionToast(null);
     setQuoteError(null);
@@ -409,7 +410,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
                         }
                       : undefined
                   }
-                  className="w-full h-full object-cover transition-transform duration-150 ease-out"
+                  className={`w-full h-full ${isSpotUvCard ? 'object-contain' : 'object-cover'} transition-transform duration-150 ease-out`}
                 />
               ) : (
                 <VisitingCardVisual card={card} imageIndex={activeImageIdx} />
@@ -570,15 +571,44 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
               <p className="text-sm text-slate-600 leading-relaxed mt-3.5">
                 {card.description}
               </p>
+              {isSpotUvCard && (
+                <a
+                  href="#pricing-guide"
+                  className="mt-3 inline-flex text-sm font-bold text-orange-600 hover:text-orange-700"
+                >
+                  View pricing guide
+                </a>
+              )}
             </div>
 
+            {isSpotUvCard && (
+              <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-4">
+                <div>
+                  <h2 className="text-sm font-extrabold text-slate-900">
+                    A focused gloss accent for your card
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    Spot UV adds a clear, raised shine to selected artwork on the front, set against velvet lamination. Choose the 350 GSM or 400 GSM premium stock in print options.
+                  </p>
+                </div>
+                <ul className="space-y-2 text-sm text-slate-600">
+                  <li>• Keep the UV effect on the front side and use it to draw attention to key details.</li>
+                  <li>• Extend background artwork through the bleed, while keeping important text and logos inside the safe area.</li>
+                  <li>• Upload print-ready artwork or choose the custom-design request option below.</li>
+                </ul>
+                <p className="text-xs leading-relaxed text-slate-500">
+                  For security, do not submit signatures or materials belonging to government bodies, banks, or financial institutions. Cash on Delivery may be available at checkout depending on cart eligibility.
+                </p>
+              </section>
+            )}
+
             {/* ============================================================== */}
-            {/* BRANCH A: EXACT FIXED QUANTITY PRICING TABLE (Products 1 – 7)  */}
+            {/* BRANCH A: EXACT FIXED QUANTITY PRICING TABLE                  */}
             {/* ============================================================== */}
             {!isCustomQuote && pricing && activeTier && (
               <>
                 {/* Quantity Selection & Exact Pricing Table */}
-                <div className="space-y-3">
+                <div id="pricing-guide" className="space-y-3 scroll-mt-24">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-900">
@@ -596,7 +626,7 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
                   {/* Interactive Pricing Table */}
                   <div className="rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-2xs">
                     <div className="grid grid-cols-12 gap-2 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      <div className="col-span-5">Quantity</div>
+                      <div className="col-span-5">Quantity / Notes</div>
                       <div className="col-span-3 text-right">Total Price</div>
                       <div className="col-span-4 text-right">Price Per Unit</div>
                     </div>
@@ -641,6 +671,9 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
                                 <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wide">
                                   Selected
                                 </span>
+                              )}
+                              {!isSelected && !tier.isRecommended && (
+                                <span className="text-[11px] text-slate-400">—</span>
                               )}
                             </div>
 
@@ -691,8 +724,9 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
                       {selectedSize?.label}
                     </span>
                     <span>
-                      {selectedGsm?.label} · {selectedFinish?.label.split(' ')[0]} ·{' '}
-                      {selectedSide?.label.split(' ')[0]}
+                      {isSpotUvCard
+                        ? `${selectedGsm?.label} · Spot UV (front only)`
+                        : `${selectedGsm?.label} · ${selectedFinish?.label.split(' ')[0]} · ${selectedSide?.label.split(' ')[0]}`}
                     </span>
                   </div>
                 </div>
@@ -1367,40 +1401,46 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 p-6 h-fit">
-              <div className="flex items-baseline gap-3">
-                <span className="text-4xl font-black text-slate-900 tabular-nums">
-                  {card.rating.toFixed(1)}
-                </span>
-                <div>
-                  <OrangeStarRating rating={card.rating} size="md" />
-                  <p className="text-xs text-slate-500 mt-1 tabular-nums">
-                    Based on {card.reviewsCount.toLocaleString('en-IN')} verified ratings
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 space-y-2 text-xs">
-                {[
-                  { stars: 5, pct: 72 },
-                  { stars: 4, pct: 18 },
-                  { stars: 3, pct: 6 },
-                  { stars: 2, pct: 3 },
-                  { stars: 1, pct: 1 },
-                ].map((row) => (
-                  <div key={row.stars} className="flex items-center gap-2.5">
-                    <span className="w-10 text-slate-600 font-semibold tabular-nums">
-                      {row.stars} star
-                    </span>
-                    <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-orange-500 rounded-full"
-                        style={{ width: `${row.pct}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-right text-slate-500 tabular-nums">{row.pct}%</span>
+              {card.reviewsCount > 0 ? (
+                <div className="flex items-baseline gap-3">
+                  <span className="text-4xl font-black text-slate-900 tabular-nums">
+                    {card.rating.toFixed(1)}
+                  </span>
+                  <div>
+                    <OrangeStarRating rating={card.rating} size="md" />
+                    <p className="text-xs text-slate-500 mt-1 tabular-nums">
+                      Based on {card.reviewsCount.toLocaleString('en-IN')} verified ratings
+                    </p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : (
+                <p className="text-sm text-slate-500">No verified ratings yet.</p>
+              )}
+
+              {card.reviewsCount > 0 && !isSpotUvCard && (
+                <div className="mt-5 space-y-2 text-xs">
+                  {[
+                    { stars: 5, pct: 72 },
+                    { stars: 4, pct: 18 },
+                    { stars: 3, pct: 6 },
+                    { stars: 2, pct: 3 },
+                    { stars: 1, pct: 1 },
+                  ].map((row) => (
+                    <div key={row.stars} className="flex items-center gap-2.5">
+                      <span className="w-10 text-slate-600 font-semibold tabular-nums">
+                        {row.stars} star
+                      </span>
+                      <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-orange-500 rounded-full"
+                          style={{ width: `${row.pct}%` }}
+                        />
+                      </div>
+                      <span className="w-8 text-right text-slate-500 tabular-nums">{row.pct}%</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-8 space-y-4">
@@ -1541,14 +1581,14 @@ export const VisitingCardDetailPage: React.FC<VisitingCardDetailPageProps> = ({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-left">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
-                Explore Other Shapes &amp; Sizes
+                Explore Other Visiting Card Styles
               </h2>
               <button
                 type="button"
                 onClick={onBack}
                 className="text-xs font-bold text-orange-600 hover:text-orange-700"
               >
-                View All Shapes →
+                View All Visiting Cards →
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

@@ -1515,10 +1515,10 @@ export default function App() {
                       <span>Visiting Cards</span>
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                      Visiting Cards — Select from Various Shapes &amp; Sizes
+                      Visiting Cards — Shapes &amp; Finishes
                     </h2>
                     <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
-                      Explore precision-cut visiting cards in 8 signature formats on 300–400 GSM stock with matte, glossy, or Spot UV finish. Configure quantity, upload print-ready PDF/JPG/PNG files, or request custom studio design.
+                      Explore eight signature card shapes and specialty finishes, including Spot UV on 300–400 GSM stock. Configure quantity, upload print-ready artwork, or request custom design help.
                     </p>
                     <div className="flex flex-wrap items-center gap-6 pt-1 text-xs text-slate-600">
                       <span className="font-bold text-slate-900 tabular-nums">

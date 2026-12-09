@@ -11,7 +11,7 @@ export const ALL_CATEGORIES: Category[] = [
     description: 'First impressions made permanent. Standard, premium finishes, specialty cards, and holders.',
     subcategories: [
       { id: 'standard-cards', name: 'Standard Visiting Cards', description: '350 GSM matte or glossy finish' },
-      { id: 'spot-uv-cards', name: 'Spot UV & Raised Foil Cards', description: 'Raised metallic gold or silver foiling' },
+      { id: 'spot-uv-cards', name: 'Spot UV & Raised Foil Cards', description: 'Raised clear gloss accents and metallic foil finishes' },
       { id: 'specialty-cards', name: 'Specialty Cards (Magnetic & Transparent)', description: 'Unique materials that stand out' },
       { id: 'premium-papers', name: 'Premium Papers (Velvet, Pearl, Kraft)', description: 'Luxury tactile textures' },
       { id: 'card-holders', name: 'Visiting Card Holders', description: 'Engraved metal and leatherite holders' },

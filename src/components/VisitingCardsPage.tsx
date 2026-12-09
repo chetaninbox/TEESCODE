@@ -45,7 +45,7 @@ export const VisitingCardVisual: React.FC<{
           src={activeImage}
           alt={`${card.name} visiting card mockup`}
           referrerPolicy="no-referrer"
-          className={`w-full h-full object-cover transition-transform duration-500 ease-out ${imgClassName}`}
+          className={`w-full h-full ${card.id === 'vc-finish-spot-uv' ? 'object-contain' : 'object-cover'} transition-transform duration-500 ease-out ${imgClassName}`}
         />
       </div>
     );
@@ -163,6 +163,10 @@ export const OrangeStarRating: React.FC<{
   reviewsCount?: number;
   size?: 'sm' | 'md';
 }> = ({ rating, reviewsCount, size = 'sm' }) => {
+  if (reviewsCount === 0) {
+    return <span className="text-xs text-slate-500">No reviews yet</span>;
+  }
+
   const starSize = size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4';
 
   return (
@@ -209,11 +213,11 @@ export const VisitingCardsPage: React.FC<VisitingCardsPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     applySEOToDocument({
-      title: 'Visiting Cards — Select from Various Shapes & Sizes | teescode.store',
+      title: 'Visiting Cards — Shapes & Finishes | teescode.store',
       description:
-        'Shop custom Visiting Cards in 8 signature shapes: Standard, Classic, Rounded Corner, Square, Leaf, Oval, Circle, and Custom Shape die-cut cards starting at ₹200.',
+        'Shop custom visiting cards in eight signature shapes and specialty finishes, including Spot UV. Choose a quantity tier and upload print-ready artwork.',
       canonicalUrl: 'https://teescode.store/visiting-cards',
-      ogTitle: 'Visiting Cards | Select from Various Shapes & Sizes — teescode.store',
+      ogTitle: 'Visiting Cards | Shapes & Finishes — teescode.store',
       ogDescription:
         'Premium 300–400 GSM visiting card printing in India. Upload your print-ready PDF/PNG/JPG or request custom design.',
     });
@@ -275,10 +279,10 @@ export const VisitingCardsPage: React.FC<VisitingCardsPageProps> = ({
                 Visiting Cards Collection
               </p>
               <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                Select from Various Shapes &amp; Sizes.
+                Choose a Card Shape or Finish.
               </h1>
               <p className="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
-                Precision offset &amp; digital visiting cards on 300–400 GSM European stock. Click any shape below to view exact quantity pricing tables, upload your design, and order online.
+                Browse signature card shapes and specialty finishes. Open a style to view quantity pricing, choose print options, upload artwork, and order online.
               </p>
             </div>
 
