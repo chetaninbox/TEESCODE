@@ -321,7 +321,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'office-supplies',
     description: 'Custom paper identity cards for staff, events and visitor management. Choose from several card sizes, with a transparent pouch available for a ready-to-use badge.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/12-paper-identity-cards_zpy3bp.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/12-paper-identity-cards_ebagmp.webp',
     ],
     mrp: 0,
     price: 0,
@@ -403,7 +403,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'office-supplies',
     description: 'Personalised certificates for training, academic programmes, events and employee recognition. Select a standard size and paper finish, then supply your design or artwork details.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/07-certificates_izvjbl.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796832131/VV_tirozw.webp',
     ],
     mrp: 0,
     price: 0,
@@ -430,7 +430,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'office-supplies',
     description: 'Create branded coasters for desks, hospitality settings and client gifts. Each coaster can be personalised with full-colour artwork and is supplied with a protective surface film.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/09-coasters_ys9vxd.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813797/09-coasters_bifsw9.webp',
     ],
     mrp: 100,
     price: 100,
@@ -1081,7 +1081,7 @@ export const PRODUCTS: Product[] = [
     subCategory: 'onboarding-kits',
     description: 'The definitive new-hire welcome package in a luxury matte black rigid magnetic closure box. Contains an engraved ThermosShield vacuum bottle, debossed A5 journal, metal stylus pen, cotton polo shirt, and personalized welcome letter.',
     images: [
-      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/10-employee-welcome-kit_mz9x2f.webp',
+      'https://res.cloudinary.com/dtzyjynai/image/upload/v1796813798/10-employee-welcome-kit_o3jb4n.webp',
       'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&q=80&w=600',
     ],
     mrp: 2499,
