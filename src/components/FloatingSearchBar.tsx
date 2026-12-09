@@ -390,16 +390,30 @@ export default function FloatingSearchBar({
                                 {prod.category} • {prod.colors.length} colors
                               </p>
                               <div className="flex items-center gap-2 mt-0.5 text-[11px]">
-                                <span className="font-bold text-slate-900">₹{prod.price}</span>
-                                <span className="line-through text-slate-400 text-[10px]">₹{prod.mrp}</span>
-                                <span className="text-emerald-600 text-[10px] font-semibold">
-                                  Save {Math.round(((prod.mrp - prod.price) / prod.mrp) * 100)}%
-                                </span>
-                                <span className="text-slate-300">•</span>
-                                <span className="text-amber-500 flex items-center gap-0.5 text-[10px] font-bold">
-                                  <Star className="w-2.5 h-2.5 fill-current" />
-                                  {prod.rating}
-                                </span>
+                                {prod.availabilityStatus === 'quote_required' ? (
+                                  <span className="font-bold text-slate-900">Price on request</span>
+                                ) : (
+                                  <>
+                                    <span className="font-bold text-slate-900">₹{prod.price}</span>
+                                    {prod.mrp > prod.price && (
+                                      <>
+                                        <span className="line-through text-slate-400 text-[10px]">₹{prod.mrp}</span>
+                                        <span className="text-emerald-600 text-[10px] font-semibold">
+                                          Save {Math.round(((prod.mrp - prod.price) / prod.mrp) * 100)}%
+                                        </span>
+                                      </>
+                                    )}
+                                  </>
+                                )}
+                                {prod.reviewsCount > 0 && (
+                                  <>
+                                    <span className="text-slate-300">•</span>
+                                    <span className="text-amber-500 flex items-center gap-0.5 text-[10px] font-bold">
+                                      <Star className="w-2.5 h-2.5 fill-current" />
+                                      {prod.rating}
+                                    </span>
+                                  </>
+                                )}
                               </div>
                             </div>
                           </div>

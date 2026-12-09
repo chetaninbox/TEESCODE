@@ -103,10 +103,12 @@ export default function ProductCard({
           {/* Category & Rating */}
           <div className="flex items-center justify-between text-[10px] text-slate-400 font-semibold uppercase tracking-wider mb-1">
             <span>{product.category}</span>
-            <div className="flex items-center gap-0.5 text-orange-500">
-              <Star className="w-3 h-3 fill-current" />
-              <span>{product.rating}</span>
-            </div>
+            {product.reviewsCount > 0 && (
+              <div className="flex items-center gap-0.5 text-orange-500">
+                <Star className="w-3 h-3 fill-current" />
+                <span>{product.rating}</span>
+              </div>
+            )}
           </div>
 
           {/* Product Name */}

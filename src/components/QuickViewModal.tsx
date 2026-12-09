@@ -138,7 +138,7 @@ export default function QuickViewModal({
               </h2>
               
               {/* Rating & reviews */}
-              <div className="flex items-center gap-1">
+              {product.reviewsCount > 0 && <div className="flex items-center gap-1">
                 <div className="flex items-center text-orange-500">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'fill-current' : ''}`} />
@@ -147,7 +147,7 @@ export default function QuickViewModal({
                 <span className="text-xs text-slate-500 font-bold ml-1">
                   {product.rating} ({product.reviewsCount} verified corporate buyers)
                 </span>
-              </div>
+              </div>}
             </div>
 
             {/* Description */}

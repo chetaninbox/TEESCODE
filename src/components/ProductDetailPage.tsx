@@ -202,13 +202,17 @@ export default function ProductDetailPage({
               </h1>
 
               <div className="flex items-center gap-3 mt-2 text-xs">
-                <div className="flex items-center gap-1 text-amber-500 font-bold">
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <span>{product.rating}</span>
-                </div>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-500">{product.reviewsCount} verified corporate reviews</span>
-                <span className="text-slate-300">•</span>
+                {product.reviewsCount > 0 && (
+                  <>
+                    <div className="flex items-center gap-1 text-amber-500 font-bold">
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      <span>{product.rating}</span>
+                    </div>
+                    <span className="text-slate-300">•</span>
+                    <span className="text-slate-500">{product.reviewsCount} verified corporate reviews</span>
+                    <span className="text-slate-300">•</span>
+                  </>
+                )}
                 <span className="text-emerald-700 font-semibold">
                   {isQuoteRequired
                     ? 'Price on Request'
