@@ -7,7 +7,9 @@ import { Product } from '../types';
 import { PRODUCTS } from '../data';
 
 const QUOTABLE_PRODUCTS = PRODUCTS.filter(
-  (product) => product.id !== 'mkt-signage-standees-03'
+  (product) =>
+    product.id !== 'mkt-signage-standees-03' &&
+    product.id !== 'mkt-custom-posters-01'
 );
 
 interface BulkQuotePageProps {

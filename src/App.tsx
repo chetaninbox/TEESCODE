@@ -128,7 +128,6 @@ export default function App() {
       'envelope-detail': '/stationery/envelopes',
       'mousepad-detail': '/stationery/custom-mouse-pad',
       'tent-card': '/signage-marketing-tent-cards',
-      'marketing-poster': '/signage-marketing-posters',
       'marketing-banner': '/signage-marketing-banners',
     };
 
@@ -238,7 +237,8 @@ export default function App() {
         route === '/signage-marketing-posters' ||
         route === '/products/custom-marketing-posters'
       ) {
-        setActivePageState('marketing-poster');
+        setSelectedCategory('signs-marketing');
+        setActivePageState('all-products');
       } else if (route === '/signage-marketing-banners') {
         setActivePageState('marketing-banner');
       } else if (
@@ -1304,7 +1304,8 @@ export default function App() {
       return;
     }
     if (product.id === marketingPosterConfig.id) {
-      setActivePage('marketing-poster');
+      setSelectedCategory('signs-marketing');
+      setActivePage('all-products');
       return;
     }
     if (
@@ -1345,7 +1346,10 @@ export default function App() {
 
   // Filtering products list
   const filteredProducts = products.filter(prod => {
-    if (prod.id === 'mkt-signage-standees-03') {
+    if (
+      prod.id === 'mkt-signage-standees-03' ||
+      prod.id === marketingPosterConfig.id
+    ) {
       return false;
     }
     if (prod.id === letterheadConfig.id && letterheadConfig.enabled === false) {
@@ -1581,8 +1585,8 @@ export default function App() {
             />
 
             <CategoryShowcaseSection
-              title="Signage, Marketing, Posters &amp; Standees"
-              subtitle="Custom marketing posters and high-impact event displays."
+              title="Signs &amp; Marketing"
+              subtitle="Custom signage and high-impact event displays."
               categoryFilter="Marketing"
               categoryId="signs-marketing"
               badgeText="Event &amp; Brand Displays"
@@ -1737,7 +1741,6 @@ export default function App() {
               setActivePage('all-products');
             }}
             onSubmitInquiry={handleSubmitInquiry}
-            onOpenPosters={() => setActivePage('marketing-poster')}
             onOpenStandees={() => {
               setSelectedCategory('signs-marketing');
               setActivePage('all-products');

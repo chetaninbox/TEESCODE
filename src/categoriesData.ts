@@ -146,10 +146,10 @@ export const ALL_CATEGORIES: Category[] = [
     ],
   },
 
-  // 4. SIGNS, POSTERS & MARKETING MATERIALS
+  // 4. SIGNS & MARKETING MATERIALS
   {
     id: 'signs-marketing',
-    name: 'Signs, Posters & Marketing Materials',
+    name: 'Signs & Marketing Materials',
     shortName: 'Signs & Marketing',
     icon: 'Megaphone',
     image: 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
@@ -163,7 +163,7 @@ export const ALL_CATEGORIES: Category[] = [
     ],
     columns: [
       {
-        title: 'Signs and Posters',
+        title: 'Signs & Marketing',
         items: [
           { name: 'Standees' },
           { name: 'Banners' },
@@ -172,7 +172,7 @@ export const ALL_CATEGORIES: Category[] = [
           { name: 'Tent Cards' },
           { name: 'Signage, Marketing & Standees', isNew: true },
           { name: 'Acrylic Sign Holder', isNew: true },
-          { name: 'Shop all Signs & Posters' },
+          { name: 'Shop all Signs & Marketing' },
         ],
       },
       {
@@ -591,7 +591,6 @@ export const ALL_CATEGORIES: Category[] = [
           { name: 'Wall Calendar - New Size' },
           { name: 'Magnet Calendars' },
           { name: 'Flip Desk Calendars' },
-          { name: 'Poster Calendars' },
           { name: 'Perpetual Calendars' },
           { name: 'Desk Calendar with Photo Frame' },
           { name: 'Four Sheeter Wall Calendars' },

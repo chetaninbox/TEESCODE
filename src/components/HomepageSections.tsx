@@ -174,6 +174,7 @@ export function CategoryShowcaseSection({
     .filter(
       (product) =>
         product.id !== 'mkt-signage-standees-03' &&
+        product.id !== 'mkt-custom-posters-01' &&
         product.category.toLowerCase().includes(categoryFilter.toLowerCase())
     )
     .sort(

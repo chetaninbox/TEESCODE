@@ -319,7 +319,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'mkt-signage-standees-03',
     name: 'Tabletop Standees',
-    category: 'Signs, Posters & Marketing Materials',
+    category: 'Signs & Marketing Materials',
     subCategory: 'standees-banners',
     description: 'Make a Big Impression in Seconds with Custom Tabletop Standees. Turn any counter, reception desk, or trade show booth into a high-impact promotional space. Lightweight, portable, and effortless to assemble, our Tabletop Standees are designed to grab attention right where customers make decisions. Pop them up in seconds with zero tools required—ideal for fast-paced events, pop-up shops, and daily retail displays. Choose compact A4 for tight counter spaces or upgrade to bold A3 for maximum visibility across the room. Order anywhere from a single standee to 100+ units for multi-location rollouts, events, and retail chains, with transparent flat per-unit pricing inclusive of all applicable taxes. Perfect for displaying QR code menus, limited-time offers, brand messaging, or directional signage.',
     images: [

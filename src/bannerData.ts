@@ -9,7 +9,7 @@ export const INITIAL_MARKETING_BANNER_CONFIG: MarketingBannerConfig = {
   tagline: 'Make Your Brand Impossible to Miss.',
   description:
     'Promote your business, products, services and events with high-quality custom-printed banners. Ideal for shops, retail outlets, exhibitions, corporate events, promotional campaigns, outdoor advertising and indoor branding.',
-  category: 'Signs, Posters & Marketing Materials',
+  category: 'Signs & Marketing Materials',
   images: [MARKETING_BANNER_IMAGE_URL],
   bannerTypes: [
     'Flex Banner',

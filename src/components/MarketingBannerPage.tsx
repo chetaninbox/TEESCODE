@@ -15,7 +15,6 @@ interface MarketingBannerPageProps {
   config: MarketingBannerConfig;
   onBack: () => void;
   onSubmitInquiry: (inquiry: Inquiry) => void;
-  onOpenPosters: () => void;
   onOpenStandees: () => void;
 }
 
@@ -36,7 +35,6 @@ export default function MarketingBannerPage({
   config,
   onBack,
   onSubmitInquiry,
-  onOpenPosters,
   onOpenStandees,
 }: MarketingBannerPageProps) {
   const [bannerType, setBannerType] = useState(config.bannerTypes[0] || '');
@@ -553,15 +551,7 @@ export default function MarketingBannerPage({
             <h2 className="text-xl font-black text-slate-950">Related signage products</h2>
             <p className="mt-1 text-sm text-slate-500">Explore other custom-printed marketing products.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <button
-              type="button"
-              onClick={onOpenPosters}
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-blue-300 hover:shadow-md"
-            >
-              <span className="block text-base font-bold text-slate-900">Custom Marketing Posters</span>
-              <span className="mt-1 block text-sm text-slate-500">Select a size and paper finish, then order online.</span>
-            </button>
+          <div className="grid gap-4">
             <button
               type="button"
               onClick={onOpenStandees}

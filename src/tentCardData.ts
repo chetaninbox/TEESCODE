@@ -3,7 +3,7 @@ import { Product, TentCardConfig } from './types';
 export const INITIAL_TENT_CARD_CONFIG: TentCardConfig = {
   id: 'mkt-tent-cards-01',
   name: 'Custom Printed Tent Cards',
-  category: 'Signs, Posters & Marketing Materials',
+  category: 'Signs & Marketing Materials',
   tagline: 'Instant advertising you can bring anywhere and set up in seconds.',
   description:
     'Promote your business, products, offers, and special events with professionally printed tent cards. Lightweight, attractive, and easy to set up, these cards are ideal for restaurants, cafés, retail counters, exhibitions, events, promotions, and tabletop advertising.',

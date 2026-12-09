@@ -13,7 +13,7 @@ export const INITIAL_MARKETING_POSTER_CONFIG: MarketingPosterConfig = {
   tagline: 'Easy to create. Hard to miss.',
   description:
     'Create eye-catching promotional posters for businesses, retail stores, restaurants, events, exhibitions and advertising campaigns. Choose your preferred poster size and paper finish to create professional-quality marketing materials.',
-  category: 'Signs, Posters & Marketing Materials',
+  category: 'Signs & Marketing Materials',
   enabled: true,
   images: [MARKETING_POSTER_IMAGE_URL],
   basePrice: 300,
