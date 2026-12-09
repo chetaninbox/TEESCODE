@@ -85,57 +85,63 @@ export default function TentCardProductPage({
         </button>
 
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="space-y-4 lg:col-span-7">
-            <button
-              type="button"
-              onClick={() => setZoomOpen(true)}
-              aria-label="Zoom tent card product image"
-              className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8"
-            >
-              {currentImage && (
-                <img
-                  src={currentImage}
-                  alt={`${config.name} product view ${selectedImage + 1}`}
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                  referrerPolicy="no-referrer"
-                  onError={handleProductImageError}
-                />
+          {config.images.length > 0 && (
+            <div className="space-y-4 lg:col-span-7">
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                aria-label="Zoom tent card product image"
+                className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8"
+              >
+                {currentImage && (
+                  <img
+                    src={currentImage}
+                    alt={`${config.name} product view ${selectedImage + 1}`}
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    referrerPolicy="no-referrer"
+                    onError={handleProductImageError}
+                  />
+                )}
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm">
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  View larger
+                </span>
+              </button>
+
+              {config.images.length > 1 && (
+                <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
+                  {config.images.map((image, index) => (
+                    <button
+                      type="button"
+                      key={`${image}-${index}`}
+                      onClick={() => setSelectedImage(index)}
+                      aria-label={`View tent card image ${index + 1}`}
+                      aria-pressed={selectedImage === index}
+                      className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border bg-white p-2 transition-colors ${
+                        selectedImage === index
+                          ? 'border-blue-500 ring-2 ring-blue-100'
+                          : 'border-slate-200 hover:border-blue-300'
+                      }`}
+                    >
+                      <img
+                        src={image}
+                        alt={`${config.name} thumbnail ${index + 1}`}
+                        className="h-full w-full object-contain"
+                        referrerPolicy="no-referrer"
+                        onError={handleProductImageError}
+                      />
+                    </button>
+                  ))}
+                </div>
               )}
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-slate-700 shadow-sm">
-                <Maximize2 className="h-3.5 w-3.5" />
-                View larger
-              </span>
-            </button>
+            </div>
+          )}
 
-            {config.images.length > 1 && (
-              <div className="grid grid-cols-2 gap-3 sm:max-w-sm">
-                {config.images.map((image, index) => (
-                  <button
-                    type="button"
-                    key={`${image}-${index}`}
-                    onClick={() => setSelectedImage(index)}
-                    aria-label={`View tent card image ${index + 1}`}
-                    aria-pressed={selectedImage === index}
-                    className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl border bg-white p-2 transition-colors ${
-                      selectedImage === index
-                        ? 'border-blue-500 ring-2 ring-blue-100'
-                        : 'border-slate-200 hover:border-blue-300'
-                    }`}
-                  >
-                    <img
-                      src={image}
-                      alt={`${config.name} thumbnail ${index + 1}`}
-                      className="h-full w-full object-contain"
-                      referrerPolicy="no-referrer"
-                      onError={handleProductImageError}
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 lg:col-span-5">
+          <div
+            className={`space-y-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 ${
+              config.images.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+            }`}
+          >
             <div className="space-y-3">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
                 Signage &amp; Marketing

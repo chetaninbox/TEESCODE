@@ -122,7 +122,8 @@ export default function ProductDetailPage({
           <div className="lg:col-span-7 space-y-4">
             
             {/* Primary Main Image Stage */}
-            <div className="relative aspect-4/3 w-full bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden flex items-center justify-center p-6 group">
+            {product.images[0] && (
+              <div className="relative aspect-4/3 w-full bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden flex items-center justify-center p-6 group">
               <img 
                 src={product.images[activeImageIdx] || product.images[0]} 
                 alt={product.name}
@@ -139,7 +140,8 @@ export default function ProductDetailPage({
               <span className="absolute bottom-4 left-4 text-[11px] font-medium text-slate-400 bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-slate-100">
                 {product.printingMethod || 'Precision Custom Branding'}
               </span>
-            </div>
+              </div>
+            )}
 
             {/* Thumbnail Navigation */}
             {product.images.length > 1 && (

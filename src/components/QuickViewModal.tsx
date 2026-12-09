@@ -68,21 +68,23 @@ export default function QuickViewModal({
         {/* Left Side: Images & Bulk Pricing Summary */}
         <div className="w-full md:w-1/2 p-6 md:p-8 bg-slate-50 flex flex-col justify-between border-r border-slate-100">
           <div>
-            <div className="aspect-square rounded-2xl bg-white overflow-hidden shadow-xs border border-slate-100 mb-6">
-              <img
-                src={product.images[0]}
-                alt={product.name}
-                className={`w-full h-full ${
-                  product.id === 'mkt-signage-standees-03' ||
-                  product.id === 'mkt-standee-02' ||
-                  product.id === 'mkt-tent-cards-01'
-                    ? 'object-contain'
-                    : 'object-cover'
-                }`}
-                referrerPolicy="no-referrer"
-                onError={handleProductImageError}
-              />
-            </div>
+            {product.images[0] && (
+              <div className="aspect-square rounded-2xl bg-white overflow-hidden shadow-xs border border-slate-100 mb-6">
+                <img
+                  src={product.images[0]}
+                  alt={product.name}
+                  className={`w-full h-full ${
+                    product.id === 'mkt-signage-standees-03' ||
+                    product.id === 'mkt-standee-02' ||
+                    product.id === 'mkt-tent-cards-01'
+                      ? 'object-contain'
+                      : 'object-cover'
+                  }`}
+                  referrerPolicy="no-referrer"
+                  onError={handleProductImageError}
+                />
+              </div>
+            )}
 
             {/* Bulk Pricing Tier Chart */}
             <div className="mb-4">

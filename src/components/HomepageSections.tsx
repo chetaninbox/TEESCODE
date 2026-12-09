@@ -176,6 +176,11 @@ export function CategoryShowcaseSection({
         product.id !== 'mkt-signage-standees-03' &&
         product.category.toLowerCase().includes(categoryFilter.toLowerCase())
     )
+    .sort(
+      (a, b) =>
+        Number(b.id === 'mkt-standee-02') -
+        Number(a.id === 'mkt-standee-02')
+    )
     .slice(0, 3);
 
   if (filtered.length === 0) return null;

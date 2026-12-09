@@ -64,20 +64,22 @@ export default function ProductCard({
         onClick={() => (onOpenProductDetail ? onOpenProductDetail(product) : onOpenQuickView(product))}
         className="w-full aspect-square rounded-xl bg-slate-50 overflow-hidden relative mb-4 cursor-pointer"
       >
-        <img
-          src={hoverImage}
-          alt={product.name}
-          className={`w-full h-full ${
-            product.id === 'mkt-signage-standees-03' ||
-            product.id === 'mkt-standee-02' ||
-            product.id === 'mkt-tent-cards-01' ||
-            isMarketingPoster
-              ? 'object-contain'
-              : 'object-cover'
-          } group-hover:scale-105 transition-transform duration-500`}
-          referrerPolicy="no-referrer"
-          onError={handleProductImageError}
-        />
+        {hoverImage && (
+          <img
+            src={hoverImage}
+            alt={product.name}
+            className={`w-full h-full ${
+              product.id === 'mkt-signage-standees-03' ||
+              product.id === 'mkt-standee-02' ||
+              product.id === 'mkt-tent-cards-01' ||
+              isMarketingPoster
+                ? 'object-contain'
+                : 'object-cover'
+            } group-hover:scale-105 transition-transform duration-500`}
+            referrerPolicy="no-referrer"
+            onError={handleProductImageError}
+          />
+        )}
 
         {/* Quick Hover Layer (Quick View button) */}
         <div className="absolute inset-0 bg-slate-950/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">

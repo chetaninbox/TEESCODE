@@ -152,7 +152,7 @@ export const ALL_CATEGORIES: Category[] = [
     name: 'Signs, Posters & Marketing Materials',
     shortName: 'Signs & Marketing',
     icon: 'Megaphone',
-    image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600',
+    image: 'https://res.cloudinary.com/dtzyjynai/image/upload/v1796745787/938411540_1474027644156821_8043206032804764385_n_zvgzmv.webp',
     description: 'Standees, banners, brochures, flyers, tabletop signs, canopy tents, and LED displays.',
     subcategories: [
       { id: 'standees-banners', name: 'Standees & Roll-Up Banners', description: 'Aluminum base with vibrant print' },
