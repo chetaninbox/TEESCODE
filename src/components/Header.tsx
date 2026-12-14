@@ -55,6 +55,7 @@ export default function Header({
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const totalCartQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const navigationCategories = categories.filter((category) => category.id !== 'labels-packaging');
 
   const handleCategorySelect = (catId: string) => {
     if (catId === 'visiting-cards') {
@@ -363,7 +364,7 @@ export default function Header({
       <div className="hidden lg:block bg-white border-t border-slate-100 relative">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
           <nav className="flex items-center justify-between gap-0.5 xl:gap-1.5 overflow-x-auto no-scrollbar py-0">
-            {categories.map((cat) => {
+            {navigationCategories.map((cat) => {
               const isPanelOpen = megaMenuOpen && activeMegaCategory?.id === cat.id;
               const isVisitingCardsActive =
                 (cat.id === 'visiting-cards' &&
@@ -493,10 +494,10 @@ export default function Header({
             {/* Mobile Category Accordion - All 12 Categories */}
             <div className="space-y-1 pt-2 border-t border-slate-100">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block px-2 mb-2">
-                All Product Categories ({categories.length})
+                All Product Categories ({navigationCategories.length})
               </span>
 
-              {categories.map((cat) => {
+              {navigationCategories.map((cat) => {
                 const isExpanded = mobileExpandedCat === cat.id;
 
                 return (
